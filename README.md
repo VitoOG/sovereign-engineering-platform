@@ -7,9 +7,11 @@ This repository is the public engineering architecture and evidence framework fo
 ## Positioning
 
 Viktors Simonenko
-Senior Systems Architect / Engineering
+Systems Architect & Cyber-Physical Systems Engineer
 
-Specialization areas include systems architecture, cyber-physical systems, embedded and edge engineering, networking, security architecture, local AI, agentic workflows, observability, reliability, and infrastructure.
+Core discipline: Systems Engineering & Integration.
+
+Specialization areas include cyber-physical systems, embedded and deterministic control, industrial and edge integration, Linux infrastructure, local AI, knowledge systems, observability, reliability, and engineering assurance.
 
 Core message:
 
@@ -50,6 +52,16 @@ For a consolidated, evidence-labeled map across all subsystems (physical, embedd
 - Physics-aware
 - Systems-thinking
 
+## Applied Engineering Project Example
+
+### Golden Greens Spatial Product System
+
+The [Golden Greens Spatial Product System](projects/golden-greens-spatial-system/README.md) is a separately maintained public browser application for parametric CEA product configuration and conceptual spatial visualization. Its source is maintained in the [public project repository](https://github.com/VitoOG/golden-greens-spatial-system), not inside this SEP repository.
+
+The reviewed MVP 0.1 revision includes 11 product families, a WebGL scene, preliminary geometry-derived indicators, and JSON / CSV / OBJ export. Its automated validation workflow passed for revision [ad81004](https://github.com/VitoOG/golden-greens-spatial-system/commit/ad81004a91e2499b81a9c109e45f51a859a52f67) in [CI run 45381051231](https://github.com/VitoOG/golden-greens-spatial-system/actions/runs/45381051231) on 2026-11-24.
+
+This is evidence of a bounded browser application and its automated checks. It is not evidence of fabrication-ready CAD, complete engineering calculations, physical commissioning, or integration with deterministic control. See [CASE-011](case-studies/CASE-011/README.md).
+
 ## Maturity Status vs Artifact Type
 
 Every document in this repository declares two independent fields:
@@ -74,9 +86,9 @@ See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MOD
 6. What is the engineering evidence model?
 	A strict epistemic hierarchy from idea to validated result: see [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md).
 7. What systems have been implemented?
-	No implementation is claimed as publicly reproducible in this repository. Related private implementations are documented only where their evidence basis and verification limits are explicitly stated.
+	SEP itself remains an architecture and evidence framework, not an integrated deployed product. A separately maintained public application demonstrates bounded implementation and CI-tested behavior; see [CASE-011](case-studies/CASE-011/README.md). Private implementation claims remain explicitly separated.
 8. What can be independently verified?
-	No public implementation is currently claimed as independently reproducible. Public architecture and documentation can be inspected; private implementation claims remain bounded by their stated evidence level and are not PUBLIC-VERIFIED.
+	Public architecture can be inspected, and the linked Spatial Product System source and its recorded CI run can be inspected at the cited revision. This does not establish physical, manufacturing, or end-to-end operational verification.
 9. What remains experimental or unresolved?
 	Items marked HYPOTHESIS, DESIGN, or `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]` throughout architecture/ and case-studies/.
 10. How does this architecture evolve?
@@ -108,6 +120,7 @@ Allowed Maturity Status values:
 - Evidence model: [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md)
 - Traceability: [architecture/TRACEABILITY.md](architecture/TRACEABILITY.md)
 - Imported project candidate register and manifesto-domain inventory: [docs/PROJECT_CANDIDATE_REGISTER.md](docs/PROJECT_CANDIDATE_REGISTER.md)
+- Public / private publication boundary: [docs/PUBLICATION_BOUNDARY.md](docs/PUBLICATION_BOUNDARY.md)
 - Systems manifesto: [SYSTEMS_ENGINEERING_MANIFESTO.md](SYSTEMS_ENGINEERING_MANIFESTO.md)
 - Civilizational model: [CIVILIZATIONAL_SYSTEM_MODEL.md](CIVILIZATIONAL_SYSTEM_MODEL.md)
 - Competency matrix: [COMPETENCY_EVIDENCE_MATRIX.md](COMPETENCY_EVIDENCE_MATRIX.md)
