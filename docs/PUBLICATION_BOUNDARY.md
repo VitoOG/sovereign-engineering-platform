@@ -8,6 +8,16 @@ Maturity Status: DESIGN
 
 This policy defines what may be represented in the public Sovereign Engineering Platform (SEP) and how public claims are qualified. SEP is an architecture, engineering-method, and evidence framework. It is not a mirror of private workspaces or a complete record of every engagement.
 
+## Public Portfolio Layers
+
+Keep three complementary public surfaces distinct:
+
+1. **Professional website** — concise identity, selected capabilities, service descriptions, and contact path. It is a readable external presentation, not the technical source of truth.
+2. **Sovereign Engineering Platform** — system architecture, contracts, evidence model, schemas, protocols, engineering methods, and maturity governance. It is not a deployed product or a marketing catalogue.
+3. **Project repositories and case studies** — implementation details, tests, reproducible procedures, source revisions, limitations, and project-specific evidence.
+
+A link between these surfaces expresses a relationship, not an assumption that they share a runtime, deployment, owner of state, or verification status.
+
 ## Public Surface
 
 The public surface may contain:
