@@ -83,7 +83,7 @@ These counts describe the retained internal register at the stated snapshot. The
 
 ## Supporting Engineering Artefacts
 
-The private working framework contains a structured security-method library, domain playbooks, standards references, control crosswalks, reusable evidence/candidate structures, and offline validation tooling. These support consistent analysis and record governance; their existence does not prove that each control or workflow is deployed as an automated service.
+The private working framework contains 17 topical playbooks, a standards register, control crosswalks, reusable evidence/candidate structures, and offline validation tooling. These are structured research and governance artefacts, not proof that each domain has a deployed automated control or that every listed assessment activity was executed. These support consistent analysis and record governance; their existence does not prove that each control or workflow is deployed as an automated service.
 
 The engineering work also includes source and configuration review, test-package preparation, synthetic and local validation, execution-evidence reconciliation, prior-art review, candidate triage, and report-quality assessment. The maturity and completeness of each activity remain specific to its workstream.
 
