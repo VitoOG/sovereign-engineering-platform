@@ -32,9 +32,11 @@ The public surface may contain:
 
 Private source archives, exports, personal records, working inventories, internal manuscripts, customer material, and confidential research engagements remain outside the public portfolio.
 
+A sanitized aggregate may describe the scale or broad domains of confidential work only when it has been explicitly reviewed for disclosure and does not permit target, program, customer, finding, or evidence identification. Aggregate records must state their snapshot date, source class (for example, internal register), and reproducibility boundary. Candidate counts must never be presented as confirmed vulnerability counts, completed tests, or report submissions.
+
 For confidential security or investigative work, do not publish or link engagement names, targets, affected systems, vulnerability details, reproduction steps, evidence identifiers, timelines, reports, or operational methods. General competencies may be described only at the discipline level and must not enable reconstruction of a specific engagement.
 
-A private artifact is not public evidence. Its existence, filename, repository, or internal maturity label must not be used to upgrade a public claim.
+A private artifact is not public evidence. Its existence, filename, repository, or internal maturity label must not be used to upgrade a public claim. A reviewed aggregate can communicate portfolio scale, but remains explicitly non-publicly reproducible and does not establish target-specific facts.
 
 ## Evidence and Maturity Rules
 

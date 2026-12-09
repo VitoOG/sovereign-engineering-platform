@@ -25,7 +25,7 @@ This directory contains canonical public profiles for independently scoped engin
 
 ## Cross-cutting engineering and research
 
-- [Security Engineering — DevSecOps / IT-OT](security-engineering/README.md) — security architecture, hardening, scoped assessment, and evidence practice.
+- [Security Engineering — Cybersecurity / Web3 Protocol Assurance](security-engineering/README.md) — cross-domain security research, smart-contract/protocol assurance, DevSecOps, IT/OT boundaries, and evidence-led validation.
 - [Offline Knowledge Archive](offline-knowledge-archive/README.md) — digital preservation and disconnected knowledge access.
 - [Experimental Game and Agent Engineering](experimental-agent-lab/README.md) — research direction for bounded agent simulation and evaluation.
 - [SEP Edge Data Fabric](edge-data-fabric/README.md) — data-plane candidate; separate from mesh identity and observability.

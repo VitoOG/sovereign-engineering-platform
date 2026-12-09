@@ -13,7 +13,7 @@ Core discipline: Systems Engineering & Integration.
 
 Professional website and service catalogue: [Landingpage source repository](https://github.com/VitoOG/Landingpage), maintained as a separate public presentation surface.
 
-Specialization areas include cyber-physical systems, embedded and deterministic control, industrial and edge integration, Linux infrastructure, local AI, knowledge systems, observability, reliability, and engineering assurance.
+Specialization areas include cyber-physical systems, embedded and deterministic control, industrial and edge integration, Linux infrastructure, local AI, knowledge systems, observability, reliability, engineering assurance, Web3 protocol security, and cross-domain cybersecurity research.
 
 Core message:
 
@@ -123,6 +123,7 @@ Allowed Maturity Status values:
 - Traceability: [architecture/TRACEABILITY.md](architecture/TRACEABILITY.md)
 - Imported project candidate register and manifesto-domain inventory: [docs/PROJECT_CANDIDATE_REGISTER.md](docs/PROJECT_CANDIDATE_REGISTER.md)
 - Public / private publication boundary: [docs/PUBLICATION_BOUNDARY.md](docs/PUBLICATION_BOUNDARY.md)
+- Sanitized Web3 and cybersecurity research portfolio: [docs/SECURITY_RESEARCH_PORTFOLIO.md](docs/SECURITY_RESEARCH_PORTFOLIO.md)
 - Systems manifesto: [SYSTEMS_ENGINEERING_MANIFESTO.md](SYSTEMS_ENGINEERING_MANIFESTO.md)
 - Civilizational model: [CIVILIZATIONAL_SYSTEM_MODEL.md](CIVILIZATIONAL_SYSTEM_MODEL.md)
 - Competency matrix: [COMPETENCY_EVIDENCE_MATRIX.md](COMPETENCY_EVIDENCE_MATRIX.md)
