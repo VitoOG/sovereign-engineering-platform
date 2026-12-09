@@ -22,7 +22,7 @@ All cases follow the same engineering structure:
 16. Next Iteration
 17. Maturity
 
-Unavailable sections use `NOT IMPLEMENTED` or `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]`. Links point only to artifacts that exist in this repository.
+Unavailable sections use `NOT IMPLEMENTED` or `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]`. Internal relative links point only to artifacts that exist in this repository; external evidence links are explicitly identified when a case depends on a separately maintained public project.
 
 ## Index
 
@@ -38,3 +38,4 @@ Unavailable sections use `NOT IMPLEMENTED` or `[UNRESOLVED_SPEC: Requires Hardwa
 | [CASE-008](CASE-008/README.md) | Civilizational Systems Model | Conceptual model |
 | [CASE-009](CASE-009/README.md) | CAR-TWIN Digital Twin Capture | [CAR-TWIN](../projects/car-twin/README.md) |
 | [CASE-010](CASE-010/README.md) | Industrial Runtime / Event-Driven Control | [Industrial Runtime](../projects/industrial-runtime/README.md) |
+| [CASE-011](CASE-011/README.md) | Golden Greens Spatial Product Configuration | [Spatial Product System](../projects/golden-greens-spatial-system/README.md) |

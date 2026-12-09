@@ -29,18 +29,36 @@ Inventory is not architecture. Architecture is not implementation. Implementatio
 | L5 Intelligence | Local inference (llama.cpp/llama-server, Qwen2.5-0.5B GGUF) | ARM NEON, GGUF | Local reasoning/recommendation | Model file + systemd unit | IMPLEMENTED | File-verified | Verified: model file and unit file present; **not verified**: throughput/latency figures, that the service is currently running |
 | L5 Intelligence | AI authority boundary (recommendation -> validation -> deterministic control) | Policy gate | Prevents uncontrolled AI actuation | [architecture/security/AI_AUTHORITY_CONTRACT.md](security/AI_AUTHORITY_CONTRACT.md) | DESIGN | Design document | No enforcement code found in either the public repository or the inspected private-environment files |
 | L6 Evolution | Engineering Evolution Loop | Observe->Knowledge->RAG->AI->Analysis->Change->Validation->Deploy | Continuous validated improvement | [architecture/evolution/README.md](evolution/README.md) | DESIGN | Design document | Not implemented in either environment |
+| Cross-cutting — Applied design/configuration | Golden Greens Spatial Product System | JavaScript, WebGL, catalog data, procedural scene generation, preliminary calculation kernel, JSON/CSV/OBJ export | Browser-based parametric CEA product configuration and conceptual spatial visualization | Separate public application; reviewed source revision ad81004a91e2499b81a9c109e45f51a859a52f67 | IMPLEMENTATION (application); EXPERIMENT (bounded automated checks) | Public source + successful CI run 45381051231 | CI passed on 2026-11-24 for catalog checks, calculation/scene tests, Spanish localization, and Pages entry-point checks; browser E2E, FreeCAD runtime, physical design validity, and fabrication readiness are not verified |
 | Cross-cutting | Portable ARM64 Engineering Node (Termux + PRoot Debian 13) | Toolchains: clang/LLVM, radare2, nmap/tshark, nuclei/ffuf, Go, Rust, Python, solc/slither | Portable development/security/diagnostics environment | See [projects/arm64-workstation/README.md](../projects/arm64-workstation/README.md) | IMPLEMENTED — PRIVATE (device exists); component maturity mixed | File-verified (two real audit report files, including an actually-executed Nmap scan); self-reported (raw transcript) for the fuller package inventory | A real localhost Nmap scan and ADB invocation were file-verified; explicit `ps`/`ss` checks in the raw transcript confirm nginx, sshd, headscale, tailscaled, named, and suricata were installed but **not running** at capture time |
-| Cross-cutting | Web3/smart-contract audit stack | Foundry, Slither, Echidna, solc | Contract security analysis | Referenced only | CONCEPT / tooling roadmap | Self-reported | Not independently verified |
-| Cross-cutting | Security/network observability | Suricata, Zeek, Wazuh, nmap, tcpdump | Network defense, diagnostics | Referenced only | CONCEPT / tooling roadmap | Self-reported | Not independently verified |
+| Cross-cutting | Web3 & Distributed-Protocol Security Research | Smart-contract and protocol source review; authorization/signature context; asset accounting and lifecycle invariants; execution/evidence reconciliation | Confidential Web3 security research and protocol assurance | Private workstreams; aggregate-only public profile in [SECURITY_RESEARCH_PORTFOLIO.md](../docs/SECURITY_RESEARCH_PORTFOLIO.md) | PRIVATE PRACTICE — MIXED MATURITY | Internal source reviews, bounded local/synthetic validation, negative controls, and candidate governance are recorded at workstream-specific maturity | 36 candidate records across 13 anonymized workstream groupings at 2026-12-09; not 36 vulnerabilities, not all report-ready, and not publicly reproducible |
+| Cross-cutting | Cybersecurity Research & Engineering Assurance | Application/API, identity, cloud/network, Linux/container, software supply-chain, mobile, firmware/OT/CPS, reverse engineering, DFIR/detection, and AI/agent security | Threat modelling, scoped assessment, evidence-led validation, and disclosure governance | [Security Engineering profile](../projects/security-engineering/README.md) and [sanitized research portfolio](../docs/SECURITY_RESEARCH_PORTFOLIO.md) | DESIGN / PRIVATE PRACTICE — MIXED MATURITY | Internal methodology library and workstream records; domain-specific execution evidence varies | Coverage taxonomy is not proof of completed assessment in every domain; no target-specific findings or operational details are published |
+| Cross-cutting | Security/network observability | Defensive monitoring and detection are part of the broader research taxonomy; deployment state is not asserted | Detection, telemetry, and incident-evidence concepts | Separate private/roadmap work; no unified public SOC platform | CONCEPT / DESIGN | Method references and architecture records | No public end-to-end detection deployment or measured coverage is claimed |
 
 Contradictions found during this audit: none new beyond those already resolved in [COMPETENCY_EVIDENCE_MATRIX.md](../COMPETENCY_EVIDENCE_MATRIX.md). The recurring risk pattern is narrative text (chat-pasted "canon" documents) asserting IMPLEMENTED/VERIFIED status for items with no inspectable artifact; this audit only upgrades a row when a real file was opened and read by this assistant.
 
 ---
 
+## OUTPUT A2 — Applied Spatial Configuration
+
+The Golden Greens Spatial Product System is a separate public application that occupies an applied design/configuration role around the CEA domain. Its data flow is:
+
+PRODUCT FAMILY + PARAMETERS → CATALOG / COMPONENT DATA → PROCEDURAL SCENE → PRELIMINARY INDICATORS → JSON / CSV / OBJ EXPORT → EXTERNAL VISUALIZATION OR CAD INSPECTION
+
+This path is not a new CPS control layer. It does not issue actuator commands, establish PLC/SCADA integration, approve engineering calculations, or release fabrication data. Any future handoff to physical or OT systems requires separate configuration schemas, stable asset identities, engineering validation, and interface verification.
+
 ## OUTPUT B — Master Map (Design)
 
 ```mermaid
 flowchart TB
+    subgraph DESIGN[APPLIED DESIGN / SPATIAL CONFIGURATION - CROSS-CUTTING]
+        SPATIAL[Golden Greens Spatial System\nIMPLEMENTATION / bounded CI checks]
+    end
+
+    subgraph SECURITY[CYBERSECURITY & WEB3 PROTOCOL ASSURANCE - CROSS-CUTTING]
+        SEC[Threat models / source review / invariant analysis / evidence-led validation\nPRIVATE PRACTICE - aggregate only]
+    end
+
     subgraph L6[L6 - ENGINEERING EVOLUTION - DESIGN]
         EVO[Observe -> Knowledge -> RAG -> Local AI -> Analysis -> Change -> Validation -> Deploy]
     end
@@ -81,6 +99,10 @@ flowchart TB
         SECTOOL[Security: nuclei, ffuf, slither]
     end
 
+    SPATIAL -.->|conceptual configuration output only; no control integration| CEA
+    SEC -.->|assurance and assessment boundary; not an operational control path| MESH
+    SEC -.->|assurance and assessment boundary| AI
+    SEC -.->|IT/OT and physical authority review; no direct actuation| MCU
     CEA -.->|physical integration / HIL unverified| MCU
     MCU -.->|serial integration not runtime-verified| BRIDGE
     PI -.->|bridge host / service runtime unverified| BRIDGE
