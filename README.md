@@ -11,6 +11,8 @@ Systems Architect & Cyber-Physical Systems Engineer
 
 Core discipline: Systems Engineering & Integration.
 
+Professional website and service catalogue: [Landingpage source repository](https://github.com/VitoOG/Landingpage), maintained as a separate public presentation surface.
+
 Specialization areas include cyber-physical systems, embedded and deterministic control, industrial and edge integration, Linux infrastructure, local AI, knowledge systems, observability, reliability, and engineering assurance.
 
 Core message:
