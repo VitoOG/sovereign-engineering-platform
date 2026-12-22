@@ -29,9 +29,16 @@ It is not the owner of the generic ERICA OS runtime, SEP architecture governance
 |---|---|---|
 | Smart Greenhouse Controller | Applied controller/backend child project | [projects/smart-greenhouse](../smart-greenhouse/README.md) |
 | Deterministic Controller | Shared embedded/control capability; not a second greenhouse project | [projects/deterministic-controller](../deterministic-controller/README.md) |
+| Spatial Product System | Separate public design/configuration application for product families and conceptual spatial models; not a controller | [projects/golden-greens-spatial-system](../golden-greens-spatial-system/README.md) |
 | ERICA OS | Reusable engineering runtime and evidence/workflow environment | [projects/ericaos](../ericaos/README.md) |
 
 The ATmega4809 firmware described by CASE-003 and CASE-005 is a shared artifact reference. Do not count it as two independent firmware implementations.
+
+## Spatial Product Configuration
+
+The [Golden Greens Spatial Product System](../golden-greens-spatial-system/README.md) provides a public, browser-based configuration and visualization surface for conceptual CEA product families. It belongs to the applied design/product layer around Golden Greens Crop.
+
+Its outputs are configuration and visualization artifacts. They are not PLC commands, SCADA state, operational setpoints, fabrication releases, or proof of a commissioned facility. Any future handoff to control or physical engineering systems requires separate versioned interfaces, validated engineering data, and verification.
 
 ## Historical Source Inventory
 

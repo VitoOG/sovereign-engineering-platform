@@ -16,14 +16,32 @@ It is not a separate business or a single security product. It provides security
 
 ## Scope
 
-- Linux host and service hardening.
-- Network segmentation, identity, remote-access boundaries, and least privilege.
-- DevSecOps and source/configuration review.
-- Software supply-chain and dependency analysis.
-- AI/agent capability and tool-permission assessment.
-- IT/OT boundary analysis and control-path isolation.
-- Authorised vulnerability research and reproducible proof-of-concept validation.
+- Web applications, SaaS, APIs, GraphQL, and RPC security.
+- Identity, authentication, authorization, IAM, and delegated access.
+- Cloud, Kubernetes, network, Linux, container, and virtualization boundaries.
+- DevSecOps, dependency risk, software supply-chain, and build/artifact provenance.
+- Mobile applications, firmware, embedded systems, and industrial/OT/CPS boundaries.
+- Reverse engineering, binary/protocol analysis, digital forensics, and detection engineering.
+- AI/LLM/agent security, capability boundaries, and tool-permission assessment.
+- Web3, smart-contract, DeFi, and distributed-protocol security research.
+- Threat modelling, vulnerability intelligence, risk prioritization, and responsible disclosure.
 - Evidence handling, remediation tracking, and recovery verification.
+
+## Web3 and Protocol Security
+
+The Web3 practice includes source-led assessment of smart-contract and distributed-protocol architecture. Research examines implementation identity, upgrade/deployment relationships, authorization and signer boundaries, signature context, asset custody and accounting, state-machine/lifecycle integrity, numeric precision, execution traces, and evidence provenance.
+
+The analysis is invariant-driven: define the protected property, establish the relevant state and trust boundaries, design falsification tests, preserve negative controls, and distinguish source-level behavior from deployed reachability and measurable impact. No engagement-specific target, finding, or exploit detail is published.
+
+## Cross-Domain Cybersecurity
+
+The broader practice spans application/API security, identity and access control, cloud and network infrastructure, Linux and container security, software supply-chain assurance, mobile and firmware analysis, IT/OT/CPS boundaries, reverse engineering, DFIR/detection, and AI/agent-system security.
+
+These are coverage domains, not a claim that every domain has identical maturity or a completed assessment. Authorization, test methods, and evidence are specific to each workstream.
+
+## Aggregate Research Scale
+
+The sanitized [Web3 Security Research & Cybersecurity Portfolio](../../docs/SECURITY_RESEARCH_PORTFOLIO.md) records the confidential aggregate snapshot dated 2026-12-09: **36 distinct candidate records across 13 anonymized workstream groupings**, including open, preliminary, negative, expected-behavior, prior-art, and disclosure lifecycle states. This is not a count of confirmed vulnerabilities, completed tests, or submitted reports. The internal records are not public or independently reproducible from SEP.
 
 ## Engineering Rules
 
@@ -40,7 +58,7 @@ It is not a separate business or a single security product. It provides security
 
 This SEP repository contains public threat-model and AI-authority architecture documents. It does not contain an integrated security operations platform or a complete automated control environment.
 
-Separate private security-research and validation workstreams have produced source-level reviews, reproducible test packages, and evidence artefacts. They are not reproduced here, and this profile makes no target-specific vulnerability, customer, reward, or remediation claim.
+Separate private security-research and validation workstreams have produced source-level reviews, bounded local/synthetic test packages, execution-evidence reconciliations, candidate dispositions, and report-quality records. Their contents remain confidential. The public portfolio publishes only broad research domains and a dated aggregate count; it makes no target-specific vulnerability, customer, reward, or remediation claim.
 
 ## Integration Relationships
 
