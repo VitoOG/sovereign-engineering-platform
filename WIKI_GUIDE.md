@@ -70,6 +70,9 @@ https://vitoog.github.io/sovereign-engineering-platform/library/
 
 ## Site behavior
 
+- One locked global navigation tree defines the same top-level tabs, labels, order and routes across the site. Its exact structure is checked by `tools/validate_navigation.py` in CI.
+- Navigation labels use consistent English Title Case; product identifiers and acronyms retain their canonical spelling.
+- Source updates change the generated per-collection **Contents** pages and each document's local outline, not the global navigation. New documents do not enter the global menu automatically.
 - Six compact top-level tabs: Start, Library, Architecture, Projects, Case Studies and Reference.
 - The homepage is a short reading index rather than the full technical repository README.
 - Each imported public repository has a generated, directory-grouped `contents.md` page.

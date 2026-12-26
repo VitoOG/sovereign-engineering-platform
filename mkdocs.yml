@@ -10,45 +10,46 @@ site_dir: site
 use_directory_urls: true
 strict: true
 
+# Fixed global navigation contract. Content files and generated source contents
+# may change without changing this navigation tree.
 nav:
   - Start: index.md
   - Library:
       - Overview: library/index.md
       - CEA & CPBS:
-          - CEA source archive: library/cea-source-archive/index.md
-          - CEA document contents: library/cea-source-archive/contents.md
+          - CEA Source Archive: library/cea-source-archive/index.md
+          - CEA Contents: library/cea-source-archive/contents.md
           - SW_Station: library/sw-station/index.md
-          - SW_Station contents: library/sw-station/contents.md
+          - SW_Station Contents: library/sw-station/contents.md
           - Spatial Product System: library/spatial-product-system/index.md
-          - Spatial contents: library/spatial-product-system/contents.md
-      - Engineering software:
+          - Spatial Contents: library/spatial-product-system/contents.md
+      - Engineering Software:
           - Engineering Knowledge Hub: library/engineering-knowledge-hub/index.md
-          - Knowledge Hub contents: library/engineering-knowledge-hub/contents.md
-          - Multilingual website: library/engineering-website/index.md
-          - Website contents: library/engineering-website/contents.md
+          - Knowledge Hub Contents: library/engineering-knowledge-hub/contents.md
+          - Multilingual Website: library/engineering-website/index.md
+          - Website Contents: library/engineering-website/contents.md
       - Commercialization:
-          - Business research: library/business-research/index.md
-          - Business contents: library/business-research/contents.md
-      - Research and profile:
-          - Neural and quantum research: library/neural-quantum-research/index.md
-          - Research contents: library/neural-quantum-research/contents.md
-          - Professional profile and CV: library/professional-profile/index.md
-          - Profile contents: library/professional-profile/contents.md
+          - Business Research: library/business-research/index.md
+          - Business Contents: library/business-research/contents.md
+      - Research & Profile:
+          - Neural & Quantum Research: library/neural-quantum-research/index.md
+          - Research Contents: library/neural-quantum-research/contents.md
+          - Professional Profile & CV: library/professional-profile/index.md
+          - Profile Contents: library/professional-profile/contents.md
   - Architecture:
       - Overview: architecture/README.md
-      - CPS control loop: architecture/cps/CPS_CONTROL_LOOP.md
-      - Layer contracts: architecture/LAYER_CONTRACTS.md
-      - Evidence model: architecture/evidence/EVIDENCE_MODEL.md
-      - Failure and recovery: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
-      - AI authority contract: architecture/security/AI_AUTHORITY_CONTRACT.md
-      - Threat model: architecture/security/THREAT_MODEL.md
+      - CPS Control Loop: architecture/cps/CPS_CONTROL_LOOP.md
+      - Layer Contracts: architecture/LAYER_CONTRACTS.md
+      - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
+      - Failure & Recovery: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
+      - AI Authority Contract: architecture/security/AI_AUTHORITY_CONTRACT.md
+      - Threat Model: architecture/security/THREAT_MODEL.md
       - Traceability: architecture/TRACEABILITY.md
   - Projects:
       - Overview: projects/README.md
       - ERICA OS: projects/ericaos/README.md
       - Smart Greenhouse: projects/smart-greenhouse/README.md
       - Golden Greens: projects/golden-greens/README.md
-      - Spatial and product systems: projects/README.md
       - Industrial Runtime: projects/industrial-runtime/README.md
       - ERICA Library: projects/erica-library/README.md
       - Edge Data Fabric: projects/edge-data-fabric/README.md
@@ -56,29 +57,29 @@ nav:
       - Offline Knowledge Archive: projects/offline-knowledge-archive/README.md
   - Case Studies:
       - Overview: case-studies/README.md
-      - CASE-001 — ARM64 workstation: case-studies/CASE-001/README.md
+      - CASE-001 — ARM64 Workstation: case-studies/CASE-001/README.md
       - CASE-002 — ERICA OS: case-studies/CASE-002/README.md
-      - CASE-003 — Deterministic controller: case-studies/CASE-003/README.md
-      - CASE-004 — Sovereign mesh: case-studies/CASE-004/README.md
+      - CASE-003 — Deterministic Controller: case-studies/CASE-003/README.md
+      - CASE-004 — Sovereign Mesh: case-studies/CASE-004/README.md
       - CASE-005 — Smart Greenhouse: case-studies/CASE-005/README.md
       - CASE-006 — Smart Warehouse: case-studies/CASE-006/README.md
       - CASE-007 — Observatory: case-studies/CASE-007/README.md
-      - CASE-008 — Civilizational model: case-studies/CASE-008/README.md
+      - CASE-008 — Civilizational Model: case-studies/CASE-008/README.md
       - CASE-009 — CAR-TWIN: case-studies/CASE-009/README.md
       - CASE-010 — Industrial Runtime: case-studies/CASE-010/README.md
   - Reference:
       - Foundations:
-          - Documentation overview: docs/README.md
+          - Documentation Overview: docs/README.md
           - Terminology: docs/foundations/TERMINOLOGY.md
-          - Deterministic control: docs/engineering/DETERMINISTIC_CONTROL.md
-          - Project candidate register: docs/PROJECT_CANDIDATE_REGISTER.md
-      - SEP source and governance:
-          - Repository overview: sep-overview.md
+          - Deterministic Control: docs/engineering/DETERMINISTIC_CONTROL.md
+          - Project Candidate Register: docs/PROJECT_CANDIDATE_REGISTER.md
+      - SEP Source & Governance:
+          - Repository Overview: sep-overview.md
           - Architecture: ARCHITECTURE.md
-          - Competency evidence matrix: COMPETENCY_EVIDENCE_MATRIX.md
-          - Qualification map: PROFESSIONAL_ENGINEERING_QUALIFICATION_MAP.md
-          - Portfolio snapshot: PORTFOLIO_MASTER_SNAPSHOT.md
-          - Wiki guide: WIKI_GUIDE.md
+          - Competency Evidence Matrix: COMPETENCY_EVIDENCE_MATRIX.md
+          - Qualification Map: PROFESSIONAL_ENGINEERING_QUALIFICATION_MAP.md
+          - Portfolio Snapshot: PORTFOLIO_MASTER_SNAPSHOT.md
+          - Wiki Guide: WIKI_GUIDE.md
 
 theme:
   name: material
@@ -90,11 +91,11 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
+    - navigation.expand
     - navigation.indexes
     - navigation.path
     - navigation.top
     - navigation.tracking
-    - navigation.prune
     - search.suggest
     - search.highlight
     - content.code.copy

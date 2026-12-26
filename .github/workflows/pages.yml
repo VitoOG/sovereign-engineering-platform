@@ -40,6 +40,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-wiki.txt
 
+      - name: Validate fixed global navigation
+        run: python tools/validate_navigation.py
+
       - name: Stage canonical and public source documentation
         env:
           GH_TOKEN: ${{ github.token }}
