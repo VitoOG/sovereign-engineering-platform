@@ -127,7 +127,7 @@ def rewrite_links(text,repo,commit,source_path,current_site,file_map,all_files,a
             path=unquote(parsed.path)
             resolved=posixpath.normpath(path.lstrip("/") if path.startswith("/") else posixpath.join(posixpath.dirname(source_path),path))
             if topic_re.search(resolved):
-                return f"[{label}]({PurePosixPath(resolved).name} (excluded from this public library))"
+                return f"{label} (not mirrored in this public library)"
             candidates=[resolved]
             if resolved in all_dirs: candidates += [posixpath.join(resolved,"README.md"),posixpath.join(resolved,"readme.md")]
             if resolved in ("",".",".."): candidates.append("README.md")
@@ -229,6 +229,8 @@ def rewrite_internal_links():
             raw=m.group(2).strip(); target,sep,title=raw.partition(" "); path,anchor_sep,anchor=target.partition("#")
             if not path or path.startswith(("/","#")) or "://" in path or path.startswith(("mailto:","tel:","data:")): return m.group(0)
             candidate=(doc.parent/unquote(path)).resolve()
+            if candidate == root/"README.md" and not candidate.is_file():
+                candidate = root/"index.md"
             try: candidate.relative_to(root)
             except ValueError: return m.group(0)
             if candidate.is_dir():
