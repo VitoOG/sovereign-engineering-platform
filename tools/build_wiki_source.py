@@ -22,7 +22,7 @@ def get_bytes(url, accept="*/*"):
         headers["Authorization"] = f"Bearer {token}"
         headers["X-GitHub-Api-Version"] = "2022-11-28"
     last = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urlopen(Request(url,headers=headers),timeout=45) as response:
                 return response.read()
@@ -30,7 +30,7 @@ def get_bytes(url, accept="*/*"):
             last = exc
             if getattr(exc,"code",None) not in (403,429,500,502,503,504,None) or attempt == 2:
                 break
-            time.sleep(1.5*(attempt+1))
+            time.sleep(2.0*(attempt+1))
     raise RuntimeError(f"GET failed: {url}: {last}") from last
 
 def api(url):
@@ -105,7 +105,8 @@ def download(snap):
             raise RuntimeError(f"Git blob SHA mismatch: {snap['repo']}/{item['path']}")
         return item["path"],data
     result={}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+    # Keep raw.githubusercontent.com below its shared backend connection ceiling.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         futures={pool.submit(one,item):item["path"] for item in snap["selected"]}
         for future in concurrent.futures.as_completed(futures):
             path=futures[future]
