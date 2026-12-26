@@ -1,155 +1,274 @@
 #!/usr/bin/env python3
-"""Stage and normalize canonical Markdown sources for the MkDocs build.
-
-Tracked Markdown files remain the source of truth. This script creates a
-temporary, ignored documentation tree so MkDocs can publish files that live
-across the repository without moving or duplicating them in Git.
-"""
-
+"""Build a read-only Pages library from this repo and registered public sources."""
 from __future__ import annotations
-
-import re
-import shutil
-import sys
+import concurrent.futures, hashlib, json, posixpath, re, shutil, sys, time
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote
-import posixpath
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, unquote, urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".wiki-src"
+MANIFEST = ROOT / "wiki-sources.json"
+LOCAL_DIRS = ("architecture","case-studies","docs","evidence","experiments","measurements",
+              "projects","protocols","schemas","scripts","tests")
+LINK = re.compile(r"(!?)\[([^\]]+)\]\(([^)]+)\)")
+FENCE = re.compile(r"^\s*(\x60{3,}|~{3,})")
 
-SOURCE_DIRECTORIES = (
-    "architecture",
-    "case-studies",
-    "docs",
-    "evidence",
-    "experiments",
-    "measurements",
-    "projects",
-    "protocols",
-    "schemas",
-    "scripts",
-    "tests",
-)
-ASSET_SOURCE = ROOT / "wiki-assets" / "brand.css"
-ASSET_DESTINATION = DEST / "stylesheets" / "brand.css"
-MARKDOWN_LINK_TARGET = re.compile(r"(?<!!)(\]\()([^)]+)(\))")
+def get_bytes(url, accept="*/*"):
+    headers = {"User-Agent":"SEP-Wiki-Builder/1.0","Accept":accept}
+    last = None
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url,headers=headers),timeout=45) as response:
+                return response.read()
+        except (HTTPError,URLError,TimeoutError) as exc:
+            last = exc
+            if getattr(exc,"code",None) not in (403,429,500,502,503,504,None) or attempt == 2:
+                break
+            time.sleep(1.5*(attempt+1))
+    raise RuntimeError(f"GET failed: {url}: {last}") from last
 
+def api(url):
+    try:
+        return json.loads(get_bytes(url,"application/vnd.github+json").decode("utf-8"))
+    except (UnicodeDecodeError,json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Invalid GitHub API response: {url}") from exc
 
-def rewrite_internal_links() -> int:
-    """Map directory links to their README section pages and root README to index."""
-    changes = 0
-    destination_root = DEST.resolve()
+def git_blob_sha(data):
+    return hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
 
-    for source_file in DEST.rglob("*.md"):
-        original = source_file.read_text(encoding="utf-8")
+def raw_url(repo,commit,path):
+    return f"https://raw.githubusercontent.com/{repo}/{commit}/{quote(path,safe='/@:+,.-_()')}"
 
-        def replace_target(match: re.Match[str]) -> str:
-            nonlocal changes
-            raw_target = match.group(2).strip()
-            target, separator, suffix = raw_target.partition(" ")
-            if target.startswith("<") and target.endswith(">"):
-                return match.group(0)
+def blob_url(repo,commit,path):
+    return f"https://github.com/{repo}/blob/{commit}/{quote(path,safe='/@:+,.-_()')}"
 
-            path_part, fragment_separator, fragment = target.partition("#")
-            if (
-                not path_part
-                or path_part.startswith(("/", "#"))
-                or "://" in path_part
-                or path_part.startswith(("mailto:", "tel:", "data:"))
-            ):
-                return match.group(0)
+def tree_url(repo,commit,path=""):
+    base=f"https://github.com/{repo}/tree/{commit}"
+    return f"{base}/{quote(path,safe='/@:+,.-_()')}" if path else base
 
-            candidate = (source_file.parent / unquote(path_part)).resolve()
-            try:
-                candidate.relative_to(destination_root)
-            except ValueError:
-                return match.group(0)
+def site_path(slug,path):
+    parts=list(PurePosixPath(path).parts)
+    if parts[-1].casefold()=="readme.md": parts[-1]="index.md"
+    if PurePosixPath(path).suffix.casefold()==".pdf": parts.insert(0,"files")
+    return PurePosixPath("library",slug,*parts).as_posix()
 
-            # The root README is published as the site homepage (index.md).
-            if candidate == destination_root / "README.md" and not candidate.exists():
-                candidate = destination_root / "index.md"
+def safe_write(path,data):
+    try: path.resolve().relative_to(DEST.resolve())
+    except ValueError as exc: raise RuntimeError(f"Outside staging root: {path}") from exc
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(data)
 
-            if candidate.is_dir() and (candidate / "README.md").is_file():
-                candidate = candidate / "README.md"
+def snapshot(source,manifest):
+    repo=source["repository"]
+    owner,name=repo.split("/",1)
+    root=f"https://api.github.com/repos/{owner}/{name}"
+    info=api(root)
+    if info.get("private") is True or info.get("visibility")!="public":
+        raise RuntimeError(f"Source is not confirmed public: {repo}")
+    branch=source.get("branch","main")
+    ref=api(f"{root}/branches/{quote(branch,safe='')}")
+    commit=ref.get("commit",{}).get("sha")
+    tree_sha=ref.get("commit",{}).get("commit",{}).get("tree",{}).get("sha")
+    if not commit or not tree_sha: raise RuntimeError(f"Cannot resolve {repo}@{branch}")
+    tree=api(f"{root}/git/trees/{tree_sha}?recursive=1")
+    if tree.get("truncated"): raise RuntimeError(f"Truncated Git tree: {repo}")
+    exts={x.casefold() for x in source.get("include_extensions",[".md"])}
+    skip_dirs={x.casefold() for x in manifest.get("exclude_path_segments",[])}
+    skip_names={x.casefold() for x in manifest.get("exclude_file_names",[])}
+    topic_re=re.compile(manifest.get("exclude_topic_pattern",r"(?!)"),re.I)
+    max_size=int(source.get("max_file_bytes",524288))
+    selected,skipped=[],0
+    for item in tree.get("tree",[]):
+        if item.get("type")!="blob" or item.get("mode")=="120000": continue
+        path=item["path"]; parts=PurePosixPath(path).parts
+        if PurePosixPath(path).suffix.casefold() not in exts: continue
+        if any(p.startswith(".") or p.casefold() in skip_dirs for p in parts): skipped+=1
+        elif parts[-1].casefold() in skip_names or topic_re.search(path): skipped+=1
+        elif int(item.get("size",0))>max_size: skipped+=1
+        else: selected.append(item)
+    if not selected and not source.get("allow_empty",False):
+        raise RuntimeError(f"No documents selected for {repo}")
+    return {"source":source,"repo":repo,"commit":commit,"tree":tree["tree"],
+            "selected":sorted(selected,key=lambda x:x["path"].casefold()),
+            "skipped":skipped,"topic_re":topic_re}
 
-            if not candidate.is_file():
-                return match.group(0)
+def download(snap):
+    def one(item):
+        data=get_bytes(raw_url(snap["repo"],snap["commit"],item["path"]))
+        if item.get("sha") and git_blob_sha(data)!=item["sha"]:
+            raise RuntimeError(f"Git blob SHA mismatch: {snap['repo']}/{item['path']}")
+        return item["path"],data
+    result={}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        futures={pool.submit(one,item):item["path"] for item in snap["selected"]}
+        for future in concurrent.futures.as_completed(futures):
+            path=futures[future]
+            try: result[path]=future.result()[1]
+            except Exception as exc: raise RuntimeError(f"Cannot fetch {snap['repo']}/{path}: {exc}") from exc
+    return result
 
-            relative_target = posixpath.relpath(
-                candidate.relative_to(destination_root).as_posix(),
-                source_file.parent.resolve().relative_to(destination_root).as_posix() or ".",
-            )
-            rewritten = relative_target
-            if fragment_separator:
-                rewritten += "#" + fragment
-            if separator:
-                rewritten += " " + suffix
+def rewrite_links(text,repo,commit,source_path,current_site,file_map,all_files,all_dirs,topic_re):
+    output=[]; fenced=False; fence_char=""; fence_len=0
+    for line in text.splitlines(keepends=True):
+        marker=FENCE.match(line)
+        if marker:
+            value=marker.group(1)
+            if not fenced: fenced,fence_char,fence_len=True,value[0],len(value)
+            elif value[0]==fence_char and len(value)>=fence_len: fenced=False
+            output.append(line); continue
+        if fenced: output.append(line); continue
+        def replace(m):
+            image,label,raw=bool(m.group(1)),m.group(2),m.group(3).strip()
+            bits=raw.split(None,1); target=bits[0]; suffix=" "+bits[1] if len(bits)>1 else ""
+            parsed=urlsplit(target)
+            if parsed.scheme or parsed.netloc or not parsed.path: return m.group(0)
+            path=unquote(parsed.path)
+            resolved=posixpath.normpath(path.lstrip("/") if path.startswith("/") else posixpath.join(posixpath.dirname(source_path),path))
+            if topic_re.search(resolved):
+                return f"[{label}]({PurePosixPath(resolved).name} (excluded from this public library))"
+            candidates=[resolved]
+            if resolved in all_dirs: candidates += [posixpath.join(resolved,"README.md"),posixpath.join(resolved,"readme.md")]
+            if resolved in ("",".",".."): candidates.append("README.md")
+            if not image:
+                for candidate in candidates:
+                    if candidate in file_map and candidate.casefold().endswith(".md"):
+                        rel=posixpath.relpath(file_map[candidate],posixpath.dirname(current_site))
+                        url=quote(rel,safe="/-._~()")
+                        if parsed.query: url+="?"+parsed.query
+                        if parsed.fragment: url+="#"+parsed.fragment
+                        return f"[{label}]({url}{suffix})"
+            if resolved.startswith("../") or resolved in ("",".",".."): url=tree_url(repo,commit)
+            elif image and resolved in all_files: url=raw_url(repo,commit,resolved)
+            elif resolved in all_dirs or path.endswith("/"): url=tree_url(repo,commit,resolved)
+            else: url=blob_url(repo,commit,resolved)
+            if parsed.query: url+="?"+parsed.query
+            if parsed.fragment: url+="#"+parsed.fragment
+            return f"{m.group(1)}[{label}]({url}{suffix})"
+        output.append(LINK.sub(replace,line))
+    return "".join(output)
 
-            if rewritten != raw_target:
-                changes += 1
-                return match.group(1) + rewritten + match.group(3)
-            return match.group(0)
+def import_source(snap):
+    source,repo,commit=snap["source"],snap["repo"],snap["commit"]; slug=source["slug"]
+    data_map=download(snap)
+    all_files={x["path"] for x in snap["tree"] if x.get("type")=="blob"}
+    all_dirs={x["path"] for x in snap["tree"] if x.get("type")=="tree"}
+    file_map={x["path"]:site_path(slug,x["path"]) for x in snap["selected"]}
+    if len(set(file_map.values()))!=len(file_map): raise RuntimeError(f"Path collision: {repo}")
+    md_count=binary_count=0
+    for item in snap["selected"]:
+        path=item["path"]; dest=DEST/file_map[path]
+        if PurePosixPath(path).suffix.casefold()==".md":
+            try: text=data_map[path].decode("utf-8-sig")
+            except UnicodeDecodeError as exc: raise RuntimeError(f"Non-UTF-8 Markdown: {repo}/{path}") from exc
+            text=rewrite_links(text,repo,commit,path,file_map[path],file_map,all_files,all_dirs,snap["topic_re"])
+            text+=(f"\n\n---\n\n**Source file:** [{repo}/{path}]({blob_url(repo,commit,path)})  \n"
+                   f"**Source commit:** [{commit[:12]}](https://github.com/{repo}/commit/{commit})  \n"
+                   "**Publication:** read-only rendering; the upstream repository remains authoritative.\n")
+            safe_write(dest,text.encode("utf-8")); md_count+=1
+        else:
+            safe_write(dest,data_map[path]); binary_count+=1
+    source_url=f"https://github.com/{repo}"
+    if "README.md" not in data_map:
+        lines=[f"# {source['title']}","",source.get("summary",""),"",
+               f"**Source repository:** [{repo}]({source_url})  ",
+               f"**Source revision:** [{commit[:12]}](https://github.com/{repo}/commit/{commit})  ",
+               "**Publication:** read-only rendering of public source files.",""]
+        if source.get("live_url"): lines += [f"**Live application:** [Open]({source['live_url']})",""]
+        for item in snap["selected"]:
+            path=item["path"]
+            if PurePosixPath(path).suffix.casefold() in (".md",".pdf"):
+                rel=posixpath.relpath(file_map[path],f"library/{slug}")
+                lines.append(f"- [{PurePosixPath(path).name}]({quote(rel,safe='/ -._~()')})")
+        safe_write(DEST/"library"/slug/"index.md","\n".join(lines).encode())
+    return {"repository":repo,"slug":slug,"title":source["title"],
+            "category":source.get("category","Other"),"summary":source.get("summary",""),
+            "commit":commit,"markdown":md_count,"binary":binary_count,"skipped":snap["skipped"],
+            "source_url":source_url,"live_url":source.get("live_url")}
 
-        updated = MARKDOWN_LINK_TARGET.sub(replace_target, original)
-        if updated != original:
-            source_file.write_text(updated, encoding="utf-8")
+def write_library_index(results):
+    categories={}
+    for item in results: categories.setdefault(item["category"],[]).append(item)
+    lines=["# Engineering Library","",
+      "A book-like, searchable reading layer over the public engineering repositories.","",
+      "GitHub remains the source of truth. Pages renders selected public Markdown and PDF artifacts as read-only pages. Each imported Markdown page links to its exact upstream file and commit.","",
+      "**Scope:** only repositories verified as public during the build are imported. Private repositories are not queried, named or copied. Pentest, offensive security research and bug-bounty material is excluded. General defensive/security architecture is retained when it is part of systems engineering rather than offensive testing.","",
+      "## Source library",""]
+    for category,items in categories.items():
+        lines += [f"### {category}",""]
+        for item in items:
+            lines.append(f"- [{item['title']}](./{item['slug']}/) — {item['summary']} [GitHub source]({item['source_url']}) · [commit {item['commit'][:12]}]({item['source_url']}/commit/{item['commit']})")
+            if item.get("live_url"): lines.append(f"  - [Live application]({item['live_url']})")
+        lines.append("")
+    lines += ["## Publication model","",
+      "- Source branch: main for each registered public repository.",
+      "- Each build resolves branch main to one immutable commit SHA.",
+      "- Downloaded files are checked against Git blob SHA-1 before publication.",
+      "- Links to imported Markdown pages stay inside this library; other source/code/asset links point to the pinned GitHub revision.",
+      "- The scheduled build refreshes the library daily; pushes to this repository also trigger a refresh.",
+      "- No source repository is modified by this publishing process.",""]
+    safe_write(DEST/"library"/"index.md","\n".join(lines).encode("utf-8"))
 
-    return changes
+def sync_public_library():
+    manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    snapshots=[snapshot(s,manifest) for s in manifest.get("sources",[])]
+    for snap in snapshots: print(f"Verified public source {snap['repo']} @ {snap['commit'][:12]} ({len(snap['selected'])} files)")
+    results=[import_source(snap) for snap in snapshots]
+    for item in results: print(f"Imported {item['repository']}: {item['markdown']} Markdown, {item['binary']} binary, {item['skipped']} filtered/oversized")
+    if not results: raise RuntimeError("No public sources registered.")
+    write_library_index(results)
+    return results
 
+def rewrite_internal_links():
+    changed=0; root=DEST.resolve(); target_only=re.compile(r"(?<!!)(\]\()([^)]+)(\))")
+    for doc in DEST.rglob("*.md"):
+        original=doc.read_text(encoding="utf-8")
+        def replace(m):
+            nonlocal changed
+            raw=m.group(2).strip(); target,sep,title=raw.partition(" "); path,anchor_sep,anchor=target.partition("#")
+            if not path or path.startswith(("/","#")) or "://" in path or path.startswith(("mailto:","tel:","data:")): return m.group(0)
+            candidate=(doc.parent/unquote(path)).resolve()
+            try: candidate.relative_to(root)
+            except ValueError: return m.group(0)
+            if candidate.is_dir():
+                for name in ("index.md","README.md"):
+                    index=candidate/name
+                    if index.is_file(): candidate=index; break
+            if not candidate.is_file(): return m.group(0)
+            relative=posixpath.relpath(candidate.relative_to(root).as_posix(),doc.parent.resolve().relative_to(root).as_posix() or ".")
+            if anchor_sep: relative+="#"+anchor
+            if sep: relative+=" "+title
+            if relative!=raw: changed+=1; return m.group(1)+relative+m.group(3)
+            return m.group(0)
+        updated=target_only.sub(replace,original)
+        if updated!=original: doc.write_text(updated,encoding="utf-8")
+    return changed
 
-def main() -> int:
-    missing = [name for name in SOURCE_DIRECTORIES if not (ROOT / name).is_dir()]
-    if missing:
-        print(f"ERROR: required documentation directories are missing: {', '.join(missing)}", file=sys.stderr)
-        return 2
-
-    readme = ROOT / "README.md"
-    if not readme.is_file():
-        print("ERROR: root README.md is required as the wiki landing page.", file=sys.stderr)
-        return 2
-
-    if not ASSET_SOURCE.is_file():
-        print(f"ERROR: wiki theme asset is missing: {ASSET_SOURCE}", file=sys.stderr)
-        return 2
-
-    root_markdown = sorted(ROOT.glob("*.md"))
-    if any(path.name.lower() == "index.md" for path in root_markdown):
-        print("ERROR: root index.md conflicts with the generated README landing page.", file=sys.stderr)
-        return 2
-
-    if DEST.exists():
-        shutil.rmtree(DEST)
+def main():
+    missing=[d for d in LOCAL_DIRS if not (ROOT/d).is_dir()]
+    if missing: raise RuntimeError(f"Missing documentation directories: {', '.join(missing)}")
+    if not (ROOT/"README.md").is_file() or not (ROOT/"wiki-assets"/"brand.css").is_file():
+        raise RuntimeError("Root README.md and wiki-assets/brand.css are required.")
+    if any(p.name.casefold()=="index.md" for p in ROOT.glob("*.md")): raise RuntimeError("Root index.md conflicts with homepage.")
+    if DEST.exists(): shutil.rmtree(DEST)
     DEST.mkdir(parents=True)
-
-    for name in SOURCE_DIRECTORIES:
-        shutil.copytree(
-            ROOT / name,
-            DEST / name,
-            ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"),
-        )
-
-    # The existing repository README becomes the Pages homepage. No source
-    # document is edited or moved.
-    shutil.copy2(readme, DEST / "index.md")
-
-    for path in root_markdown:
-        if path.name == "README.md":
-            continue
-        shutil.copy2(path, DEST / path.name)
-
-    ASSET_DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ASSET_SOURCE, ASSET_DESTINATION)
-
-    rewritten_links = rewrite_internal_links()
-    markdown_count = sum(1 for path in DEST.rglob("*.md") if path.is_file())
-    file_count = sum(1 for path in DEST.rglob("*") if path.is_file())
-    print(f"Wiki source staged at: {DEST}")
-    print(f"Markdown pages: {markdown_count}")
-    print(f"Total staged files: {file_count}")
-    print(f"Internal links normalized for the site: {rewritten_links}")
+    for name in LOCAL_DIRS:
+        shutil.copytree(ROOT/name,DEST/name,ignore=shutil.ignore_patterns("__pycache__",".DS_Store"))
+    shutil.copy2(ROOT/"README.md",DEST/"index.md")
+    for path in ROOT.glob("*.md"):
+        if path.name!="README.md": shutil.copy2(path,DEST/path.name)
+    (DEST/"stylesheets").mkdir(parents=True,exist_ok=True)
+    shutil.copy2(ROOT/"wiki-assets"/"brand.css",DEST/"stylesheets"/"brand.css")
+    imported=sync_public_library(); rewrites=rewrite_internal_links()
+    print(f"Wiki Markdown pages: {sum(1 for p in DEST.rglob('*.md') if p.is_file())}")
+    print(f"Staged files: {sum(1 for p in DEST.rglob('*') if p.is_file())}")
+    print(f"Imported external Markdown pages: {sum(x['markdown'] for x in imported)}")
+    print(f"Local links normalized: {rewrites}")
     return 0
 
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=="__main__":
+    try: raise SystemExit(main())
+    except Exception as exc:
+        print(f"ERROR: wiki build failed: {exc}",file=sys.stderr)
+        raise SystemExit(1)
