@@ -280,7 +280,7 @@ def write_library_index(results):
         for item in items:
             lines.append(f"#### [{item['title']}](./{item['slug']}/)")
             lines.append(item["summary"])
-            lines.append(f"[Browse contents](./{item['slug']}/contents/) · [GitHub source]({item['source_url']}) · [commit {item['commit'][:12]}]({item['source_url']}/commit/{item['commit']})")
+            lines.append(f"[Browse contents](./{item['slug']}/contents.md) · [GitHub source]({item['source_url']}) · [commit {item['commit'][:12]}]({item['source_url']}/commit/{item['commit']})")
             if item.get("live_url"):
                 lines.append(f"[Live application]({item['live_url']})")
             lines.append("")
