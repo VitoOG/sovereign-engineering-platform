@@ -14,6 +14,7 @@ strict: true
 # may change without changing this navigation tree.
 nav:
   - Start: index.md
+  - Directory: directory-tree.md
   - Library:
       - Overview: library/index.md
       - CEA & CPBS:

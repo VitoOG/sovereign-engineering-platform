@@ -11,9 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "mkdocs.yml"
 
 # Exact labels, order and routes are intentional. Add new documents to the
-# generated per-source Contents pages; change this contract only by design.
+# generated per-source Contents pages and Directory Tree; change this contract
+# only by design.
 EXPECTED_NAV = [
     {"Start": "index.md"},
+    {"Directory": "directory-tree.md"},
     {"Library": [
         {"Overview": "library/index.md"},
         {"CEA & CPBS": [
