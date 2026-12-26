@@ -209,6 +209,7 @@ def write_home_page():
         "",
         "| Section | Contents |",
         "|---|---|",
+        "| [Directory Tree](directory-tree.md) | Browse the complete published directory and document hierarchy. |",
         "| [Engineering Library](library/) | Public source repositories, CEA/CPBS documentation, engineering software, business research and professional profile. |",
         "| [Architecture](architecture/) | CPS control loop, layer contracts, evidence, reliability and authority boundaries. |",
         "| [Projects](projects/) | ERICA OS, Smart Greenhouse, Edge Data Fabric, runtime and related engineering projects. |",
@@ -218,6 +219,7 @@ def write_home_page():
         "",
         "## Reading and navigation",
         "",
+        "- Use the **Directory** tab to browse the complete published folder and file hierarchy.",
         "- Use the **Library** tab to select a source repository and open its table of contents.",
         "- Use search to find a term across the published documents.",
         "- Use the source and commit links at the bottom of imported pages to inspect the authoritative GitHub revision.",
@@ -229,6 +231,65 @@ def write_home_page():
         "",
     ]
     safe_write(DEST/"index.md","\n".join(lines).encode("utf-8"))
+
+
+def write_directory_tree():
+    """Generate a collapsible tree of the documents actually staged for publication."""
+    root = {"dirs": {}, "files": []}
+    published_files = [
+        path for path in DEST.rglob("*")
+        if path.is_file()
+        and path != DEST / "directory-tree.md"
+        and path.suffix.casefold() in (".md", ".pdf")
+    ]
+    for path in sorted(published_files, key=lambda value: value.relative_to(DEST).as_posix().casefold()):
+        relative = PurePosixPath(path.relative_to(DEST).as_posix())
+        node = root
+        for part in relative.parts[:-1]:
+            node = node["dirs"].setdefault(part, {"dirs": {}, "files": []})
+        node["files"].append(relative)
+
+    def label_for(path):
+        name = path.name
+        if name.casefold() == "readme.md":
+            return "README"
+        if name.casefold() == "index.md":
+            return "Overview"
+        if name.casefold() == "contents.md":
+            return "Contents"
+        if path.suffix.casefold() == ".pdf":
+            return f"{path.stem} (PDF)"
+        return path.stem
+
+    def render_node(node, level=0):
+        output = []
+        prefix = "    " * level
+        for path in sorted(node["files"], key=lambda value: value.as_posix().casefold()):
+            href = quote(path.as_posix(), safe="/-._~()")
+            output.append(f"{prefix}- [{label_for(path)}]({href})")
+        for name, child in sorted(node["dirs"].items(), key=lambda item: item[0].casefold()):
+            safe_name = name.replace("\\", "\\\\").replace('"', '\\"')
+            output.append(f'{prefix}??? abstract "{safe_name}/"')
+            output.extend(render_node(child, level + 1))
+        return output
+
+    folder_count = sum(1 for path in DEST.rglob("*") if path.is_dir())
+    lines = [
+        "# Directory Tree",
+        "",
+        "Browse the published documentation by its actual folder structure. Expand a directory to reveal its subdirectories and documents; select a file to open its rendered page.",
+        "",
+        f"**Published documents:** {len(published_files)}  ",
+        f"**Directories:** {folder_count}",
+        "",
+        "This tree is generated from the staged publication set on every build. It includes only files that passed the public-source allowlist and exclusion rules. Private repositories and excluded security-research material are not present.",
+        "",
+    ]
+    lines.extend(render_node(root))
+    if not published_files:
+        raise RuntimeError("Directory tree cannot be empty: no published Markdown or PDF files found.")
+    safe_write(DEST / "directory-tree.md", "\n".join(lines).encode("utf-8"))
+    print(f"Directory tree generated: {folder_count} directories, {len(published_files)} documents")
 
 def import_source(snap):
     source,repo,commit=snap["source"],snap["repo"],snap["commit"]; slug=source["slug"]
@@ -295,6 +356,7 @@ def sync_public_library():
     for item in results: print(f"Imported {item['repository']}: {item['markdown']} Markdown, {item['binary']} binary, {item['skipped']} filtered/oversized")
     if not results: raise RuntimeError("No public sources registered.")
     write_library_index(results)
+    write_directory_tree()
     return results
 
 def rewrite_internal_links():
