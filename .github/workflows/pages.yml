@@ -5,9 +5,12 @@ on:
     branches:
       - main
       - docs/pages-wiki
+      - docs/public-engineering-library
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,7 +40,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-wiki.txt
 
-      - name: Stage canonical documentation
+      - name: Stage canonical and public source documentation
         run: python tools/build_wiki_source.py
 
       - name: Build site and validate links
