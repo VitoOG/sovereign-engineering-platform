@@ -1,6 +1,6 @@
 site_name: Sovereign Engineering Platform
 site_url: https://vitoog.github.io/sovereign-engineering-platform/
-site_description: Public engineering architecture and evidence framework for cyber-physical systems and sovereign infrastructure.
+site_description: Public engineering architecture, CEA/CPBS source documentation and engineering knowledge library.
 repo_name: VitoOG/sovereign-engineering-platform
 repo_url: https://github.com/VitoOG/sovereign-engineering-platform
 copyright: "© 2026 Viktors Simonenko"
@@ -17,7 +17,8 @@ theme:
   icon:
     repo: fontawesome/brands/github
   features:
-    - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.indexes
     - navigation.path
