@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a read-only Pages library from this repo and registered public sources."""
 from __future__ import annotations
-import concurrent.futures, hashlib, json, posixpath, re, shutil, sys, time
+import concurrent.futures, hashlib, json, os, posixpath, re, shutil, sys, time
 from pathlib import Path, PurePosixPath
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urlsplit
@@ -17,6 +17,10 @@ FENCE = re.compile(r"^\s*(\x60{3,}|~{3,})")
 
 def get_bytes(url, accept="*/*"):
     headers = {"User-Agent":"SEP-Wiki-Builder/1.0","Accept":accept}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+        headers["X-GitHub-Api-Version"] = "2022-11-28"
     last = None
     for attempt in range(3):
         try:
