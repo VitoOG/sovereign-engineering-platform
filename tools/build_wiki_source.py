@@ -273,7 +273,10 @@ def write_directory_tree():
             output.extend(render_node(child, level + 1))
         return output
 
-    folder_count = sum(1 for path in DEST.rglob("*") if path.is_dir())
+    def count_directories(node):
+        return len(node["dirs"]) + sum(count_directories(child) for child in node["dirs"].values())
+
+    folder_count = count_directories(root)
     lines = [
         "# Directory Tree",
         "",
