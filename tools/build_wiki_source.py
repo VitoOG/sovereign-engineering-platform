@@ -153,6 +153,82 @@ def rewrite_links(text,repo,commit,source_path,current_site,file_map,all_files,a
         output.append(LINK.sub(replace,line))
     return "".join(output)
 
+def write_source_contents(snap,file_map):
+    """Create a compact, directory-grouped table of contents for one source."""
+    source=snap["source"]
+    repo=snap["repo"]
+    commit=snap["commit"]
+    slug=source["slug"]
+    source_url=f"https://github.com/{repo}"
+    groups={}
+    for item in snap["selected"]:
+        path=item["path"]
+        ext=PurePosixPath(path).suffix.casefold()
+        if ext not in (".md",".pdf"):
+            continue
+        parent=PurePosixPath(path).parent.as_posix()
+        group="Repository overview" if parent=="." else parent
+        groups.setdefault(group,[]).append(path)
+
+    lines=[
+        f"# {source['title']} — Contents",
+        "",
+        f"**Repository:** [{repo}]({source_url})  ",
+        f"**Revision:** [{commit[:12]}]({source_url}/commit/{commit})  ",
+        f"**Documents:** {sum(len(v) for v in groups.values())}",
+        "",
+        "[Repository overview](./) · [Open source repository](" + source_url + ")",
+        "",
+        "This is the table of contents for the read-only Pages reader. Each document is rendered as a page; its footer identifies the exact GitHub source file and commit.",
+        "",
+    ]
+    for group in sorted(groups,key=lambda value:(value!="Repository overview",value.casefold())):
+        lines.extend([f"## {group}", ""])
+        for path in sorted(groups[group],key=lambda value:value.casefold()):
+            destination=file_map[path]
+            relative=posixpath.relpath(destination,f"library/{slug}")
+            label=PurePosixPath(path).name
+            if label.casefold()=="readme.md":
+                label=PurePosixPath(path).parent.name or source["title"]
+            lines.append(f"- [{label}]({quote(relative,safe='/-._~()')})")
+        lines.append("")
+    safe_write(DEST/"library"/slug/"contents.md","\n".join(lines).encode("utf-8"))
+
+
+def write_home_page():
+    """Generate a short library-oriented homepage instead of exposing the raw README."""
+    lines=[
+        "# Sovereign Engineering Library",
+        "",
+        "A readable browser for the public engineering documentation.",
+        "",
+        "The original GitHub repositories remain the source of truth. This Pages site is the reading, search and navigation layer.",
+        "",
+        "## Browse the library",
+        "",
+        "| Section | Contents |",
+        "|---|---|",
+        "| [Engineering Library](library/) | Public source repositories, CEA/CPBS documentation, engineering software, business research and professional profile. |",
+        "| [Architecture](architecture/) | CPS control loop, layer contracts, evidence, reliability and authority boundaries. |",
+        "| [Projects](projects/) | ERICA OS, Smart Greenhouse, Edge Data Fabric, runtime and related engineering projects. |",
+        "| [Case Studies](case-studies/) | Evidence-labeled engineering case studies and maturity boundaries. |",
+        "| [Foundations](docs/) | Terminology, engineering methods, systems concepts and reference material. |",
+        "| [SEP source overview](sep-overview.md) | Original repository README and platform positioning. |",
+        "",
+        "## Reading and navigation",
+        "",
+        "- Use the **Library** tab to select a source repository and open its table of contents.",
+        "- Use search to find a term across the published documents.",
+        "- Use the source and commit links at the bottom of imported pages to inspect the authoritative GitHub revision.",
+        "- Use the document outline on the right to move within long technical pages.",
+        "",
+        "## Publication boundary",
+        "",
+        "Only repositories verified as public are imported. Private repositories are not queried or copied. Pentest, offensive security research and bug-bounty material is excluded. Source documents retain their own maturity and verification statements.",
+        "",
+    ]
+    safe_write(DEST/"index.md","\n".join(lines).encode("utf-8"))
+
 def import_source(snap):
     source,repo,commit=snap["source"],snap["repo"],snap["commit"]; slug=source["slug"]
     data_map=download(snap)
@@ -178,14 +254,11 @@ def import_source(snap):
         lines=[f"# {source['title']}","",source.get("summary",""),"",
                f"**Source repository:** [{repo}]({source_url})  ",
                f"**Source revision:** [{commit[:12]}](https://github.com/{repo}/commit/{commit})  ",
-               "**Publication:** read-only rendering of public source files.",""]
+               "**Publication:** read-only rendering of public source files.","",
+               "[Open table of contents](contents.md)",""]
         if source.get("live_url"): lines += [f"**Live application:** [Open]({source['live_url']})",""]
-        for item in snap["selected"]:
-            path=item["path"]
-            if PurePosixPath(path).suffix.casefold() in (".md",".pdf"):
-                rel=posixpath.relpath(file_map[path],f"library/{slug}")
-                lines.append(f"- [{PurePosixPath(path).name}]({quote(rel,safe='/ -._~()')})")
         safe_write(DEST/"library"/slug/"index.md","\n".join(lines).encode())
+    write_source_contents(snap,file_map)
     return {"repository":repo,"slug":slug,"title":source["title"],
             "category":source.get("category","Other"),"summary":source.get("summary",""),
             "commit":commit,"markdown":md_count,"binary":binary_count,"skipped":snap["skipped"],
@@ -193,25 +266,24 @@ def import_source(snap):
 
 def write_library_index(results):
     categories={}
-    for item in results: categories.setdefault(item["category"],[]).append(item)
-    lines=["# Engineering Library","",
-      "A book-like, searchable reading layer over the public engineering repositories.","",
-      "GitHub remains the source of truth. Pages renders selected public Markdown and PDF artifacts as read-only pages. Each imported Markdown page links to its exact upstream file and commit.","",
-      "**Scope:** only repositories verified as public during the build are imported. Private repositories are not queried, named or copied. Pentest, offensive security research and bug-bounty material is excluded. General defensive/security architecture is retained when it is part of systems engineering rather than offensive testing.","",
-      "## Source library",""]
+    for item in results:
+        categories.setdefault(item["category"],[]).append(item)
+    lines=[
+        "# Engineering Library","",
+        "Choose a source collection below. Each collection has a repository overview and a directory-grouped contents page; individual documents open as normal Pages pages.","",
+        "**Source of truth:** GitHub. **Reader:** this Pages site. Every imported page carries its source file and immutable commit link.","",
+        "**Publication boundary:** only repositories verified as public are imported. Private sources are not queried or copied. Pentest, offensive security research and bug-bounty materials are excluded.","",
+        "## Collections","",
+    ]
     for category,items in categories.items():
-        lines += [f"### {category}",""]
+        lines.extend([f"### {category}",""])
         for item in items:
-            lines.append(f"- [{item['title']}](./{item['slug']}/) — {item['summary']} [GitHub source]({item['source_url']}) · [commit {item['commit'][:12]}]({item['source_url']}/commit/{item['commit']})")
-            if item.get("live_url"): lines.append(f"  - [Live application]({item['live_url']})")
-        lines.append("")
-    lines += ["## Publication model","",
-      "- Source branch: main for each registered public repository.",
-      "- Each build resolves branch main to one immutable commit SHA.",
-      "- Downloaded files are checked against Git blob SHA-1 before publication.",
-      "- Links to imported Markdown pages stay inside this library; other source/code/asset links point to the pinned GitHub revision.",
-      "- The scheduled build refreshes the library daily; pushes to this repository also trigger a refresh.",
-      "- No source repository is modified by this publishing process.",""]
+            lines.append(f"#### [{item['title']}](./{item['slug']}/)")
+            lines.append(item["summary"])
+            lines.append(f"[Browse contents](./{item['slug']}/contents/) · [GitHub source]({item['source_url']}) · [commit {item['commit'][:12]}]({item['source_url']}/commit/{item['commit']})")
+            if item.get("live_url"):
+                lines.append(f"[Live application]({item['live_url']})")
+            lines.append("")
     safe_write(DEST/"library"/"index.md","\n".join(lines).encode("utf-8"))
 
 def sync_public_library():
@@ -261,9 +333,10 @@ def main():
     DEST.mkdir(parents=True)
     for name in LOCAL_DIRS:
         shutil.copytree(ROOT/name,DEST/name,ignore=shutil.ignore_patterns("__pycache__",".DS_Store"))
-    shutil.copy2(ROOT/"README.md",DEST/"index.md")
+    shutil.copy2(ROOT/"README.md",DEST/"sep-overview.md")
     for path in ROOT.glob("*.md"):
-        if path.name!="README.md": shutil.copy2(path,DEST/path.name)
+        if path.name not in ("README.md","index.md"): shutil.copy2(path,DEST/path.name)
+    write_home_page()
     (DEST/"stylesheets").mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/"wiki-assets"/"brand.css",DEST/"stylesheets"/"brand.css")
     imported=sync_public_library(); rewrites=rewrite_internal_links()
