@@ -104,7 +104,7 @@ FORBIDDEN_FEATURES = {"navigation.prune"}
 
 
 def main() -> int:
-    data = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    data = yaml.load(CONFIG.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     actual_nav = data.get("nav")
     if actual_nav != EXPECTED_NAV:
         print("ERROR: mkdocs.yml navigation differs from the locked contract.", file=sys.stderr)
