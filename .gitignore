@@ -1,0 +1,8 @@
+# Generated documentation source and static site
+.wiki-src/
+site/
+
+# Python tooling
+.venv/
+__pycache__/
+*.py[cod]
