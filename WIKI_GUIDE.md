@@ -70,11 +70,14 @@ https://vitoog.github.io/sovereign-engineering-platform/library/
 
 ## Site behavior
 
-- Book-like top-level navigation and directory-based document navigation.
-- Full-text search across rendered documents.
-- Mermaid architecture diagrams.
-- Light/dark mode and the engineering platform green/gold palette.
-- Direct access to the original GitHub repository and immutable source revision from imported pages.
+- Six compact top-level tabs: Start, Library, Architecture, Projects, Case Studies and Reference.
+- The homepage is a short reading index rather than the full technical repository README.
+- Each imported public repository has a generated, directory-grouped `contents.md` page.
+- Source documents open as individual Pages pages; the contents pages provide the book-style table of contents.
+- Full-text search covers the published Markdown corpus, including documents not pinned into the compact navigation.
+- Mermaid architecture diagrams, light/dark mode, and the engineering platform green/gold palette.
+- Imported documents show the exact GitHub repository, source path and immutable commit SHA.
+- Pentest, offensive security research and bug-bounty material is excluded; private repositories are never queried or imported.
 
 ## Toolchain
 
