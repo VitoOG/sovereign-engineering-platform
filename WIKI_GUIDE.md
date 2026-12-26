@@ -15,7 +15,7 @@ The GitHub Pages site is a generated, read-only browser over the engineering doc
 
 ## Public scope
 
-Only sources registered in `wiki-sources.json` are considered. Registration is explicit, not automatic discovery.
+Only sources registered in `wiki-sources.json` are considered. Registration is explicit, not automatic.
 
 Excluded:
 - Every private repository and private-only artifact.
@@ -68,12 +68,18 @@ Engineering Library index:
 
 https://vitoog.github.io/sovereign-engineering-platform/library/
 
+Directory Tree:
+
+https://vitoog.github.io/sovereign-engineering-platform/directory-tree/
+
 ## Site behavior
 
 - One locked global navigation tree defines the same top-level tabs, labels, order and routes across the site. Its exact structure is checked by `tools/validate_navigation.py` in CI.
 - Navigation labels use consistent English Title Case; product identifiers and acronyms retain their canonical spelling.
-- Source updates change the generated per-collection **Contents** pages and each document's local outline, not the global navigation. New documents do not enter the global menu automatically.
-- Six compact top-level tabs: Start, Library, Architecture, Projects, Case Studies and Reference.
+- Source updates change the generated per-collection **Contents** pages and **Directory Tree**, not the global navigation. New documents appear in the tree automatically.
+- The **Directory** tab opens a collapsible, hierarchical view of published folders and documents.
+- Directory entries are generated from the staged publication set; the tree cannot expose private repositories or files filtered out by the publication rules.
+- The page-local outline on the right continues to show headings from the currently open document.
 - The homepage is a short reading index rather than the full technical repository README.
 - Each imported public repository has a generated, directory-grouped `contents.md` page.
 - Source documents open as individual Pages pages; the contents pages provide the book-style table of contents.
