@@ -41,6 +41,8 @@ jobs:
           python -m pip install -r requirements-wiki.txt
 
       - name: Stage canonical and public source documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python tools/build_wiki_source.py
 
       - name: Build site and validate links
