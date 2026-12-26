@@ -1,21 +1,44 @@
-# Engineering Wiki
+# Engineering Wiki & Public Reading Library
 
-The GitHub Pages site is a generated, read-only presentation layer for the
-documentation already maintained in this repository.
+The GitHub Pages site is a generated, read-only browser over the engineering documentation held in this repository and selected public GitHub repositories. It is intended to behave like a searchable technical book, not a second source-of-truth repository.
 
-## Source of truth
+## Source of truth and provenance
 
-The tracked Markdown files remain canonical. The build stages the existing
-documentation directories into the ignored `.wiki-src/` directory and maps
-the repository's root `README.md` to the wiki homepage. It does not move,
-rewrite, or duplicate source documents in Git.
+- Tracked Markdown files in this repository remain canonical for the Sovereign Engineering Platform.
+- Public source repositories remain canonical for their own documents and artifacts.
+- `wiki-sources.json` is the explicit allowlist of public repositories and allowed file types.
+- The builder confirms repository visibility is `public` at build time. It does not query or enumerate private repositories.
+- Each imported file is fetched from a resolved commit SHA and checked against its Git blob SHA-1 before staging.
+- Each imported Markdown page has a footer with the exact source repository, path, source commit and original GitHub file link.
+- Links to other imported Markdown files become in-library navigation. Links to source code, excluded documents and assets remain links to the pinned GitHub revision.
+- Source files are copied only into the ignored `.wiki-src/` build tree. No source repository is modified.
 
-The staging script is `tools/build_wiki_source.py`. Generated files in
-`.wiki-src/` and `site/` must not be edited or committed.
+## Public scope
+
+Only sources registered in `wiki-sources.json` are considered. Registration is explicit, not automatic discovery.
+
+Excluded:
+- Every private repository and private-only artifact.
+- Pentest, offensive security research, exploit research, responsible-disclosure and bug-bounty material.
+- Hidden paths, GitHub workflow internals, generated deployment-workspace snapshots, files listed in the manifest exclusion rules and files above the per-source size limit.
+
+General defensive/security architecture is retained when it is part of the systems engineering documentation and is not offensive testing material.
+
+The CEA source archive excludes repeated spatial-system deployment-workspace snapshots so the reader sees source documents rather than multiple staged copies.
+
+## Updating the library
+
+The workflow resolves each registered source branch to a commit on every build. It refreshes:
+- on pushes to `main`;
+- on pull requests (validation only, no deployment);
+- daily at 04:17 UTC;
+- manually through Actions → Engineering Wiki → Run workflow.
+
+A failed source validation or strict MkDocs build blocks publication. If a registered repository changes visibility or cannot be read, the build fails rather than silently publishing an incomplete library.
 
 ## Local preview
 
-Requires Python 3.12 or newer.
+Requires Python 3.12 or newer and network access to the GitHub API and raw public files.
 
 ```bash
 python -m venv .venv
@@ -25,35 +48,34 @@ python tools/build_wiki_source.py
 mkdocs serve
 ```
 
-Open `http://127.0.0.1:8000/` to preview the wiki. To run the same strict
-build used by CI:
+Open `http://127.0.0.1:8000/`. To run the strict CI build:
 
 ```bash
 mkdocs build --strict
 ```
 
+Generated files in `.wiki-src/` and `site/` must not be edited or committed.
+
 ## GitHub Pages
 
-In the repository settings, set **Settings → Pages → Build and deployment →
-Source → GitHub Actions**. This is a one-time repository setting.
+Repository setting: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
-After the workflow is merged into `main`, every push to `main` builds and
-deploys the site. Pull requests run the strict build and link validation but
-do not deploy.
-
-Expected project URL:
+Published site:
 
 https://vitoog.github.io/sovereign-engineering-platform/
 
+Engineering Library index:
+
+https://vitoog.github.io/sovereign-engineering-platform/library/
+
 ## Site behavior
 
-- Responsive navigation follows the repository's directory structure.
-- Folder `README.md` files act as section landing pages.
-- Full-text search runs in the browser.
-- Mermaid diagrams are rendered as diagrams.
-- Light/dark mode follows the visitor's system preference and can be changed.
-- The green palette follows the engineering platform visual identity.
+- Book-like top-level navigation and directory-based document navigation.
+- Full-text search across rendered documents.
+- Mermaid architecture diagrams.
+- Light/dark mode and the engineering platform green/gold palette.
+- Direct access to the original GitHub repository and immutable source revision from imported pages.
 
-The publishing toolchain is pinned in `requirements-wiki.txt`. Material for
-MkDocs is currently used as the stable renderer; review its announced
-maintenance end date before future toolchain upgrades.
+## Toolchain
+
+The publishing toolchain is pinned in `requirements-wiki.txt`. Material for MkDocs is currently used as the renderer; its announced maintenance end date should be considered when planning a future migration.

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "description": "Public documentation sources for the Sovereign Engineering Platform reading library. Only repositories that are public at build time are registered here.",
+  "sources": [
+    {
+      "repository": "vitoldsvisvaldis-bit/formulas",
+      "slug": "cea-source-archive",
+      "title": "CEA / CPBS Engineering Source Archive",
+      "category": "CEA & CPBS",
+      "summary": "Historical and current CEA/CPBS source documentation, system generations, architecture notes, static reconstruction audits and refactoring maps. Source maturity and verification limits remain those stated in each original document.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 786432
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/SW_Station",
+      "slug": "sw-station",
+      "title": "SW_Station — Measurement & Dosing Engineering",
+      "category": "CEA & CPBS",
+      "summary": "Engineering brief and bounded reference tools for nutrient-solution measurement, pH/EC, dosing interfaces, calibration and verification planning.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 524288
+    },
+    {
+      "repository": "VitoOG/golden-greens-spatial-system",
+      "slug": "spatial-product-system",
+      "title": "Golden Greens Spatial Product System",
+      "category": "CEA & CPBS",
+      "summary": "MVP 0.1 browser-based parametric 3D catalog and configurator for CEA products and facility infrastructure. Its documented limits remain explicit: it is not a completed CAD/CAE or fabrication-ready system.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 524288,
+      "live_url": "https://vitoog.github.io/golden-greens-spatial-system/"
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/engineering-knowledge-hub",
+      "slug": "engineering-knowledge-hub",
+      "title": "Engineering Knowledge Hub",
+      "category": "Engineering Software & Knowledge",
+      "summary": "Public, Obsidian-inspired engineering knowledge workspace with repository browsing, commit-pinned file provenance, search and explicit source-of-truth boundaries.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 524288
+    },
+    {
+      "repository": "VitoOG/Landingpage",
+      "slug": "engineering-website",
+      "title": "Golden Greens Crop — Multilingual Engineering Website",
+      "category": "Engineering Software & Knowledge",
+      "summary": "Static multilingual engineering and R&D website, service catalogue, language routes, SEO metadata generation and validation.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 524288,
+      "live_url": "https://vitoog.github.io/Landingpage/"
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/busines-",
+      "slug": "business-research",
+      "title": "Business & Commercialization Research",
+      "category": "Commercialization & Domain Research",
+      "summary": "Business learning curriculum, industry and regulatory research maps, commercial-model reconstruction, customer discovery and project commercialization materials.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 524288
+    },
+    {
+      "repository": "VitoOG/-",
+      "slug": "neural-quantum-research",
+      "title": "Neural Algorithms & Quantum Computing — Research Note",
+      "category": "Research Notes",
+      "summary": "Public research note on neural algorithms and quantum computing. Its content is presented as authored research material, not as a verified implementation claim.",
+      "branch": "main",
+      "include_extensions": [".md"],
+      "max_file_bytes": 524288
+    },
+    {
+      "repository": "VitoOG/CV",
+      "slug": "professional-profile",
+      "title": "Professional Profile & CV",
+      "category": "Professional Profile",
+      "summary": "Published professional profile and PDF CV artifacts. PDF files are copied to the static site so they can be opened in the browser while retaining exact source links.",
+      "branch": "main",
+      "include_extensions": [".pdf"],
+      "max_file_bytes": 8388608
+    }
+  ],
+  "exclude_path_segments": [
+    ".git",
+    ".github",
+    "node_modules",
+    "deployment-workspaces"
+  ],
+  "exclude_file_names": [
+    "AGENTS.md"
+  ],
+  "exclude_topic_pattern": "(?:^|[/_. -])(?:pentest|pen-test|bug[_. -]?bounty|bugbounty|security[_. -]?research|vulnerability[_. -]?research|exploit[_. -]?research|responsible[_. -]?disclosure)(?:$|[/_. -])"
+}
