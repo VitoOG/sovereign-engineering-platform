@@ -164,15 +164,15 @@ When a required acceptance threshold is not yet known, record `CHARACTERIZATION 
 
 ## 9. Evidence and non-claims
 
-The inspected SW_Station repository contains requirements, architecture and test-plan documentation. Its current Git tree does not contain the Arduino source files named by its README. This source condition prevents a claim of integrated firmware, buildable controller or hardware verification.
+The inspected private CEA measurement/dosing source contains requirements, architecture and test-plan documentation. Its current Git tree does not contain the Arduino source files named by its README. This source condition prevents a claim of integrated firmware, buildable controller or hardware verification.
 
 No numerical safety threshold, pump capacity, sensor accuracy, calibration tolerance, dosing volume, safe valve position or commissioning result is invented in SEP.
 
 ## 10. Provenance
 
-- SW_Station main `59c23f2fe5a950a9d5afa91d96beb397a3dc6985`
+- SRC-CEA-MET-001 baseline `59c23f2fe5a950a9d5afa91d96beb397a3dc6985`
 - `docs/engineering/CEA_GREENHOUSE_CPS_SYSTEM_ARCHITECTURE_RU.md`, blob `85f5806c7119c9cca41bf0ec384f5e7ce246567b`
 - `docs/engineering/PROJECT_BASELINE_AND_DECISIONS.md`, blob `d44841737eaeb77a408cb6b71fadd6471357ecfc`
 - `docs/firmware/FIRMWARE_ARCHITECTURE.md`, blob `704ccd07f4a857cc6d21cf0e19b12a6bc7d1c98e`
 - `docs/validation/VERIFICATION_AND_ACCEPTANCE_PLAN.md`, blob `8e6c365f57ce83e177ab78e9494d43c3a2536a97`
-- Related static audit: `formulas/CEA/RECONSTRUCTION_AUDIT_2026-12-24.md`, blob `820d241b24a06d577655c8a07bc34e26c644e295`
+- Related static audit: SRC-CEA-ARCH-001 / `CEA/RECONSTRUCTION_AUDIT_2026-12-24.md`, blob `820d241b24a06d577655c8a07bc34e26c644e295`
