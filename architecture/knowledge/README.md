@@ -29,3 +29,9 @@ Edge Data Fabric carries durable telemetry/events and bounded synchronization. K
 ## Authority and Maturity
 
 Knowledge and retrieval remain outside deterministic physical control. Any accepted change to process configuration requires review, versioning and the local policy/control path. This architecture is DESIGN-level and does not claim a complete deployed source-to-approved-knowledge pipeline.
+
+
+## Canon Promotion and Review
+
+- [Knowledge Canon Promotion Model](KNOWLEDGE_CANON_PROMOTION_MODEL.md) — source/claim/canon/implementation/evidence/seed states and explicit promotion gates.
+- [Knowledge Provenance Architecture](KNOWLEDGE_PROVENANCE_ARCHITECTURE.md) — source preservation, typed records, provenance and rebuildable projections.

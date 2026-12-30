@@ -36,6 +36,12 @@ Layers: L0 Physical, L1 Embedded, L2 Edge, L3 Network, L4 Data/Knowledge, L5 Int
 | Physical integration (sensors/actuators/dosing) | CONCEPT / R&D | `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]`; not inspected under this project |
 | Evolution loop | ARCHITECTURE | [architecture/evolution/README.md](../../architecture/evolution/README.md) |
 
+## Runtime and Intelligence Architecture
+
+- [ERICA OS Runtime and Node Architecture](../../architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md) — task routing, node responsibilities, on-demand sessions, context layers, tool authority and recovery boundaries.
+- [Context Routing and Runtime Benchmark](../../architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md) — historical failed-request measurements and a proposed controlled benchmark; no token reduction is claimed as measured.
+- The mobile and multi-node runtime remains a target design. It is not a verified distributed deployment.
+
 ## Evidence
 
 Do not treat "IMPLEMENTED — PRIVATE" above as "PARTIAL IMPLEMENTATION of the public repository." It means an artifact was directly inspected in a private engineering environment and has not been exported, sanitized, or verified for public reproducibility.

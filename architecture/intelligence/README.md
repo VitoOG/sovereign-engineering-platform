@@ -10,6 +10,8 @@ Canonical authority contract: [AI Authority Contract](../security/AI_AUTHORITY_C
 
 - [Computational and Intelligence Architecture](COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md) — UCKA umbrella, ASK deterministic kernel research, Seed NN neural-model engineering, ERICA OS orchestration and CPS authority boundaries.
 - [Model Lifecycle and Inference Contract](MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md) — immutable model identity, training/evaluation provenance, inference request/result and bounded fallback.
+- [ERICA OS Runtime and Node Architecture](ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md) — local/mobile/remote node roles, on-demand sessions, task routing, context, tools and recovery.
+- [Context Routing and Runtime Benchmark](CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md) — historical inference failure evidence and proposed B0–B5 controlled benchmark.
 - [ERICA Model Routing](../../projects/ai-model-routing/README.md) — model selection and orchestration profile.
 - [Seed NN](../../projects/seed-neural-engine/README.md) — proposed neural model engineering profile.
 - [Algorithmic Seed Kernel](../../projects/algorithmic-seed-kernel/README.md) — deterministic computational substrate research.

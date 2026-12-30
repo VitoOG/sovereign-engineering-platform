@@ -4,7 +4,7 @@ Artifact Type: CROSS-REPOSITORY SOURCE / PROVENANCE REGISTER
 
 Review Date: 2026-12-30
 
-Integration pass: source-derived architecture, application boundaries, security-research governance, sensor diagnostics and commercialization methods reconciled into the SEP architecture, project and case-study indexes.
+Integration pass: CEA local server and Library code, ERICA runtime/node architecture, context-routing evidence, knowledge-canon lifecycle, and previously reviewed CEA, intelligence, security and engineering sources reconciled into SEP.
 
 Maturity Status: INVENTORY / PARTIAL CONTENT REVIEW. This register records reviewed source snapshots and their intended integration into SEP. It is not a claim that every file in every repository has been read or that every private implementation was executed.
 
@@ -45,7 +45,9 @@ Rules:
 | SRC-RESEARCH-001 | Public neural/quantum research note | Blob `ce796fe91b39a91f9ce38cb08f82e38e4458cf7f` | Introductory AI/ML, QC, QML, PQC and mathematical reference note | Secondary research note; UCKA canonical model is the higher-level architecture source. |
 | SRC-CV-001 | Public professional-profile repository | Repository metadata; root README not present at inspected path | Repository metadata and CV publication role only | Professional profile source; not an architecture source. |
 | SRC-STUDY-001 | Private study and academic planning archive | `2a6128d6947cb0bb3a65482041e6a54357341813` | Targeted review of the principal study note; non-platform academic planning content | Reviewed but intentionally excluded from SEP architecture; no personal planning detail copied. |
-| SRC-MIG-001 | Private workstation-to-edge migration archive | Root README and guessed index path not found | No current canonical file was retrieved in this pass | UNASSESSED in this source pass; no content claims are made. |
+| SRC-MIG-001 | Private runtime architecture and migration records | `5c1974f3eafb7394d4a00ed41b62f13d34c4aad7` | Targeted review of source discovery, AI architecture reconciliation, historical runtime/token audit, distributed local environment proposal, and mobile runtime proposal; all remain derived/partial and several target designs are unimplemented | Integrated only the generic ERICA runtime/node, context-routing, and benchmark architecture. No private source names, device identifiers, local paths, or vendor details are published |
+| SRC-CEA-SRV-001 | Private CEA local server and knowledge catalog source | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | Async HTTP/Unix-socket server, read-only Library routes, Markdown scanner, SQLite/FTS5 index engine, telemetry parser, control script, status/architecture records and test sources | Integrated as CEA Local Server Runtime profile. Source code present; API/index wiring, current live state, durable persistence, canonical device contract and hardware integration remain unverified |
+| SRC-ERICA-ARCH-001 | Private ERICA knowledge and mathematical architecture artefacts | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | Editable knowledge architecture canvas and source-bounded mathematical model map | Integrated as source/claim/canon/evidence promotion model and routing/objective caveats. Maps and equations are not implementation or experiment evidence |
 
 The SEP repository itself is the destination and cross-project architecture authority; it is not counted as an external source.
 
@@ -68,6 +70,34 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-CEA-MET-001 | Firmware target architecture | `704ccd07f4a857cc6d21cf0e19b12a6bc7d1c98e` |
 | SRC-CEA-MET-001 | Verification and acceptance plan | `8e6c365f57ce83e177ab78e9494d43c3a2536a97` |
 | SRC-DIAG-001 | CEA Sensor Diagnostic Firmware v0.3 | `62d05ae981add4cc7a01dd4a91a56a83d8050f46` |
+
+### CEA local server and knowledge catalog
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-CEA-SRV-001 | Local server README / project status | `12dd5e2284a0bce918560c62420779088fe17c37` |
+| SRC-CEA-SRV-001 | Local server architecture | `acec6a6d3c70400dcafc2deae623083589a9a465` |
+| SRC-CEA-SRV-001 | Local server state record | `74b4ef9eeceee921e85c0a91fa41f8f3ca555b55` |
+| SRC-CEA-SRV-001 | Local server topology | `5a3215cbd92ed41038b41eefdc77ef131b0409d4` |
+| SRC-CEA-SRV-001 | Async HTTP server | `0a6b3bb5cbe1112f7eded91f38b2cdd66439189f` |
+| SRC-CEA-SRV-001 | Telemetry parser | `670ced07ab1ade3a75b526e2754104cc157b9a65` |
+| SRC-CEA-SRV-001 | Markdown source scanner | `21b1f2d5828f60c54d6d30444484c4ca73440c4b` |
+| SRC-CEA-SRV-001 | SQLite / FTS5 Library index | `5d7ca785dd7b6d4828607ce8279d2d6886eda3a7` |
+| SRC-CEA-SRV-001 | Local source reader | `faaee894ac4efabf8a07c6a2d35aa8b5ac19f760` |
+| SRC-CEA-SRV-001 | Runtime control script | `751af33cfee380a5def73aacf813789f7d222158` |
+| SRC-CEA-SRV-001 | Telemetry test source | `947d14d5c0e25bacb862ce75f89925ea9efdb205` |
+| SRC-CEA-SRV-001 | Library index test source | `6485e3bef0514e1f4b815518f056f6f276035018` |
+
+### ERICA runtime, knowledge and mathematical architecture
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-MIG-001 | Runtime and AI architecture reconciliation | `7d07054df76433372c28d8340f90d59de006d156` |
+| SRC-MIG-001 | Historical runtime and token optimization audit | `f0a13820de013bbb6cd715713cbba658f9f5d511` |
+| SRC-MIG-001 | Distributed local engineering environment proposal | `b98829b99abe21e7edaeea7775fb297dd63a66fa` |
+| SRC-MIG-001 | Mobile runtime architecture proposal | `7a8f229687c6476f2013be8883f27b968900b194` |
+| SRC-ERICA-ARCH-001 | Knowledge architecture canvas | `0e8fe91d79425378735e47e7a00c1854ccd0cea9` |
+| SRC-ERICA-ARCH-001 | Mathematical model map | `515f559f4ee14adb0eea51974ed668733f1c4f6a` |
 
 ### Computational / knowledge / model architecture
 
@@ -109,6 +139,10 @@ The SEP repository itself is the destination and cross-project architecture auth
 - [Computational and Intelligence Architecture](../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 - [Model Lifecycle and Inference Contract](../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
+- [ERICA OS Runtime and Node Architecture](../architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md)
+- [Context Routing and Runtime Benchmark](../architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md)
+- [Knowledge Canon Promotion Model](../architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md)
+- [CEA Local Server Runtime](../projects/cea-local-server/README.md)
 - [Algorithmic Seed Kernel profile](../projects/algorithmic-seed-kernel/README.md)
 - [Seed NN profile](../projects/seed-neural-engine/README.md)
 - [Engineering Knowledge Hub profile](../projects/engineering-knowledge-hub/README.md)
@@ -128,9 +162,11 @@ Not yet performed:
 - complete traversal of every directory/file and historical branch in all repositories;
 - execution of external repository tests or builds;
 - hardware-in-the-loop, commissioning or field trials;
-- complete local source-tree inspection for ASK/ERICA OS;
+- complete local source-tree inspection and generation reconciliation for ASK/ERICA OS;
+- full execution of the CEA local server test suite and live runtime/API verification;
 - full Smart Library/ERICA Library generation and schema reconciliation;
 - verification of the currently running state of any external service;
-- source-level review of repositories listed as README-only or unassessed.
+- complete file-by-file and historical-branch review of all connected repositories;
+- source-level review of repositories listed as README-only or still only partially assessed.
 
 A source omitted from the integrated architecture is not assumed to be empty. It is either out of SEP's architecture scope or remains explicitly unassessed.

@@ -39,8 +39,11 @@ nav:
       - Intelligence Architecture: architecture/intelligence/README.md
       - Computational Intelligence: architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md
       - Model Lifecycle & Inference: architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md
+      - ERICA Runtime & Nodes: architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md
+      - Context Routing Benchmark: architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md
       - Knowledge Architecture: architecture/knowledge/README.md
       - Knowledge Provenance: architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md
+      - Knowledge Canon Promotion: architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md
       - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
       - Failure & Recovery: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
       - AI Authority Contract: architecture/security/AI_AUTHORITY_CONTRACT.md
@@ -51,6 +54,7 @@ nav:
       - Overview: projects/README.md
       - ERICA OS: projects/ericaos/README.md
       - Smart Greenhouse: projects/smart-greenhouse/README.md
+      - CEA Local Server: projects/cea-local-server/README.md
       - SW_Station: projects/sw-station/README.md
       - Golden Greens: projects/golden-greens/README.md
       - Spatial Product System: projects/golden-greens-spatial-system/README.md

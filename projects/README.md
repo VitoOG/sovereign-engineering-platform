@@ -8,6 +8,7 @@ This directory contains canonical public profiles for independently scoped engin
   - [Smart Greenhouse Controller](smart-greenhouse/README.md) — controller/backend child application.
   - [Deterministic Cyber-Physical Controller](deterministic-controller/README.md) — shared embedded/control capability.
   - [SW_Station](sw-station/README.md) — bounded pH/EC measurement and liquid-dosing subsystem; reviewed firmware source absent.
+  - [CEA Local Server Runtime](cea-local-server/README.md) — local asynchronous server, Markdown catalog and telemetry-parser prototype; current runtime unverified.
   - [Golden Greens Spatial Product System](golden-greens-spatial-system/README.md) — separate public browser configurator; not a control runtime or released CAD/CAE system.
 - [CAR-TWIN — Digital Twin Capture](car-twin/README.md) — capture, motion, camera, dataset and reconstruction application.
 - [Industrial Runtime](industrial-runtime/README.md) — isolated event-driven runtime / simulation research.

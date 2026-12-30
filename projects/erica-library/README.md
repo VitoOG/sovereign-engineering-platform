@@ -56,9 +56,9 @@ The report described this as a local/private implementation slice. The code is n
 
 [Engineering Knowledge Hub](../engineering-knowledge-hub/README.md) is a separate repository-discovery and reading interface. It preserves commit/tree/blob provenance for explicit public snapshots, but the reviewed version does not implement a private vault, full-text indexing of every snapshot or a canonical semantic graph. It must not be conflated with the ERICA Library object store or approved-knowledge pipeline. The consolidated data model is [Knowledge Provenance Architecture](../../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md).
 
-## Related Discovery and Reading Surface
+## Relationship to the CEA Local Server Catalog
 
-[Engineering Knowledge Hub](../engineering-knowledge-hub/README.md) is a separate repository-discovery and reading interface. It preserves commit/tree/blob provenance for explicit public snapshots, but the reviewed version does not implement a private vault, full-text indexing of every snapshot or a canonical semantic graph. It must not be conflated with the ERICA Library object store or approved-knowledge pipeline. The consolidated data model is [Knowledge Provenance Architecture](../../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md).
+The [CEA Local Server Runtime](../cea-local-server/README.md) contains a separate Markdown scanner and a SQLite/FTS5 catalog prototype. It is a CEA application lineage, not the ERICA Library Go implementation. The reviewed CEA HTTP server calls its scanner directly; the separate SQLite index engine is not shown as wired into those routes. No shared database, source root, or runtime integration is assumed.
 
 ## Integration and Non-Duplication
 

@@ -19,3 +19,11 @@ This directory contains shared foundations, engineering methods, source integrat
 - [Project Candidate Register](PROJECT_CANDIDATE_REGISTER.md) — historical project/subsystem inventory and admission rules.
 
 The existence of a document, topic or declared directory does not establish an implementation or verified result. See the [Evidence Model](../architecture/evidence/EVIDENCE_MODEL.md).
+
+
+## Intelligence and Knowledge Architecture
+
+- [ERICA OS Runtime and Node Architecture](../architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md)
+- [Context Routing and Runtime Benchmark](../architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md)
+- [Knowledge Canon Promotion Model](../architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md)
+- [CEA Local Server Runtime](../projects/cea-local-server/README.md)
