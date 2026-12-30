@@ -37,7 +37,7 @@ The observed HTTP surface is GET-only:
 | Route | Purpose |
 |---|---|
 | `/health` | Base health response |
-| `/` | Base service response or local static entry |
+| `/` | Local static entry point |
 | `/api/v1/library` | Enumerate visible Markdown document metadata |
 | `/api/v1/library/search?q=...` | Lexical lookup over scanned document metadata |
 | `/api/v1/library/document?source=...&path=...` | Read an allowed Markdown document |
