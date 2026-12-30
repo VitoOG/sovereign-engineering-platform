@@ -95,15 +95,28 @@ The SEP repository itself is the destination and cross-project architecture auth
 
 ## 4. Integrated SEP artifacts
 
-The source-derived integration is recorded in:
+### CEA / CPBS and physical control
 - [CEA / CPBS Reference Architecture](../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
 - [Measurement and Dosing Contract](../architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md)
+- [CEA Sensor Diagnostic Firmware Reference](../architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md)
+- [CASE-012 — CEA Measurement and Liquid-Dosing Baseline](../case-studies/CASE-012/README.md)
+- [SW_Station profile](../projects/sw-station/README.md)
+
+### Data, knowledge and intelligence
 - [Edge Data Fabric Architecture](../architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md)
 - [Computational and Intelligence Architecture](../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 - [Model Lifecycle and Inference Contract](../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
+- [Algorithmic Seed Kernel profile](../projects/algorithmic-seed-kernel/README.md)
+- [Seed NN profile](../projects/seed-neural-engine/README.md)
+- [Engineering Knowledge Hub profile](../projects/engineering-knowledge-hub/README.md)
+
+### Governance, methods and separate application profiles
 - [Engineering Method and Evidence Gates](engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
-- [SW_Station profile](../projects/sw-station/README.md), [ASK profile](../projects/algorithmic-seed-kernel/README.md), [Seed NN profile](../projects/seed-neural-engine/README.md), [Engineering Knowledge Hub profile](../projects/engineering-knowledge-hub/README.md), [CASE-012](../case-studies/CASE-012/README.md), [Wishtoken profile](../projects/wishtoken/README.md) and [CASE-013](../case-studies/CASE-013/README.md).
+- [Engineering Commercialization and Validation](engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md)
+- [Security Research Governance](../architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
+- [Wishtoken profile](../projects/wishtoken/README.md)
+- [CASE-013 — Wishtoken Off-Chain Application](../case-studies/CASE-013/README.md)
 
 ## 5. Coverage and remaining work
 
