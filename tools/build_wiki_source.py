@@ -210,7 +210,7 @@ def write_home_page():
         "| Section | Contents |",
         "|---|---|",
         "| [Directory Tree](directory-tree.md) | Browse the complete published directory and document hierarchy. |",
-        "| [Engineering Library](library/) | Public source repositories, CEA/CPBS documentation, engineering software, business research and professional profile. |",
+        "| [Engineering Library](library/) | Selected public engineering applications, research notes, and professional profile. |",
         "| [Architecture](architecture/) | CPS control loop, layer contracts, evidence, reliability and authority boundaries. |",
         "| [Projects](projects/) | ERICA OS, Smart Greenhouse, Edge Data Fabric, runtime and related engineering projects. |",
         "| [Case Studies](case-studies/) | Evidence-labeled engineering case studies and maturity boundaries. |",
