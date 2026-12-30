@@ -392,8 +392,11 @@ def rewrite_internal_links():
 def main():
     missing=[d for d in LOCAL_DIRS if not (ROOT/d).is_dir()]
     if missing: raise RuntimeError(f"Missing documentation directories: {', '.join(missing)}")
-    if not (ROOT/"README.md").is_file() or not (ROOT/"wiki-assets"/"brand.css").is_file():
-        raise RuntimeError("Root README.md and wiki-assets/brand.css are required.")
+    required_assets = ("brand.css", "book-reader.css")
+    missing_assets = [name for name in required_assets if not (ROOT/"wiki-assets"/name).is_file()]
+    if not (ROOT/"README.md").is_file() or missing_assets:
+        missing = ", ".join(missing_assets) or "README.md"
+        raise RuntimeError(f"Required wiki source assets are missing: {missing}")
     root_markdown={p.name for p in ROOT.glob("*.md")}
     unexpected=sorted(root_markdown-{"README.md"})
     if unexpected:
@@ -406,6 +409,7 @@ def main():
     write_home_page()
     (DEST/"stylesheets").mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/"wiki-assets"/"brand.css",DEST/"stylesheets"/"brand.css")
+    shutil.copy2(ROOT/"wiki-assets"/"book-reader.css",DEST/"stylesheets"/"book-reader.css")
     imported=sync_public_library(); rewrites=rewrite_internal_links()
     print(f"Wiki Markdown pages: {sum(1 for p in DEST.rglob('*.md') if p.is_file())}")
     print(f"Staged files: {sum(1 for p in DEST.rglob('*') if p.is_file())}")
