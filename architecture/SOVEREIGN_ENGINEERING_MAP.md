@@ -7,7 +7,7 @@ Maturity Status: DESIGN (this map itself; component maturities below are individ
 
 > Engineering systems that operate in the real world.
 
-This document consolidates the cross-subsystem technology and maturity picture. It does not redefine any canonical contract; it links to the authoritative document for each. Per [architecture/evidence/EVIDENCE_MODEL.md](evidence/EVIDENCE_MODEL.md), narrative descriptions of a runtime (however detailed) are not themselves Evidence — every row below is labeled with how it was actually established: **file-verified** (this assistant inspected the artifact directly), **design document** (a canonical spec exists in this repository), or **self-reported** (described in supplied text, not independently inspected).
+This document consolidates the cross-subsystem technology and maturity picture. It does not redefine any canonical contract; it links to the authoritative document for each. Per [architecture/evidence/EVIDENCE_MODEL.md](evidence/EVIDENCE_MODEL.md), narrative descriptions of a runtime (however detailed) are not themselves Evidence. Every row below is labeled by its actual basis: **file-verified** (an artifact was inspected directly), **public-source / CI-backed** (an external public revision and workflow are linked), **design document** (a canonical specification exists in this repository), or **self-reported** (described in supplied text, not independently inspected).
 
 Inventory is not architecture. Architecture is not implementation. Implementation is not operation. Operation is not verification. Verification requires evidence.
 
