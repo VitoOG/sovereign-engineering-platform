@@ -148,7 +148,7 @@ This architecture has no demonstrated end-to-end implementation, measured throug
 
 ## 10. Provenance
 
-Source: private `vitoldsvisvaldis-bit/formulas`, main `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc`.
+Source: SRC-CEA-ARCH-001, baseline `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc`.
 
 - `CEA/EDGE-DATA-FABRIC/releases/v0.1/00_CONCEPT_AND_STATUS.md`, blob `508f7c7fa50808ce9a63015744476f7db79ad8a1`
 - `CEA/EDGE-DATA-FABRIC/releases/v0.1/01_REFERENCE_ARCHITECTURE.md`, blob `e8733dfac8948b9e80016a069aba3661be0f7d24`
