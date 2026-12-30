@@ -64,6 +64,7 @@ EXPECTED_NAV = [
         {"ERICAOS Engineering Intelligence": "projects/ericaos-engineering-intelligence/README.md"},
         {"Smart Greenhouse": "projects/smart-greenhouse/README.md"},
         {"CEA Local Server": "projects/cea-local-server/README.md"},
+        {"CEA Multi-Loop SCADA": "projects/cea-multi-loop-scada/README.md"},
         {"SW_Station": "projects/sw-station/README.md"},
         {"Golden Greens": "projects/golden-greens/README.md"},
         {"Spatial Product System": "projects/golden-greens-spatial-system/README.md"},
