@@ -4,7 +4,7 @@ Artifact Type: COMPUTATIONAL SUBSTRATE RESEARCH PROFILE
 
 Parent Architecture: [Unified Computational and Intelligence Architecture](../../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 
-Maturity Status: RESEARCH / CONCEPT. The inspected remote AIKERNEL repository contains architecture and evidence records, not a published runnable ASK implementation.
+Maturity Status: RESEARCH / CONCEPT. The inspected remote source snapshot contains architecture and evidence records, not a published runnable ASK implementation.
 
 Source ID: SRC-ASK-001 (private source; repository identity is not published in this profile)
 
@@ -43,7 +43,7 @@ Domain models, calibration coefficients, taxonomies, source ingestion, prompts a
 
 ## Repository Evidence
 
-The pinned AIKERNEL main snapshot documents:
+The pinned SRC-ASK-001 baseline documents:
 - research and project architecture;
 - UCKA Canonical Model 0.1.0;
 - source and local workspace evidence;
