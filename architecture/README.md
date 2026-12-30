@@ -9,6 +9,6 @@ Layered architecture domains:
 - data (Edge Data Fabric, event delivery and command lane)
 - knowledge (source preservation, semantic model and provenance)
 - intelligence (UCKA / ASK / Seed NN boundaries and model lifecycle)
-- security (threat model, AI authority, security research governance)
+- security (threat model, AI authority, security research governance) (threat model, AI authority, security research governance)
 - observability
 - evolution
