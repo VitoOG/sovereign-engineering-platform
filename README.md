@@ -1,4 +1,4 @@
-# sovereign-engineering-platform
+# Sovereign Engineering Platform
 
 Engineering systems that operate in the real world.
 
@@ -7,9 +7,11 @@ This repository is the public engineering architecture and evidence framework fo
 ## Positioning
 
 Viktors Simonenko
-Senior Systems Architect / Engineering
 
-Specialization areas include systems architecture, cyber-physical systems, embedded and edge engineering, networking, security architecture, local AI, agentic workflows, observability, reliability, and infrastructure.
+**Systems Integration Engineer**  
+Systems engineering, cyber-physical systems architecture, and cross-layer integration.
+
+Specialization areas include CPS/CPBS, embedded and deterministic control, OT/IT and edge integration, Linux infrastructure, networking, local AI, knowledge systems, observability, reliability, and engineering assurance.
 
 Core message:
 
@@ -74,13 +76,13 @@ See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MOD
 6. What is the engineering evidence model?
 	A strict epistemic hierarchy from idea to validated result: see [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md).
 7. What systems have been implemented?
-	No implementation is claimed as publicly reproducible in this repository. Related private implementations are documented only where their evidence basis and verification limits are explicitly stated.
+	SEP itself is an architecture and evidence framework, not an integrated deployed product. A separately maintained public browser application demonstrates a bounded implementation and automated software checks; see [Golden Greens Spatial Product System](projects/golden-greens-spatial-system/README.md) and [CASE-011](case-studies/CASE-011/README.md). Private implementation claims remain explicitly separated.
 8. What can be independently verified?
-	No public implementation is currently claimed as independently reproducible. Public architecture and documentation can be inspected; private implementation claims remain bounded by their stated evidence level and are not PUBLIC-VERIFIED.
+	Public architecture can be inspected, and the linked Spatial Product System source and cited CI record can be inspected at the exact revision recorded in CASE-011. This does not establish physical, manufacturing, or end-to-end operational verification.
 9. What remains experimental or unresolved?
 	Items marked HYPOTHESIS, DESIGN, or `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]` throughout architecture/ and case-studies/.
 10. How does this architecture evolve?
-	 Through the engineering loop: observe, measure, validate, and update architecture with evidence, per [architecture/evolution/README.md](architecture/evolution/README.md) and [architecture/TRACEABILITY.md](architecture/TRACEABILITY.md).
+	Through the engineering loop: observe, measure, validate, and update architecture with evidence, per [architecture/evolution/README.md](architecture/evolution/README.md) and [architecture/TRACEABILITY.md](architecture/TRACEABILITY.md).
 
 ## Evidence Policy
 
@@ -107,7 +109,10 @@ Allowed Maturity Status values:
 - Threat model: [architecture/security/THREAT_MODEL.md](architecture/security/THREAT_MODEL.md)
 - Evidence model: [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md)
 - Traceability: [architecture/TRACEABILITY.md](architecture/TRACEABILITY.md)
+- Repository structure and document ownership: [docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md)
+- Public/private publication policy: [docs/PUBLICATION_BOUNDARY.md](docs/PUBLICATION_BOUNDARY.md)
 - Imported project candidate register and manifesto-domain inventory: [docs/PROJECT_CANDIDATE_REGISTER.md](docs/PROJECT_CANDIDATE_REGISTER.md)
+- Public application example: [Golden Greens Spatial Product System](projects/golden-greens-spatial-system/README.md) and [CASE-011](case-studies/CASE-011/README.md)
 - Systems manifesto: [SYSTEMS_ENGINEERING_MANIFESTO.md](SYSTEMS_ENGINEERING_MANIFESTO.md)
 - Civilizational model: [CIVILIZATIONAL_SYSTEM_MODEL.md](CIVILIZATIONAL_SYSTEM_MODEL.md)
 - Competency matrix: [COMPETENCY_EVIDENCE_MATRIX.md](COMPETENCY_EVIDENCE_MATRIX.md)
@@ -117,6 +122,14 @@ Allowed Maturity Status values:
 - Flagship and related projects: [projects](projects)
 - Structured case studies: [case-studies](case-studies)
 - Declared zones (currently empty): [tests](tests), [experiments](experiments), [measurements](measurements), [evidence](evidence)
+
+## Public Application Example
+
+The [Golden Greens Spatial Product System](projects/golden-greens-spatial-system/README.md) is a separately maintained public browser application for parametric CEA product configuration and conceptual spatial visualization. It is not a deterministic controller, SCADA runtime, manufacturing release, or ERICA OS subsystem. Its bounded implementation and software-check evidence are described in [CASE-011](case-studies/CASE-011/README.md).
+
+## Repository Governance
+
+The repository is organized by artifact responsibility. Canonical architecture contracts live under `architecture/`; project profiles under `projects/`; structured case studies under `case-studies/`; foundations and governance under `docs/`; and machine-readable contracts under `schemas/`. See [Repository Structure](docs/REPOSITORY_STRUCTURE.md) and [Publication Boundary](docs/PUBLICATION_BOUNDARY.md).
 
 ## Final Portfolio Message
 
