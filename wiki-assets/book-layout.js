@@ -7,14 +7,23 @@
     return Array.from(element.children).find((child) => child.matches(selector)) || null;
   }
 
+  function ownAnchor(item) {
+    const direct = directChild(item, "a.md-nav__link[href]");
+    if (direct) return direct;
+    const container = directChild(item, ".md-nav__container");
+    return container ? container.querySelector(":scope > a.md-nav__link[href]") : null;
+  }
+
   function itemLabel(item) {
-    const source = directChild(item, "a.md-nav__link, label.md-nav__link, span.md-nav__link");
+    const source = ownAnchor(item) ||
+      directChild(item, "label.md-nav__link, span.md-nav__link") ||
+      directChild(item, ".md-nav__container");
     const text = source && (source.querySelector(".md-ellipsis") || source).textContent;
     return (text || "").replace(/\s+/g, " ").trim();
   }
 
   function itemLink(item) {
-    const source = directChild(item, "a.md-nav__link[href]");
+    const source = ownAnchor(item);
     if (source) return source;
     const nav = directChild(item, "nav.md-nav");
     const nested = nav && nav.querySelector("a.md-nav__link[href]");
@@ -28,7 +37,7 @@
   }
 
   function isCurrent(item) {
-    const ownLink = directChild(item, "a.md-nav__link, label.md-nav__link, span.md-nav__link");
+    const ownLink = ownAnchor(item) || directChild(item, "label.md-nav__link, span.md-nav__link");
     return item.classList.contains("md-nav__item--active") ||
       Boolean(ownLink && ownLink.matches("a.md-nav__link--active, a[aria-current='page']"));
   }
@@ -59,7 +68,7 @@
         if (current) item.classList.add("is-active");
         else if (hasCurrent) item.classList.add("has-active");
 
-        const sourceLink = directChild(sourceItem, "a.md-nav__link[href]");
+        const sourceLink = ownAnchor(sourceItem);
         if (sourceLink) {
           item.appendChild(makeAnchor(sourceItem, current));
         } else {
@@ -111,7 +120,7 @@
 
     if (!selectedRoot) {
       selectedRoot = rootItems.find((item) => {
-        const link = directChild(item, "a.md-nav__link[href]");
+        const link = ownAnchor(item);
         return link && new URL(link.href, window.location.href).pathname === window.location.pathname;
       }) || rootItems[0];
     }
