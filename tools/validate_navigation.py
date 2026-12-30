@@ -19,22 +19,12 @@ EXPECTED_NAV = [
     {"Library": [
         {"Overview": "library/index.md"},
         {"CEA & CPBS": [
-            {"CEA Source Archive": "library/cea-source-archive/index.md"},
-            {"CEA Contents": "library/cea-source-archive/contents.md"},
-            {"SW_Station": "library/sw-station/index.md"},
-            {"SW_Station Contents": "library/sw-station/contents.md"},
             {"Spatial Product System": "library/spatial-product-system/index.md"},
             {"Spatial Contents": "library/spatial-product-system/contents.md"},
         ]},
         {"Engineering Software": [
-            {"Engineering Knowledge Hub": "library/engineering-knowledge-hub/index.md"},
-            {"Knowledge Hub Contents": "library/engineering-knowledge-hub/contents.md"},
             {"Multilingual Website": "library/engineering-website/index.md"},
             {"Website Contents": "library/engineering-website/contents.md"},
-        ]},
-        {"Commercialization": [
-            {"Business Research": "library/business-research/index.md"},
-            {"Business Contents": "library/business-research/contents.md"},
         ]},
         {"Research & Profile": [
             {"Neural & Quantum Research": "library/neural-quantum-research/index.md"},
@@ -47,6 +37,8 @@ EXPECTED_NAV = [
         {"Overview": "architecture/README.md"},
         {"CPS Control Loop": "architecture/cps/CPS_CONTROL_LOOP.md"},
         {"Layer Contracts": "architecture/LAYER_CONTRACTS.md"},
+        {"Intelligence Architecture": "architecture/intelligence/README.md"},
+        {"Knowledge Architecture": "architecture/knowledge/README.md"},
         {"Evidence Model": "architecture/evidence/EVIDENCE_MODEL.md"},
         {"Failure & Recovery": "architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md"},
         {"AI Authority Contract": "architecture/security/AI_AUTHORITY_CONTRACT.md"},
@@ -58,6 +50,7 @@ EXPECTED_NAV = [
         {"ERICA OS": "projects/ericaos/README.md"},
         {"Smart Greenhouse": "projects/smart-greenhouse/README.md"},
         {"Golden Greens": "projects/golden-greens/README.md"},
+        {"Spatial Product System": "projects/golden-greens-spatial-system/README.md"},
         {"Industrial Runtime": "projects/industrial-runtime/README.md"},
         {"ERICA Library": "projects/erica-library/README.md"},
         {"Edge Data Fabric": "projects/edge-data-fabric/README.md"},
@@ -76,10 +69,13 @@ EXPECTED_NAV = [
         {"CASE-008 — Civilizational Model": "case-studies/CASE-008/README.md"},
         {"CASE-009 — CAR-TWIN": "case-studies/CASE-009/README.md"},
         {"CASE-010 — Industrial Runtime": "case-studies/CASE-010/README.md"},
+        {"CASE-011 — Spatial Product System": "case-studies/CASE-011/README.md"},
     ]},
     {"Reference": [
         {"Foundations": [
             {"Documentation Overview": "docs/README.md"},
+            {"Repository Structure": "docs/REPOSITORY_STRUCTURE.md"},
+            {"Publication Boundary": "docs/PUBLICATION_BOUNDARY.md"},
             {"Terminology": "docs/foundations/TERMINOLOGY.md"},
             {"Deterministic Control": "docs/engineering/DETERMINISTIC_CONTROL.md"},
             {"Project Candidate Register": "docs/PROJECT_CANDIDATE_REGISTER.md"},
@@ -88,8 +84,6 @@ EXPECTED_NAV = [
             {"Repository Overview": "sep-overview.md"},
             {"Architecture": "ARCHITECTURE.md"},
             {"Competency Evidence Matrix": "COMPETENCY_EVIDENCE_MATRIX.md"},
-            {"Qualification Map": "PROFESSIONAL_ENGINEERING_QUALIFICATION_MAP.md"},
-            {"Portfolio Snapshot": "PORTFOLIO_MASTER_SNAPSHOT.md"},
             {"Wiki Guide": "WIKI_GUIDE.md"},
         ]},
     ]},
