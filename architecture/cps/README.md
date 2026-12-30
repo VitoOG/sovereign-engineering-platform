@@ -20,3 +20,8 @@ No uncontrolled LLM to GPIO/relay/dosing/pump path.
 
 - [Measurement and Dosing Contract](MEASUREMENT_AND_DOSING_CONTRACT.md) — bounded CEA measurement and pump-command requirements.
 - [Measurement and Instrumentation Reference](MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md) — raw/calibrated/estimated data, calibration semantics, validity, time, interference and physical feedback.
+
+
+## CEA Application Profiles
+
+- [CEA Multi-Loop SCADA](../../projects/cea-multi-loop-scada/README.md) — separate multi-rate supervisory application prototype; simulated command path, no physical driver or security/test acceptance established.

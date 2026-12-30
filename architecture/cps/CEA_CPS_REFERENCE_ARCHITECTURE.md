@@ -126,3 +126,8 @@ Reviewed source baselines (private source identities are represented by stable S
 | `SRC-CEA-MET-001` (private CEA measurement/dosing requirements) | `docs/engineering/PROJECT_BASELINE_AND_DECISIONS.md` | `d44841737eaeb77a408cb6b71fadd6471357ecfc` |
 
 The repository revision pins and additional artifacts are listed in [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md).
+
+
+## Separate supervisory application prototype
+
+The [CEA Multi-Loop SCADA Reference Implementation](../../projects/cea-multi-loop-scada/README.md) is a separate simulation-oriented supervisory application prototype. Its reviewed device path is in-memory; no authenticated command boundary or physical driver was established. It is not a physical controller or independent safety authority.
