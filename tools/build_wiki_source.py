@@ -210,7 +210,7 @@ def write_home_page():
         "| Section | Contents |",
         "|---|---|",
         "| [Directory Tree](directory-tree.md) | Browse the complete published directory and document hierarchy. |",
-        "| [Engineering Library](library/) | Public source repositories, CEA/CPBS documentation, engineering software, business research and professional profile. |",
+        "| [Engineering Library](library/) | Selected public engineering applications, research notes, and professional profile. |",
         "| [Architecture](architecture/) | CPS control loop, layer contracts, evidence, reliability and authority boundaries. |",
         "| [Projects](projects/) | ERICA OS, Smart Greenhouse, Edge Data Fabric, runtime and related engineering projects. |",
         "| [Case Studies](case-studies/) | Evidence-labeled engineering case studies and maturity boundaries. |",
@@ -394,14 +394,15 @@ def main():
     if missing: raise RuntimeError(f"Missing documentation directories: {', '.join(missing)}")
     if not (ROOT/"README.md").is_file() or not (ROOT/"wiki-assets"/"brand.css").is_file():
         raise RuntimeError("Root README.md and wiki-assets/brand.css are required.")
-    if any(p.name.casefold()=="index.md" for p in ROOT.glob("*.md")): raise RuntimeError("Root index.md conflicts with homepage.")
+    root_markdown={p.name for p in ROOT.glob("*.md")}
+    unexpected=sorted(root_markdown-{"README.md"})
+    if unexpected:
+        raise RuntimeError(f"Root Markdown files must be moved under their owning directories: {', '.join(unexpected)}")
     if DEST.exists(): shutil.rmtree(DEST)
     DEST.mkdir(parents=True)
     for name in LOCAL_DIRS:
         shutil.copytree(ROOT/name,DEST/name,ignore=shutil.ignore_patterns("__pycache__",".DS_Store"))
     shutil.copy2(ROOT/"README.md",DEST/"sep-overview.md")
-    for path in ROOT.glob("*.md"):
-        if path.name not in ("README.md","index.md"): shutil.copy2(path,DEST/path.name)
     write_home_page()
     (DEST/"stylesheets").mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/"wiki-assets"/"brand.css",DEST/"stylesheets"/"brand.css")

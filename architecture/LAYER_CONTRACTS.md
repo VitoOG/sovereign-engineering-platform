@@ -131,3 +131,16 @@ flowchart TD
 ## Cross-Layer Rule
 
 No layer at L3-L6 may issue a command that results in direct Actuation without passing through L1 Deterministic Control and the AI Authority Contract where applicable. This rule is binding on all layer contracts above.
+
+
+## Applied Domain Reference Architectures
+
+L0-L6 define cross-project responsibilities. They do not replace domain-specific decomposition or physical requirements.
+
+- [CEA / CPBS Reference Architecture](cps/CEA_CPS_REFERENCE_ARCHITECTURE.md) instantiates the layers across water, nutrient preparation, irrigation, drainage, climate, lighting, sensing, power, edge and server responsibilities.
+- [Measurement and Dosing Contract](cps/MEASUREMENT_AND_DOSING_CONTRACT.md) defines the measurement-validity, local pump-state and command/interlock boundary for a liquid-dosing subsystem.
+- [Edge Data Fabric Architecture](data/EDGE_DATA_FABRIC_ARCHITECTURE.md) defines durable telemetry/event transport and a separate bounded command lane without changing L1 authority.
+- [Computational and Intelligence Architecture](intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md) distinguishes UCKA, deterministic computation, learned computation, runtime orchestration and CPS safety.
+- [Knowledge Provenance Architecture](knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md) separates original source objects, derived knowledge and rebuildable retrieval projections.
+
+These are design references derived from pinned source baselines. They do not claim that the corresponding end-to-end systems are integrated or deployed.

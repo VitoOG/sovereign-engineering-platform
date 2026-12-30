@@ -1,6 +1,6 @@
-# Canonical Architecture
+# Canonical System Architecture
 
-Artifact Type: SPEC (top-level index)
+Artifact Type: SPEC (canonical system architecture reference)
 Maturity Status: DESIGN
 
 ## Core Position
@@ -14,7 +14,7 @@ Main thesis:
 
 ## Canonical Pipeline
 
-Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](architecture/cps/CPS_CONTROL_LOOP.md). This diagram is a summary only and must not be treated as an alternate definition.
+Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). This diagram is a summary only and must not be treated as an alternate definition.
 
 ```mermaid
 flowchart TD
@@ -50,7 +50,7 @@ flowchart TD
 
 ## Authority Separation
 
-Detailed contract: [architecture/security/AI_AUTHORITY_CONTRACT.md](architecture/security/AI_AUTHORITY_CONTRACT.md).
+Detailed contract: [architecture/security/AI_AUTHORITY_CONTRACT.md](security/AI_AUTHORITY_CONTRACT.md).
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ Critical rule:
 
 ## CPS Runtime Model
 
-Superseded by [architecture/cps/CPS_CONTROL_LOOP.md](architecture/cps/CPS_CONTROL_LOOP.md); retained here only as a compact summary consistent with that document.
+Superseded by [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md); retained here only as a compact summary consistent with that document.
 
 ```mermaid
 flowchart TD
@@ -94,7 +94,7 @@ flowchart TD
 
 ## Layer Contracts
 
-Full per-layer contracts (responsibility, inputs, outputs, state ownership, authority, failure behavior, recovery responsibility, evidence): [architecture/LAYER_CONTRACTS.md](architecture/LAYER_CONTRACTS.md).
+Full per-layer contracts (responsibility, inputs, outputs, state ownership, authority, failure behavior, recovery responsibility, evidence): [architecture/LAYER_CONTRACTS.md](LAYER_CONTRACTS.md).
 
 - L0 Physical
 - L1 Embedded
@@ -106,7 +106,7 @@ Full per-layer contracts (responsibility, inputs, outputs, state ownership, auth
 
 ## Reliability Contract
 
-Full model with failure classes, detection sources, and per-stage contracts: [architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md](architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md).
+Full model with failure classes, detection sources, and per-stage contracts: [architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md](reliability/FAILURE_AND_RECOVERY_MODEL.md).
 
 ```mermaid
 flowchart LR
@@ -143,7 +143,7 @@ Observability is a state-construction mechanism, not only a dashboard.
 
 ## Evidence and Claim Discipline
 
-Full model: [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md).
+Full model: [architecture/evidence/EVIDENCE_MODEL.md](evidence/EVIDENCE_MODEL.md).
 
 Allowed Maturity Status values (never mixed with Artifact Type values such as POLICY, PLACEHOLDER, FLAGSHIP ARCHITECTURE):
 
@@ -173,18 +173,19 @@ flowchart TD
 
 ## Navigation
 
-- Canonical terminology: docs/foundations/TERMINOLOGY.md
-- Foundations: docs/foundations/
-- System architecture: architecture/
-- Layer contracts: architecture/LAYER_CONTRACTS.md
-- AI authority contract: architecture/security/AI_AUTHORITY_CONTRACT.md
-- Threat model: architecture/security/THREAT_MODEL.md
-- Failure/recovery model: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
-- Evidence model: architecture/evidence/EVIDENCE_MODEL.md
-- Traceability: architecture/TRACEABILITY.md
-- Consolidated cross-subsystem map and audit: architecture/SOVEREIGN_ENGINEERING_MAP.md
-- Machine-readable schemas: schemas/
-- Flagship: projects/ericaos/
-- Case studies: case-studies/
-- Evidence artifacts: evidence/, measurements/, experiments/
-- Matrix: COMPETENCY_EVIDENCE_MATRIX.md
+- [Foundations](../docs/foundations/README.md)
+- [Canonical terminology](../docs/foundations/TERMINOLOGY.md)
+- [System architecture domain map](README.md)
+- [Layer contracts](LAYER_CONTRACTS.md)
+- [CPS / CEA / CPBS](cps/README.md)
+- [Edge and data architecture](data/README.md)
+- [Intelligence architecture](intelligence/README.md)
+- [Knowledge architecture](knowledge/README.md)
+- [Security architecture](security/README.md)
+- [Reliability and recovery](reliability/FAILURE_AND_RECOVERY_MODEL.md)
+- [Evidence model](evidence/EVIDENCE_MODEL.md)
+- [Traceability](TRACEABILITY.md)
+- [Projects](../projects/README.md)
+- [Case studies](../case-studies/README.md)
+- [Evidence records](../evidence/README.md)
+- [Machine-readable schemas](../schemas/README.md)

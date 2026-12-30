@@ -11,4 +11,4 @@ Domains:
 - Economy, Law, Governance, Institutions
 - Education, Medicine, Knowledge, Culture, AI
 
-See CIVILIZATIONAL_SYSTEM_MODEL.md for dependency architecture.
+See the [Civilizational System Model](CIVILIZATIONAL_SYSTEM_MODEL.md) for the dependency architecture.

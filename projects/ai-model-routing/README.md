@@ -39,6 +39,14 @@ The historical ERICA reconstruction records:
 
 These are generation-specific historical observations. They do not establish that canonical routing is currently configured, that all workers run concurrently, or that the current Go target has an integrated router.
 
+## Relationship to Seed NN
+
+[Seed NN](../seed-neural-engine/README.md) is a separate proposed neural-model engineering component. Seed NN should expose model identity, capabilities, resource requirements, evaluation and inference contracts; ERICA OS remains the owner of task routing, workflow state, provider selection, fallback and policy. Model aliases and roles are not immutable model identity or permission grants. The reviewed Seed NN RFC is a draft and does not establish a working neural engine. See [Model Lifecycle and Inference Contract](../../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md).
+
+## Relationship to Seed NN
+
+[Seed NN](../seed-neural-engine/README.md) is a separate proposed neural-model engineering component. Seed NN should expose model identity, capabilities, resource requirements, evaluation and inference contracts; ERICA OS remains the owner of task routing, workflow state, provider selection, fallback and policy. Model aliases and roles are not immutable model identity or permission grants. The reviewed Seed NN RFC is a draft and does not establish a working neural engine. See [Model Lifecycle and Inference Contract](../../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md).
+
 ## Relationship to Other ERICA Components
 
 - [ERICA OS](../ericaos/README.md) owns project context, workflow state, policy, and overall runtime boundaries.
@@ -55,4 +63,4 @@ These are generation-specific historical observations. They do not establish tha
 5. Test fallback, timeout, resource-budget, unavailable-provider, and malformed-output behaviour.
 6. Verify that no model output bypasses policy validation or deterministic control.
 
-No current multi-model production routing, simultaneous specialist swarm, or autonomous actuation capability is claimed.
+No current multi-model production routing, simultaneous specialist swarm, or autonomous actuation capability is claimed. The broader boundaries among UCKA, ASK, Seed NN, ERICA OS and deterministic CPS control are defined in [Computational and Intelligence Architecture](../../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md). The broader boundaries among UCKA, ASK, Seed NN, ERICA OS and deterministic CPS control are defined in [Computational and Intelligence Architecture](../../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md).

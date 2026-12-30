@@ -1,0 +1,23 @@
+# CASE-011: Golden Greens Spatial Product Configuration
+
+Artifact Type: CASE STUDY
+
+Maturity: IMPLEMENTATION / EXPERIMENT for the public browser application and bounded automated software checks. Engineering design validity, physical integration, and fabrication readiness are NOT VERIFIED.
+
+1. **Problem:** Provide configurable visual representations of CEA product families and facility concepts before project-specific engineering design and physical implementation.
+2. **Context:** Product planning spans catalog data, reusable components, dimensions, spatial composition, preliminary calculations, visualization, and handoff artifacts. These concerns must remain separate from control authority and engineering approval.
+3. **Requirements:** Parametric product selection, explicit configuration inputs, reusable component definitions, stable scene objects, understandable visualization, bounded preliminary indicators, exportable configuration and geometry, and repeatable software validation.
+4. **Constraints:** Product parameters and equipment values include seed assumptions. The MVP does not define a complete site datum, georeferencing model, engineering-unit/uncertainty contract, or constraint-driven geometry. Applicability and numerical limits remain project-specific.
+5. **Risk Model:** Catalog drift, invalid parameters, misleading estimates, unstable object identity, coordinate/unit ambiguity, incomplete exports, invalid solids, and interpreting conceptual geometry as approved design or procurement data.
+6. **Architecture:** Static browser application with separated catalog, scene/geometry, calculation, presentation, and CAD-interchange areas. See [project profile](../../projects/golden-greens-spatial-system/README.md).
+7. **Design:** 11 product families, reusable component and zone data, a browser-side scene model, and a preliminary calculation kernel. Complete site coordinate/georeferencing remains future work.
+8. **Implementation:** The linked public repository contains application source, catalog data, assets, OpenSCAD sources, a FreeCAD starter macro, and browser-side exporters. Reviewed source revision: [ad81004](https://github.com/VitoOG/golden-greens-spatial-system/commit/ad81004a91e2499b81a9c109e45f51a859a52f67). This is a separate repository, not code embedded in SEP.
+9. **Tests:** [Workflow run 45381051231](https://github.com/VitoOG/golden-greens-spatial-system/actions/runs/45381051231) completed successfully on 2026-11-24. It ran custom catalog validation, calculation/scene tests, Spanish-localization tests, and static entry-point checks. The workflow does not execute JSON Schema validation.
+10. **Measurements:** No physical measurements, facility performance, crop outcomes, optical uniformity, energy consumption, HVAC performance, hydraulic performance, structural capacity, or manufacturing tolerances are claimed. Unit-test expected values are software checks, not physical measurements.
+11. **Failures and limitations:** The technical audit identifies catalog representations requiring parity controls, JSON Schema files not yet used as a CI gate, preliminary rather than complete calculation scope, and conceptual geometry that may be non-manifold. These are known limitations, not confirmed field incidents.
+12. **Recovery:** The application is a static source project and can be restored from its repository. Reproducible local checks are documented upstream; generated output must be inspected before downstream use.
+13. **Evidence:** Public source at the cited commit, successful workflow record, and upstream architecture, engineering-method, and technical-audit documents. The workflow establishes only the checks actually run.
+14. **Limitations:** Target-browser WebGL end-to-end operation, FreeCAD macro execution, approved engineering calculations, project-specific design review, physical commissioning, and fabrication validation are not established.
+15. **Lessons:** A parametric visual model is useful for configuration and communication, but geometry, preliminary calculations, procurement data, engineering design, fabrication release, and control-system behavior are distinct assurance domains.
+16. **Next Iteration:** Add catalog parity and schema validation; formalize units and stable IDs; introduce placement/collision constraints; source equipment data; split engineering calculations into auditable modules; test browser and CAD handoff; define explicit contracts before any future OT/PLC integration.
+17. **Maturity:** IMPLEMENTATION for the bounded browser application; EXPERIMENT for the cited automated software checks; DESIGN / UNVERIFIED for future engineering calculation, CAD/CAE, physical integration, and operational use.

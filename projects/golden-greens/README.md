@@ -29,9 +29,28 @@ It is not the owner of the generic ERICA OS runtime, SEP architecture governance
 |---|---|---|
 | Smart Greenhouse Controller | Applied controller/backend child project | [projects/smart-greenhouse](../smart-greenhouse/README.md) |
 | Deterministic Controller | Shared embedded/control capability; not a second greenhouse project | [projects/deterministic-controller](../deterministic-controller/README.md) |
+| SW_Station | Bounded pH/EC measurement and liquid-dosing subsystem; firmware not present in reviewed tree | [projects/sw-station](../sw-station/README.md) |
+| SW_Station | Bounded pH/EC measurement and liquid-dosing subsystem; firmware not present in reviewed tree | [projects/sw-station](../sw-station/README.md) |
+| Spatial Product System | Separate public design/configuration application; not a controller or facility deployment | [projects/golden-greens-spatial-system](../golden-greens-spatial-system/README.md) |
 | ERICA OS | Reusable engineering runtime and evidence/workflow environment | [projects/ericaos](../ericaos/README.md) |
 
 The ATmega4809 firmware described by CASE-003 and CASE-005 is a shared artifact reference. Do not count it as two independent firmware implementations.
+
+## Spatial Product Configuration
+
+The [Golden Greens Spatial Product System](../golden-greens-spatial-system/README.md) is a separate public browser application for conceptual product-family configuration and spatial visualization. It belongs to the applied design/product layer around Golden Greens Crop. Its outputs are configuration and visualization artifacts, not PLC commands, SCADA state, operational setpoints, fabrication releases, or proof of a commissioned facility. See [CASE-011](../../case-studies/CASE-011/README.md).
+
+## CEA System Architecture
+
+The applied domain is decomposed into water preparation, nutrient preparation, irrigation/aeroponics, drainage/recirculation, air/climate, lighting, sensing, power/actuator control, edge coordination and server/application. This is a bounded-context architecture, not proof of an integrated greenhouse. The authoritative cross-project decomposition is [CEA / CPBS Reference Architecture](../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md).
+
+The measurement/dosing subsystem has its own authority and verification boundary. See [SW_Station](../sw-station/README.md), [Measurement and Dosing Contract](../../architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md) and [CASE-012](../../case-studies/CASE-012/README.md).
+
+## CEA System Architecture
+
+The applied domain is decomposed into water preparation, nutrient preparation, irrigation/aeroponics, drainage/recirculation, air/climate, lighting, sensing, power/actuator control, edge coordination and server/application. This is a bounded-context architecture, not proof of an integrated greenhouse. The authoritative cross-project decomposition is [CEA / CPBS Reference Architecture](../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md).
+
+The measurement/dosing subsystem has its own authority and verification boundary. See [SW_Station](../sw-station/README.md), [Measurement and Dosing Contract](../../architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md) and [CASE-012](../../case-studies/CASE-012/README.md).
 
 ## Historical Source Inventory
 

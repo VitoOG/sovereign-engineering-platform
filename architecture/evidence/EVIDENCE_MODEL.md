@@ -99,4 +99,4 @@ Every Evidence record must carry a `provenance` object (see shared definition in
 
 ## Relationship to Competency Evidence Matrix
 
-The [COMPETENCY_EVIDENCE_MATRIX.md](../../COMPETENCY_EVIDENCE_MATRIX.md) must classify every competency claim using this lifecycle and must not assign a Confidence descriptor higher than the actual Maturity Status of its linked artifact.
+The [COMPETENCY_EVIDENCE_MATRIX.md](../../docs/evidence/COMPETENCY_EVIDENCE_MATRIX.md) must classify every competency claim using this lifecycle and must not assign a Confidence descriptor higher than the actual Maturity Status of its linked artifact.

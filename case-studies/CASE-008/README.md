@@ -8,7 +8,7 @@ Maturity: CONCEPT
 3. Requirements: Dependency graph from physics to decision and feedback.
 4. Constraints: Incomplete data, institutional boundaries, legal constraints.
 5. Threat Model: Policy mismatch, infrastructure fragility, information asymmetry. This case is a conceptual model, not a deployed system; see [architecture/security/THREAT_MODEL.md](../../architecture/security/THREAT_MODEL.md) for the repository's operational threat model.
-6. Architecture: Documented in [CIVILIZATIONAL_SYSTEM_MODEL.md](../../CIVILIZATIONAL_SYSTEM_MODEL.md).
+6. Architecture: Documented in [CIVILIZATIONAL_SYSTEM_MODEL.md](../../docs/civilization/CIVILIZATIONAL_SYSTEM_MODEL.md).
 7. Design: NOT IMPLEMENTED — no domain-specific submodels exist yet beyond the top-level dependency graph.
 8. Implementation: NOT IMPLEMENTED — this case is a conceptual decomposition, not a system to be implemented directly.
 9. Tests: NOT IMPLEMENTED — internal consistency and dependency completeness checks are planned.

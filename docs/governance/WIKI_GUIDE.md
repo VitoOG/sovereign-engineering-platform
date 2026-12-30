@@ -1,12 +1,12 @@
 # Engineering Wiki & Public Reading Library
 
-The GitHub Pages site is a generated, read-only browser over the engineering documentation held in this repository and selected public GitHub repositories. It is intended to behave like a searchable technical book, not a second source-of-truth repository.
+The GitHub Pages site is a generated, read-only browser over the engineering documentation held in this repository and the public repositories explicitly allowlisted in `wiki-sources.json`. It is intended to behave like a searchable technical book, not a second source-of-truth repository.
 
 ## Source of truth and provenance
 
 - Tracked Markdown files in this repository remain canonical for the Sovereign Engineering Platform.
 - Public source repositories remain canonical for their own documents and artifacts.
-- `wiki-sources.json` is the explicit allowlist of public repositories and allowed file types.
+- `wiki-sources.json` is the explicit allowlist of public repositories and allowed file types. At the 2026-12-30 review, the manifest contains four public sources: the Spatial Product System, the multilingual engineering website, a public research note, and the professional profile/CV source. Verify repository visibility again at every build.
 - The builder confirms repository visibility is `public` at build time. It does not query or enumerate private repositories.
 - Each imported file is fetched from a resolved commit SHA and checked against its Git blob SHA-1 before staging.
 - Each imported Markdown page has a footer with the exact source repository, path, source commit and original GitHub file link.
@@ -24,7 +24,7 @@ Excluded:
 
 General defensive/security architecture is retained when it is part of the systems engineering documentation and is not offensive testing material.
 
-The CEA source archive excludes repeated spatial-system deployment-workspace snapshots so the reader sees source documents rather than multiple staged copies.
+The public source registry currently contains only explicitly allowlisted public repositories. Private repositories are not mirrored, queried, or made public to satisfy the build.
 
 ## Updating the library
 
