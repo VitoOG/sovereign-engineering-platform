@@ -6,7 +6,7 @@ Parent Architecture: [Unified Computational and Intelligence Architecture](../..
 
 Maturity Status: RESEARCH / CONCEPT. The inspected remote AIKERNEL repository contains architecture and evidence records, not a published runnable ASK implementation.
 
-Source Repository: private `VitoOG/AIKERNEL`
+Source ID: SRC-ASK-001 (private source; repository identity is not published in this profile)
 
 Reviewed main revision: `c34479f165d16f3a742fd9d8c199e427beb08cb9`
 
@@ -75,7 +75,7 @@ These are architectural relationships, not evidence of integrated software.
 
 ## Provenance
 
-- AIKERNEL main: `c34479f165d16f3a742fd9d8c199e427beb08cb9`.
+- SRC-ASK-001 baseline: `c34479f165d16f3a742fd9d8c199e427beb08cb9`.
 - UCKA Canonical Model 0.1.0: blob `3c32067f243e8ba504ca2b88691846fd7b7b6747`.
 - Project status: blob `9474db557f765bc8082a49b7caa1f57e1f6df015`.
 - Repository boundaries: blob `c7fbccf81f03cb9d06edd99e33838f6b217ee361`.
