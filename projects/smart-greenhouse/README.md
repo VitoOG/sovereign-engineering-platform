@@ -40,7 +40,7 @@ The deeper audit identified the `GREENHOUSE-CONTROLLER` source family, including
 
 ## Architecture Boundaries
 
-- The controller/backend is distinct from the generic ERICA OS runtime. Its historical source generations must be reconciled before merging or reusing code: the 2026-12-24 CEA audit found materially different legacy and later control-algorithm copies, separate serial schema generations, and several source-level correctness defects. The findings are static review, not runtime reproductions; see [CEA / CPBS Reference Architecture](../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md) and the [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md).
+- The controller/backend is distinct from the generic ERICA OS runtime. Its historical source generations must be reconciled before merging or reusing code: the 2026-12-24 CEA audit found materially different legacy and later control-algorithm copies, separate serial schema generations, and several source-level correctness defects. The findings are static review, not runtime reproductions; see [CEA / CPBS Reference Architecture](../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md) and the [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md). Its historical source generations must be reconciled before merging or reusing code: the 2026-12-24 CEA audit found materially different legacy and later control-algorithm copies, separate serial schema generations, and several source-level correctness defects. The findings are static review, not runtime reproductions; see [CEA / CPBS Reference Architecture](../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md) and the [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md).
 - The deterministic controller is the authority for physical actuation.
 - Network/API availability does not replace local controller interlocks or safe states.
 - Telemetry is an observation channel, not proof that measurements are accurate or calibrated.
@@ -59,6 +59,10 @@ The deeper audit identified the `GREENHOUSE-CONTROLLER` source family, including
 ## Measurement and Dosing Boundary
 
 The current bounded measurement/dosing requirements are owned by [SW_Station](../sw-station/README.md), not by an implicit generic controller API. Sensor validity, calibrated units, pump state, PRIME, bounded dose and independent local interlocks must be explicit. Historical nutrient-calculator paths audited in the source archive are not acceptable as a dosing authority until their units, EC calculation, solver convergence and fail-closed validation are rebuilt and independently tested. See [Measurement and Dosing Contract](../../architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md).
+
+## Measurement and Dosing Boundary
+
+The current bounded measurement/dosing requirements are owned by [SW_Station](../sw-station/README.md), not by an implicit generic controller API. Sensor validity, calibrated units, pump state, PRIME, bounded dose and independent local interlocks must be explicit. Historical nutrient-calculator paths audited in the source archive are not eligible to command dosing until their units, EC calculation, solver convergence and fail-closed validation are rebuilt and independently tested. See [Measurement and Dosing Contract](../../architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md).
 
 ## Next Verification Gates
 
