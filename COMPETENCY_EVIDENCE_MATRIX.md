@@ -3,14 +3,14 @@
 Artifact Type: MODEL
 Maturity Status: DESIGN
 
-Governed by [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md). Confidence descriptors below reflect only what is actually present in this repository. Document existence alone justifies "Conceptual" or "Design-level" confidence at most; it never justifies "Implementation-backed", "Experiment-backed", "Measured", or "Verified" confidence.
+Governed by [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md). Confidence descriptors reflect inspectable artifacts in this repository or explicitly linked public source repositories at cited revisions. A private implementation claim does not raise public confidence. Document existence alone justifies "Conceptual" or "Design-level" confidence at most.
 
 Confidence vocabulary (mandatory, use exactly one per row):
 
 - Conceptual — described in a document with rationale, no design detail.
 - Design-level — a specific architecture/contract/schema exists with defined inputs/outputs/constraints.
-- Implementation-backed — working code/configuration/hardware exists in this repository.
-- Experiment-backed — an implementation has been executed under a repeatable procedure with recorded results.
+- Implementation-backed — working code/configuration/hardware exists in this repository or in an explicitly linked public source repository at a cited revision.
+- Experiment-backed — an implementation has been executed under a repeatable procedure with an accessible test or workflow record.
 - Measured — a quantified result exists with stated method and precision.
 - Verified — a measured result has been independently reproduced or reviewed.
 
@@ -35,9 +35,14 @@ Confidence vocabulary (mandatory, use exactly one per row):
 | Engineering Research | Hypothesis/evidence distinction is enforced as repository policy | POLICY | DESIGN | Epistemic discipline | Enforced by document convention only; no automated check implemented | Not implemented | N/A | [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md) | Design-level |
 | Technical Documentation | Canonical architecture and terminology enable consistent navigation without duplication | SPEC | DESIGN | SSOT and no-duplication | Repository structure exists | Manual link/consistency check performed during this remediation | N/A | [docs/foundations/TERMINOLOGY.md](docs/foundations/TERMINOLOGY.md), [README.md](README.md) | Design-level |
 
+| Parametric Product Configuration | Product-family selection and parameter editing generate configuration-specific browser scenes and exports | PUBLIC WEB APPLICATION | IMPLEMENTATION | Explicit catalog, parameter inputs, reusable components | Present in linked public source repository at cited revision | Custom catalog checks executed in CI | N/A | [Spatial Product System source](https://github.com/VitoOG/golden-greens-spatial-system/tree/ad81004a91e2499b81a9c109e45f51a859a52f67), [CASE-011](case-studies/CASE-011/README.md) | Implementation-backed |
+| Browser-Based 3D Visualization | WebGL scene generation, camera controls, object selection, and scene-layer visibility are implemented | PUBLIC WEB APPLICATION | IMPLEMENTATION | Separate scene generation and presentation responsibilities | Present in linked public source repository at cited revision | Scene-generation checks executed in CI; target-browser E2E not verified | N/A | [Spatial Product System source](https://github.com/VitoOG/golden-greens-spatial-system/tree/ad81004a91e2499b81a9c109e45f51a859a52f67), [CASE-011](case-studies/CASE-011/README.md) | Implementation-backed |
+| Preliminary Calculation Kernel | Geometry-derived area, volume, growing-surface, LED, and airflow indicators are computed with bounded assumptions | PUBLIC WEB APPLICATION | EXPERIMENT | Explicit formulas and preliminary-result labeling | Present in linked public source repository at cited revision | Calculation and scene tests passed in [CI run 45381051231](https://github.com/VitoOG/golden-greens-spatial-system/actions/runs/45381051231) | Software assertions only; no physical measurement | [CASE-011](case-studies/CASE-011/README.md) | Experiment-backed |
+| CAD Interchange Sources | OpenSCAD component sources, a FreeCAD starter macro, and OBJ/MTL assets are available for downstream inspection | PUBLIC SOURCE ASSETS | IMPLEMENTATION | Open and inspectable handoff artifacts; no fabrication-release claim | Present in linked public source repository at cited revision | FreeCAD macro runtime and manufacturing validity not verified | N/A | [Spatial Product System source](https://github.com/VitoOG/golden-greens-spatial-system/tree/ad81004a91e2499b81a9c109e45f51a859a52f67), [CASE-011](case-studies/CASE-011/README.md) | Implementation-backed |
+
 ## Explicit Non-Claims
 
-No row above may be interpreted as Implementation-backed, Experiment-backed, Measured, or Verified. No code, hardware, or measured runtime evidence currently exists in this repository. Upgrading any row requires adding a linked artifact under `evidence/`, `measurements/`, `experiments/`, or `tests/` conforming to [schemas/evidence.schema.json](schemas/evidence.schema.json).
+Implementation-backed and Experiment-backed ratings above apply only to the separately maintained public Spatial Product System at the exact cited revision and to the checks in the linked workflow. They do not imply that its source is embedded in SEP or integrated with CEA control. No row currently qualifies as Measured or Verified. Physical performance, fabrication validity, and end-to-end operational behavior remain unverified. Any additional public claim must link to an artifact under `evidence/`, `measurements/`, `experiments/`, or `tests/` conforming to [schemas/evidence.schema.json](schemas/evidence.schema.json).
 
 ## Private Implementation Evidence (Does Not Change Confidence Ratings Above)
 
