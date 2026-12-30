@@ -52,6 +52,10 @@ The report described this as a local/private implementation slice. The code is n
 - Review/approval is a state transition, not a synonym for verification.
 - The public SEP repository documents contracts and evidence boundaries; it does not own ERICA OS runtime state.
 
+## Related Discovery and Reading Surface
+
+[Engineering Knowledge Hub](../engineering-knowledge-hub/README.md) is a separate repository-discovery and reading interface. It preserves commit/tree/blob provenance for explicit public snapshots, but the reviewed version does not implement a private vault, full-text indexing of every snapshot or a canonical semantic graph. It must not be conflated with the ERICA Library object store or approved-knowledge pipeline. The consolidated data model is [Knowledge Provenance Architecture](../../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md).
+
 ## Integration and Non-Duplication
 
 - The Go Library is a domain within ERICA OS, not a second database/application competing with ERICA.
