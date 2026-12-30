@@ -168,6 +168,8 @@ The inspected private CEA measurement/dosing source contains requirements, archi
 
 No numerical safety threshold, pump capacity, sensor accuracy, calibration tolerance, dosing volume, safe valve position or commissioning result is invented in SEP.
 
+The separate [CEA Sensor Diagnostic Firmware Reference](CEA_SENSOR_DIAGNOSTIC_REFERENCE.md) covers a DHT/DS18x20/CCS811 diagnostic sketch. It does not provide pH/EC measurement, calibration, pump actuation or dosing authority and must not be used as evidence for SW_Station implementation.
+
 ## 10. Provenance
 
 - SRC-CEA-MET-001 baseline `59c23f2fe5a950a9d5afa91d96beb397a3dc6985`
