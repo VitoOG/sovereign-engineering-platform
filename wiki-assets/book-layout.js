@@ -37,9 +37,9 @@
   }
 
   function isCurrent(item) {
-    const ownLink = ownAnchor(item) || directChild(item, "label.md-nav__link, span.md-nav__link");
-    return item.classList.contains("md-nav__item--active") ||
-      Boolean(ownLink && ownLink.matches("a.md-nav__link--active, a[aria-current='page']"));
+    const ownLink = ownAnchor(item);
+    const isActiveLink = Boolean(ownLink && ownLink.matches("a.md-nav__link--active, a[aria-current='page']"));
+    return isActiveLink || (item.classList.contains("md-nav__item--active") && !childList(item));
   }
 
   function makeAnchor(item, active) {
