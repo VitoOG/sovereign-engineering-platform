@@ -14,11 +14,11 @@ The repository uses a documentation-first structure. A directory is an ownership
 
 | Path | Responsibility | What belongs here |
 |---|---|---|
-| `architecture/` | Cross-project architecture contracts | CPS control loop, layer contracts, security, reliability, evidence, traceability, intelligence, knowledge |
+| `architecture/` | Cross-project architecture contracts | CPS/CEA decomposition, measurement and dosing, Edge Data Fabric, layer contracts, computational intelligence, model lifecycle, knowledge provenance, security, reliability, evidence and traceability |
 | `projects/` | Project and subsystem profiles | Purpose, parent/child relationship, scope, maturity, source links, limitations, next gates |
 | `case-studies/` | Structured engineering case records | Problem, requirements, constraints, architecture, implementation evidence, tests, failures, recovery, lessons |
 | `docs/foundations/` | Shared concepts and terminology | Definitions, naming, system boundaries, foundational models |
-| `docs/` | Governance and engineering reference | Publication policy, repository structure, source candidate register, methods and domain documentation |
+| `docs/` | Governance and engineering reference | Publication policy, repository structure, source integration register, evidence-gated methods, source candidate register and domain documentation |
 | `schemas/` | Machine-readable contracts | Versioned JSON Schemas for state, telemetry, commands, evidence, and recovery events |
 | `evidence/` | Evidence records and references | Sanitized, source-bound records that satisfy the evidence schema |
 | `experiments/` | Experimental procedures and results | Hypothesis, setup, variables, procedure, result, limitations, linked evidence |
@@ -83,4 +83,4 @@ For Git changes, work on a dedicated branch, keep the diff bounded, run the exac
 
 The builder must pin source commits, verify Git blob hashes, preserve source footers, and exclude prohibited security-research material. The generated `.wiki-src/` and `site/` trees are build artifacts and must not be edited or committed.
 
-See [Public Portfolio Boundary](PUBLICATION_BOUNDARY.md) and [Wiki Guide](../WIKI_GUIDE.md).
+See [Public Portfolio Boundary](PUBLICATION_BOUNDARY.md), [Source Integration Register](SOURCE_INTEGRATION_REGISTER.md) and [Wiki Guide](../WIKI_GUIDE.md).
