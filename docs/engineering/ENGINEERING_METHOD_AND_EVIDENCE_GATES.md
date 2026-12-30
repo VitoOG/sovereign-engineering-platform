@@ -116,3 +116,30 @@ Derived from:
 - SRC-CEA-ARCH-001 CEA source reconstruction and evidence rules.
 
 See [Source Integration Register](../SOURCE_INTEGRATION_REGISTER.md).
+
+
+## 10. Documentation quality and canonical ownership
+
+A technical document should have one bounded responsibility and a declared authority status. A useful documentation architecture contains separate layers:
+- repository/source-of-truth charter;
+- canonical architecture and domain contracts;
+- project profiles and implementation records;
+- methods and verification plans;
+- evidence and decision records;
+- indexes and derived views.
+
+For each document, declare stable identity, version, status, owner/authority, scope, exclusions, source references, dependencies, change history and review date where material. Use explicit normative terms consistently. Distinguish MUST/SHOULD/MAY from descriptions, proposals and observations.
+
+A generated index, search view, candidate queue or dashboard is a projection. It must not become a second writable source of truth. Duplicate documents or competing canonical definitions require reconciliation; do not silently overwrite or merge them.
+
+Repository quality gates should be automatable where deterministic: required metadata, stable-ID uniqueness, schema validation, internal-link/navigation checks, source-revision pins, controlled vocabularies, secret scanning and relevant unit/conformance tests. Automated validation checks structure and invariants; it does not replace semantic or safety review.
+
+## 11. Experimental design and independent validation
+
+An experiment should identify the research question, operational definitions, independent/dependent/control variables, confounders, hypothesis and falsifier, positive and negative controls, independent oracle, sampling rule, measurement quality, environment/source identity, raw evidence, deviations and terminal result.
+
+For sampled or stochastic observations, preserve sample frame, sample size, exclusions, stopping rule, numerator/denominator and uncertainty. Use statistical inference only where its assumptions fit the data. A non-significant result is not proof of no effect; a synthetic mismatch is not proof of deployment or reachability.
+
+A test result must distinguish PASS, FAIL, INCONCLUSIVE, BLOCKED and NOT_RUN from the effect on the hypothesis. Harness failure is not falsification. An expected observation without an independent oracle is not sufficient verification.
+
+The supporting source methods are proposed / review-required references; this SEP document is a synthesis and does not ratify a private source standard.
