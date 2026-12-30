@@ -181,7 +181,6 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
-    - navigation.expand
     - navigation.indexes
     - navigation.path
     - navigation.top
@@ -207,6 +206,7 @@ theme:
 
 extra_css:
   - stylesheets/brand.css
+  - stylesheets/book-reader.css
 
 plugins:
   - search:
