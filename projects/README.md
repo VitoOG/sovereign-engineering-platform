@@ -37,6 +37,10 @@ This directory contains canonical public profiles for independently scoped engin
 - [Algorithmic Seed Kernel](algorithmic-seed-kernel/README.md) — research into a minimal deterministic computational substrate; remote source implementation not present in the reviewed baseline.
 - [Seed NN](seed-neural-engine/README.md) — proposed neural model engineering component; RFC not implemented or ratified.
 
+## Adjacent application prototypes
+
+- [Wishtoken](wishtoken/README.md) — separately scoped off-chain application prototype. Its private implementation does not make it an ERICA OS, SEP or blockchain subsystem.
+
 ## Cross-cutting engineering and research
 
 - [Security Engineering — DevSecOps / IT-OT](security-engineering/README.md) — security architecture, hardening, scoped assessment, and evidence practice.
