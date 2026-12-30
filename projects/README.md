@@ -26,10 +26,14 @@ This directory contains canonical public profiles for independently scoped engin
 - [Portable ARM64 Engineering Workstation](arm64-workstation/README.md) — private device/tooling profile.
 - [Alpine Edge Node](alpine-edge-node/README.md) — Raspberry Pi / Alpine private infrastructure node.
 
+## Engineering workflow tooling
+
+- [ERICAOS Engineering Intelligence](ericaos-engineering-intelligence/README.md) — implemented local task, plan, approval, evidence and reporting CLI; CI-verified reference runtime, not an execution agent or production ERICA OS core.
+
 ## Computational research and model engineering
 
 - [Algorithmic Seed Kernel](algorithmic-seed-kernel/README.md) — research into a minimal deterministic computational substrate; runnable source absent from the reviewed remote baseline.
-- [Seed NN](seed-neural-engine/README.md) — proposed neural model engineering component; RFC not implemented or ratified.
+- [Seed NN](seed-neural-engine/README.md) — implemented dataset/model/evaluation contracts, provenance helpers and lifecycle foundation; CI-verified. Neural engine and training backend remain unimplemented; integration RFC not ratified.
 
 ## Adjacent application prototypes
 

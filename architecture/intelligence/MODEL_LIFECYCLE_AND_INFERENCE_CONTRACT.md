@@ -2,7 +2,7 @@
 
 Artifact Type: MODEL / INFERENCE INTERFACE SPECIFICATION
 
-Maturity Status: DESIGN PROPOSAL. Derived from the Seed NN 2026-12-28 RFC; no corresponding complete neural engine or production model registry is claimed.
+Maturity Status: DESIGN PROPOSAL FOR THE FULL INFERENCE / REGISTRY CONTRACT. A narrower Seed NN dataset/model/evaluation metadata, provenance and lifecycle package is implemented and CI-verified; no complete neural engine or production model registry is claimed.
 
 ## 1. Purpose and ownership
 
@@ -131,4 +131,4 @@ The local deterministic controller and independent safety mechanism remain autho
 
 Source: SRC-SEEDNN-001 baseline `6b23992e30ddfccf44fb9c438799e1636089d90d`, integration RFC artifact `docs/SEP-ARCHITECTURE-INTEGRATION.md` (RFC v1.0.0-DRAFT, 2026-12-28, PROPOSED / NOT IMPLEMENTED / NOT RATIFIED).
 
-This document is a derived design reference. It does not claim that the RFC was accepted, that any training/inference code is present, or that evaluation/promotion has been implemented.
+This document is a derived design reference. A narrower Python baseline is implemented: DatasetManifest, ModelManifest and EvaluationReport validation; SHA-256 byte/file helpers; and explicit candidate lifecycle transitions with digest-reference requirements. CI run 52262017182 passed 22 tests on Python 3.11 and 22 on Python 3.12 at the reviewed source revision. The baseline does not provide training, neural numerical computation, an inference adapter/server, registry service, model-quality evaluation execution, identity/signature enforcement or autonomous deployment. The RFC remains unratified.

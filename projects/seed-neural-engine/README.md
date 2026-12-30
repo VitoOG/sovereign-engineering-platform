@@ -4,70 +4,118 @@ Artifact Type: NEURAL MODEL ENGINEERING PROFILE
 
 Parent Architecture: [Unified Computational and Intelligence Architecture](../../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 
-Maturity Status: DESIGN PROPOSAL / NOT RATIFIED. The reviewed source RFC is explicitly PROPOSED / NOT IMPLEMENTED / NOT RATIFIED.
+Source ID: SRC-SEEDNN-001 (private source; source identity and private URLs are not published)
 
-Source ID: SRC-SEEDNN-001 (private source; repository identity is not published in this profile)
+Reviewed source revision: `6b23992e30ddfccf44fb9c438799e1636089d90d`
 
-Reviewed main revision: `6b23992e30ddfccf44fb9c438799e1636089d90d`
+## Maturity Summary
+
+| Area | Status | Evidence |
+|---|---|---|
+| Dataset/model/evaluation contracts | IMPLEMENTED | Python dataclasses and fail-closed validators are present |
+| Provenance helpers | IMPLEMENTED | SHA-256 byte/file helpers; symlink and non-regular file rejection |
+| Model candidate lifecycle | IMPLEMENTED | Explicit state-transition primitive with evidence references and rollback state |
+| Automated contract tests | CI-VERIFIED | 22 tests pass on Python 3.11 and 22 on Python 3.12 |
+| Neural numerical engine | NOT IMPLEMENTED | No tensor/graph/forward-pass or autodiff engine |
+| Training backend and optimizer | NOT IMPLEMENTED | No training loop or optimizer implementation |
+| Inference serving / model registry | NOT IMPLEMENTED | No service, registry, or deployed adapter |
+| SEP integration RFC | DRAFT / PROPOSED / NOT RATIFIED | Architecture proposal only |
+
+The implemented contracts and governance package are a real software foundation. They are not a neural network and must not be presented as one.
 
 ## System Role
 
-Seed NN is a specialized neural-model engineering component. Its intended role is to own neural numerical mechanisms and the lifecycle of models, datasets, training runs, checkpoints, evaluation and inference contracts.
+Seed NN is a specialized neural-model engineering component. Its long-term role is to own learned numerical mechanisms and the lifecycle of models, datasets, training runs, checkpoints, evaluation and inference contracts.
 
-It is not ASK, ERICA OS, a task router, agent platform, Smart Library, knowledge graph, model marketplace or CPS control plane.
+It is distinct from ASK, the deterministic computational substrate research; ERICA OS, the engineering runtime and orchestration environment; ERICA Library, source preservation and approved knowledge; ERICAOS Engineering Intelligence, a separate task-governance CLI; and deterministic CPS controllers.
 
-## Proposed Seed NN Responsibilities
+## Implemented Contract Foundation
 
-The 2026-12-28 RFC assigns Seed NN the following future responsibilities:
-- model, dataset, training-run, checkpoint, evaluation and inference contracts;
-- tensor semantics, operators, computation graph, automatic differentiation, layers, losses, optimizers and training;
-- native model package format and immutable model/configuration identity;
-- inference backend adapters with declared capabilities and resource envelopes;
-- reproducible model evaluation;
-- candidate/review/promotion/rejection/rollback lifecycle.
+The inspected v0.1.0 package currently provides three core contract groups.
 
-The RFC notes that most engine/backend/evaluation items remain future implementation targets. The current profile must not be interpreted as evidence that these components are implemented.
+### Dataset manifest
+
+- Stable dataset ID and version.
+- Source description and access/license basis.
+- Preprocessing and schema metadata.
+- Stable sample IDs for train, validation and test.
+- Required non-empty splits and disjoint sample membership.
+- SHA-256 format validation for the dataset digest.
+
+The validator checks manifest structure and sample-ID overlap. It does not inspect feature content, prove labels, establish representativeness, or detect all temporal, subject, group, or preprocessing leakage.
+
+### Model and evaluation manifests
+
+- Model identity/version, architecture description, input/output schema, dataset lineage, objective, optimizer, intended use and limitations.
+- Optional checkpoint digest with an explicit requirement mode for trained artifacts.
+- Evaluation reports bound to model and dataset versions/digests, held-out `test` split, protocol, evaluator and finite metric values.
+
+The architecture field is descriptive; the current package does not instantiate a computational graph. A structurally valid metric record is not proof of model quality or scientific validity.
+
+### Provenance and lifecycle
+
+- SHA-256 helpers for byte strings and regular files.
+- Symlinks and non-regular file inputs rejected by the file-hashing helper.
+- Candidate states: `DRAFT → TRAINED → EVALUATED → REVIEWED → PROMOTED`, with explicit `REJECTED` and `ROLLED_BACK` terminal states.
+- Required evidence references for training, evaluation, review and promotion transitions.
+- Event records contain actor, timestamp, reason and digest references.
+
+The lifecycle primitive validates state order and digest syntax. It does not implement identity management, cryptographic signatures, access control, artifact registry, or deployment.
+
+## CI Evidence
+
+The exact reviewed source revision has a successful CI run:
+
+- Workflow: Seed NN contract tests.
+- Run number: 9 (run ID `52262017182`).
+- Python 3.11: compile step passed; 22 unit tests passed.
+- Python 3.12: compile step passed; 22 unit tests passed.
+
+This verifies the checked-in contract/test scope at that revision. It does not validate a trained model, numerical kernels, a serving runtime, provider interoperability, device performance, or physical behavior.
+
+## Proposed Neural Engine Scope
+
+The 2026-12-28 integration RFC proposes future responsibilities: tensor semantics and numerical operators; computational graph and forward/backward execution; automatic differentiation; layers, losses, optimizers and a controlled training loop; native model package identity; inference adapters with declared hardware/runtime capabilities; reproducible evaluation and governed model release.
+
+The RFC remains **PROPOSED / NOT IMPLEMENTED / NOT RATIFIED**. These items are future targets, not present capabilities.
 
 ## External Ownership Boundaries
 
-| Capability | Intended owner |
+| Capability | Owner |
 |---|---|
-| Task classification, model routing, provider fallback | ERICA OS / external orchestrator |
-| Agent mission and worker coordination | ERICA OS / agent runtime |
-| Source registration, preservation, extraction and approved knowledge | Smart Library / ERICA Library |
-| Policy, authorization and tool permissions | External runtime / policy layer |
+| Task classification, model routing and workflow state | ERICA OS / external orchestrator |
+| Engineering task contract, plan review and operator evidence workflow | ERICAOS Engineering Intelligence, separately scoped |
+| Source registration, preservation, extraction and approved knowledge | ERICA Library |
+| Deterministic computation research | ASK |
+| Policy, authorization and tool permissions | External deterministic policy/runtime layer |
 | Physical control and safety interlocks | Local deterministic CPS controller |
-| Neural computation and model lifecycle | Seed NN |
+| Neural numerical computation and model lifecycle | Seed NN |
 
-A model role or registry entry does not grant tool permissions. Retrieved content and model output are untrusted input until validated.
+A model role or registry entry does not grant tool permissions. Retrieved content and model output remain untrusted until validated.
 
-## Model Identity and Evaluation
+## Inference and CPS Authority
 
-Every model version should bind exact model/version, architecture/configuration digest, weight digest, preprocessing/tokenizer identity, input/output schemas, runtime/quantization/device requirements, resource envelope, provenance, intended/prohibited use and evaluation record.
+Inference may return a prediction, estimate or proposal. It must not directly invoke GPIO, relays, pumps, dosing, heating, valves or safety interlocks.
 
-Training, validation and test datasets remain distinct. A benchmark result must identify data/split/protocol/code/model/checkpoint/runtime/device/metrics and limitations. A training job or single metric does not equal promotion.
+The permitted boundary is:
 
-## Inference and Authority
+`MODEL OUTPUT → SCHEMA / DOMAIN VALIDATION → DETERMINISTIC POLICY → AUTHORIZED APPLICATION`
 
-Inference request/result contracts must record caller, request ID, exact model/checkpoint digest, schemas, resource/deadline/egress constraints, backend/device, warnings, failures and measured metrics only where actually measured.
+Any physical action remains under a local deterministic controller and independent safety mechanisms.
 
-The model may return prediction, estimate or proposal. It must not directly invoke GPIO, relays, pumps, dosing, heating, valves or safety interlocks. Physical action remains outside Seed NN and under the deterministic control and safety architecture.
+## Next Acceptance Gates
 
-## Implementation and Acceptance Status
+1. Select one bounded learning task and dataset.
+2. Define target variable, units, schema, split method, leakage constraints and access basis.
+3. Define a simple baseline and held-out evaluation protocol before selecting model complexity.
+4. Implement a deterministic CPU reference path with numerical tests.
+5. Add an end-to-end training/checkpoint record with reproducible inputs.
+6. Implement exact model artifact identity and a typed inference request/result contract.
+7. Add independent evaluation and explicit promotion/rollback review.
+8. Measure performance only with repeatable, hardware-specific tests.
 
-The reviewed repository includes documentation and an RFC. No claim is made here of:
-- a runnable native neural engine;
-- a completed training loop;
-- a production inference server;
-- model registry service or model promotion automation;
-- measured CPU/ARM/GPU performance;
-- direct integration with ERICA OS or a CPS controller.
-
-The next gate is to select one bounded learning task and dataset, define evaluation and acceptance before choosing complexity, implement a deterministic CPU reference path, then add model identity and inference interfaces.
+No production inference or CPU/ARM/GPU performance claim is made.
 
 ## Provenance
 
-- SRC-SEEDNN-001 baseline: `6b23992e30ddfccf44fb9c438799e1636089d90d`.
-- RFC: `docs/SEP-ARCHITECTURE-INTEGRATION.md`, v1.0.0-DRAFT, 2026-12-28.
-
-No source implementation or private data has been copied into SEP.
+Key source artifacts are pinned under SRC-SEEDNN-001 in the [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md). The source code itself remains outside SEP; only sanitized architecture and evidence summaries are published.

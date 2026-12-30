@@ -36,6 +36,10 @@ Layers: L0 Physical, L1 Embedded, L2 Edge, L3 Network, L4 Data/Knowledge, L5 Int
 | Physical integration (sensors/actuators/dosing) | CONCEPT / R&D | `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]`; not inspected under this project |
 | Evolution loop | ARCHITECTURE | [architecture/evolution/README.md](../../architecture/evolution/README.md) |
 
+## Related Engineering Workflow Tool
+
+[ERICAOS Engineering Intelligence](../ericaos-engineering-intelligence/README.md) is a separately scoped local task/plan/evidence/report CLI. It is not the ERICA OS core runtime, does not execute model-generated commands, and does not own platform orchestration or physical control.
+
 ## Runtime and Intelligence Architecture
 
 - [ERICA OS Runtime and Node Architecture](../../architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md) — task routing, node responsibilities, on-demand sessions, context layers, tool authority and recovery boundaries.

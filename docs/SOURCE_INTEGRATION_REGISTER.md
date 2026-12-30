@@ -29,7 +29,8 @@ Rules:
 | SRC-CEA-ARCH-001 | Private CEA/CPBS source archive | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | CEA corpus map, static reconstruction audit, refactoring map, EDF v0.1 architecture/sync/command/verification, SERVER-0001, CPS Control Center and Industrial Runtime status | Integrated as CEA/CPBS architecture, source-quality findings, Edge Data Fabric and evidence boundaries. No code copied. |
 | SRC-CEA-MET-001 | Private CEA measurement/dosing requirements | `59c23f2fe5a950a9d5afa91d96beb397a3dc6985` | CEA architecture v0.2, project baseline/decision register, firmware target architecture and verification/acceptance plan | Integrated as SW_Station profile, Measurement/Dosing Contract and CASE-012. Firmware not present in reviewed tree; dosing not enabled/verified. |
 | SRC-ASK-001 | Private deterministic-computation research archive | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | ASK README/status/boundaries, ASK system context, semantic information model and UCKA canonical model 0.1.0 | Integrated as UCKA/ASK architecture boundary. No ASK source implementation or runnable tests in inspected remote tree. |
-| SRC-SEEDNN-001 | Private neural-model engineering archive | `6b23992e30ddfccf44fb9c438799e1636089d90d` | README and SEP integration RFC v1.0.0-DRAFT | Integrated as model lifecycle/inference design. RFC is PROPOSED / NOT IMPLEMENTED / NOT RATIFIED; no neural engine is claimed. |
+| SRC-EEI-001 | Private engineering workflow CLI source | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | CLI, task engine, workspace store, policy/provider adapters, requirements, security/authority, operations, verification, unit/CLI E2E tests and CI. Exact main revision CI run `52275846318` passed: 19 package tests and 3 inventory utility tests on Python 3.12 | Integrated as a separate task/plan/evidence/report CLI profile. The package is CI-verified but target installation, provider interoperability, backup/restore, identity/security acceptance and real-world engineering validation remain open. No execution adapter or physical control exists. |
+| SRC-SEEDNN-001 | Private neural-model engineering archive | `6b23992e30ddfccf44fb9c438799e1636089d90d` | README, architecture/data/lifecycle contracts, Python contract/provenance/lifecycle package, unit tests, project configuration and CI. Exact main revision CI run `52262017182` passed: 22 tests on Python 3.11 and 22 on Python 3.12 | Integrated as implemented contract/provenance/lifecycle foundation plus separate neural-engine design. Training, neural numerical engine, inference service and registry remain unimplemented; SEP RFC remains PROPOSED / NOT RATIFIED. |
 | SRC-KNOW-001 | Private engineering knowledge discovery application | `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11` | README: repository discovery, commit-pinned snapshots, provenance UI and current limitations | Integrated into knowledge-plane boundary. Not a complete private vault, semantic graph or full-text corpus engine. |
 | SRC-PROMPT-001 | Private AI operating-core/profile library | `e7e8c1d1335fb459c61c0f120ce983fc39af4fde` | README: proposed operating core, profile hierarchy, method/evidence/semantic/measurement standards | General method/evidence principles synthesized. Drafts are not promoted to canon and confer no runtime authority. |
 | SRC-METHOD-001 | Private systems/security research method handbook | `8c3c1f264088a5bbc0c53970652da2344a74da26` | Documentation Quality Standard, Evidence and Execution Ledger, Experimental Design and Statistical Validation, plus architecture map | Integrated general documentation-quality, evidence provenance, independent-oracle, control and experiment-design principles. Private target dossiers and operational research details excluded. |
@@ -99,6 +100,45 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-ERICA-ARCH-001 | Knowledge architecture canvas | `0e8fe91d79425378735e47e7a00c1854ccd0cea9` |
 | SRC-ERICA-ARCH-001 | Mathematical model map | `515f559f4ee14adb0eea51974ed668733f1c4f6a` |
 
+### Seed NN contract and lifecycle foundation
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-SEEDNN-001 | Project README | `aaca76d4b7871130c12c23664116f36da080c2cc` |
+| SRC-SEEDNN-001 | Architecture contract | `fb517283c4e942d7874ec18cf7f9f47b2c2d89f1` |
+| SRC-SEEDNN-001 | Dataset/model/evaluation contracts | `9f40a7b0dee3c12171964e160e15993391924515` |
+| SRC-SEEDNN-001 | Model lifecycle contract | `a21a0a43debad9f2fc75a72ff144e4148d0e83b3` |
+| SRC-SEEDNN-001 | Python manifest and validation contracts | `9a5b150cc7070e75f982ce08fad2e4b3b9ab4989` |
+| SRC-SEEDNN-001 | Python lifecycle implementation | `f38b18eacd14d66c629f02ac628f19811e511dbf` |
+| SRC-SEEDNN-001 | Python provenance helpers | `78d50bd071db0e0d4390fd5928088da8fd134547` |
+| SRC-SEEDNN-001 | Contract tests | `31d616e815ae5192ddee7ac617f731bba0c083a0` |
+| SRC-SEEDNN-001 | Lifecycle tests | `79af919763a5ba10ba03c5faf23ca7bf45160fa8` |
+| SRC-SEEDNN-001 | Provenance tests | `923e50533d2c1f5aedf4cc5cee2aa7b185e9fce9` |
+| SRC-SEEDNN-001 | CI workflow | `a81d1b7b5a1a5886c9fda597049f73e3f0ead9a2` |
+| SRC-SEEDNN-001 | Integration RFC v1.0.0-DRAFT | `6473129639f8507f16fddc715fde9c2ec82b51b6` |
+
+### ERICAOS Engineering Intelligence CLI
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-EEI-001 | Project README | `53ce4497584069f375cf3e02ede389a54b8bbdb0` |
+| SRC-EEI-001 | Architecture | `2c14427d0ede6b1192675fca943d4522579843ca` |
+| SRC-EEI-001 | Functional requirements and traceability | `699853380d6ae93a24688cef705a3a409f93787a` |
+| SRC-EEI-001 | Security and authority model | `f86d4da1702eb9e07bf960fd4006c204fd1c5369` |
+| SRC-EEI-001 | Operations and recovery | `579d0a9d1b56d3bb2d81ebde2b3ef424563ec060` |
+| SRC-EEI-001 | Verification plan | `79c3d21cba76c453aeb7ec123068f63f1f74d915` |
+| SRC-EEI-001 | Task state model | `19dc4e5e25d57ad5e63a111d651f394a308e6c4c` |
+| SRC-EEI-001 | Workflow engine | `503e74518edba124b3e30465b462af407240cd81` |
+| SRC-EEI-001 | Workspace store and evidence registration | `29d56a965b036220e0486ab16c419b7d3e97e35b` |
+| SRC-EEI-001 | Policy module | `52cdb73cf97415b8547c9a7b257e36ab3fa784e9` |
+| SRC-EEI-001 | Provider adapter | `e793c8adeeb8c8ffac0f25077f5b643105f05808` |
+| SRC-EEI-001 | CLI | `a7a414f32b93b7ae8b031dae929b5cfcf36dbbb6` |
+| SRC-EEI-001 | Workflow tests | `2423f3f408cfc65f52b5795363fde581d98874d1` |
+| SRC-EEI-001 | Policy tests | `69223360a5cea2e37ebc608bae6ef116bedb875b` |
+| SRC-EEI-001 | Provider tests | `9842ad222c2abb1eab978117949780ce5139dd69` |
+| SRC-EEI-001 | CLI end-to-end test | `ecc9f2137be1219f1d91726fdac6ea8a862ec74e` |
+| SRC-EEI-001 | CI workflow | `b8c9df972ab8484d95b54394d5b514ef6d96fe3b` |
+
 ### Computational / knowledge / model architecture
 
 | Source ID | Artifact | Blob SHA |
@@ -139,6 +179,7 @@ The SEP repository itself is the destination and cross-project architecture auth
 - [Computational and Intelligence Architecture](../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 - [Model Lifecycle and Inference Contract](../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
+- [ERICAOS Engineering Intelligence profile](../projects/ericaos-engineering-intelligence/README.md)
 - [ERICA OS Runtime and Node Architecture](../architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md)
 - [Context Routing and Runtime Benchmark](../architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md)
 - [Knowledge Canon Promotion Model](../architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md)

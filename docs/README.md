@@ -27,3 +27,8 @@ The existence of a document, topic or declared directory does not establish an i
 - [Context Routing and Runtime Benchmark](../architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md)
 - [Knowledge Canon Promotion Model](../architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md)
 - [CEA Local Server Runtime](../projects/cea-local-server/README.md)
+
+
+## Engineering Workflow Tooling
+
+- [ERICAOS Engineering Intelligence](../projects/ericaos-engineering-intelligence/README.md) — local task, plan, evidence and reporting CLI; CI-verified reference implementation.

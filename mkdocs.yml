@@ -53,6 +53,7 @@ nav:
   - Projects:
       - Overview: projects/README.md
       - ERICA OS: projects/ericaos/README.md
+      - ERICAOS Engineering Intelligence: projects/ericaos-engineering-intelligence/README.md
       - Smart Greenhouse: projects/smart-greenhouse/README.md
       - CEA Local Server: projects/cea-local-server/README.md
       - SW_Station: projects/sw-station/README.md

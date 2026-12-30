@@ -2,7 +2,7 @@
 
 Artifact Type: CROSS-PROJECT COMPUTATIONAL ARCHITECTURE
 
-Maturity Status: DESIGN / RESEARCH BASELINE. UCKA is a documented architecture model; ASK source implementation is not present in the inspected remote AIKERNEL tree; Seed NN's RFC is proposed and not ratified; ERICA OS is a separate runtime lineage.
+Maturity Status: DESIGN / RESEARCH BASELINE. UCKA is a documented architecture model; ASK source implementation is not present in the inspected remote baseline; Seed NN has a CI-verified contract/provenance/lifecycle foundation but its neural engine and integration RFC remain unimplemented/unratified; ERICA OS is a separate runtime lineage.
 
 ## 1. Purpose
 
@@ -78,7 +78,7 @@ ASK is not a neural network, LLM runtime, document ingester, knowledge graph, ag
 
 Seed NN is a specialized neural-model engineering component. Its proposed ownership includes model/dataset/training-run/checkpoint/evaluation/inference contracts, neural numerical primitives, model package identity, inference adapters, reproducible evaluation and model release lifecycle.
 
-The 2026-12-28 integration RFC is explicitly DRAFT / PROPOSED / NOT IMPLEMENTED / NOT RATIFIED. It extends an existing documentation baseline; it does not establish a neural engine, training loop, inference server, benchmark or integrated runtime.
+The source baseline contains an implemented Python contract/provenance/lifecycle package. Its CI passed 22 tests on Python 3.11 and 22 on Python 3.12 at the reviewed revision. This covers metadata validation, disjoint split IDs, finite evaluation metrics, SHA-256 helper behavior and lifecycle transitions. It does not establish a neural engine, tensor operators, autodiff, optimizer, training loop, inference server, model registry, model-quality benchmark or integrated runtime. The separate 2026-12-28 architecture integration RFC remains DRAFT / PROPOSED / NOT IMPLEMENTED / NOT RATIFIED.
 
 See [Model Lifecycle and Inference Contract](MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md).
 
@@ -86,7 +86,11 @@ See [Model Lifecycle and Inference Contract](MODEL_LIFECYCLE_AND_INFERENCE_CONTR
 
 ERICA OS is a separate runtime and engineering environment for project context, workflow state, agent/model orchestration, build/test operations, evidence governance, release and recovery. Historical generations and current components must be pinned independently. A model provider or prompt is not a runtime permission system.
 
-### 4.5 CPS / deterministic controller
+### 4.5 ERICAOS Engineering Intelligence — task workflow utility
+
+ERICAOS Engineering Intelligence is a separately scoped local CLI for task contracts, offline or model-assisted planning, human plan acceptance, operator-controlled work state, workspace-local evidence and reports. Its reference implementation is CI-verified (19 package tests and 3 inventory utility tests on Python 3.12), but clean target installation, provider interoperability, backup/restore and security acceptance remain open. It is not the ERICA OS core runtime, a shell/tool executor or a physical controller. Plan approval is not execution authorization; verification is an operator attestation. See [ERICAOS Engineering Intelligence profile](../../projects/ericaos-engineering-intelligence/README.md).
+
+### 4.6 CPS / deterministic controller
 
 The physical controller owns validated process state, local deterministic transitions, permissives, interlocks, safe-state behavior and actuator execution. UCKA, ASK, Seed NN, ERICA OS and the Knowledge layer do not acquire physical authority merely through a data or integration interface.
 
