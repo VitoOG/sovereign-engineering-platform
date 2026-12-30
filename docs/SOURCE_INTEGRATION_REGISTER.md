@@ -113,7 +113,7 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-ASK-001 | ASK Implementation Roadmap | `5cc8a0aae7e6227253ddd8998367fd5028eeb0ca` |
 | SRC-ASK-001 | Project Boundaries and Non-Merger Rules | `9ae8c6c8b4e48eb891d860c7fb5822e247d87351` |
 | SRC-ASK-001 | Project Status | `9474db557f765bc8082a49b7caa1f57e1f6df015` |
-| SEP | UCKA public architecture profile | `TBD` |
+| SEP | UCKA public architecture profile | `6e32a2cc0b68a845931a32cdb2109885a6c1b032` |
 
 The conceptual sources describe separate domains and research tracks. Anchor, Beacon, Matrix Indexing, custom addressing and FNI-33 remain open research concepts; no addressing or semantic-index implementation is claimed.
 
