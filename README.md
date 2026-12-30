@@ -106,6 +106,7 @@ Allowed Maturity Status values:
 ## Repository Map
 
 **Canonical architecture and control**
+- [Canonical System Architecture](architecture/CANONICAL_ARCHITECTURE.md)
 - [L0-L6 Layer Contracts](architecture/LAYER_CONTRACTS.md)
 - [CPS Control Loop](architecture/cps/CPS_CONTROL_LOOP.md)
 - [CEA / CPBS Reference Architecture](architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
@@ -144,7 +145,7 @@ Allowed Maturity Status values:
 - [Wishtoken](projects/wishtoken/README.md), a separately maintained off-chain application prototype
 - [Project Map](projects/README.md)
 - [Case Studies](case-studies/README.md)
-- [Competency Evidence Matrix](COMPETENCY_EVIDENCE_MATRIX.md)
+- [Competency Evidence Matrix](docs/evidence/COMPETENCY_EVIDENCE_MATRIX.md)
 - [Machine-readable schemas](schemas/)
 
 ## Public Application Example
@@ -153,7 +154,7 @@ The [Golden Greens Spatial Product System](projects/golden-greens-spatial-system
 
 ## Repository Governance
 
-The repository is organized by artifact responsibility. Canonical architecture contracts live under `architecture/`; project profiles under `projects/`; structured case studies under `case-studies/`; foundations and governance under `docs/`; and machine-readable contracts under `schemas/`. See [Repository Structure](docs/REPOSITORY_STRUCTURE.md) and [Publication Boundary](docs/PUBLICATION_BOUNDARY.md).
+The repository is organized by artifact responsibility. The root contains only the GitHub entry point and build/configuration files; all technical Markdown is stored under its owning domain. Canonical architecture contracts live under `architecture/`; project profiles under `projects/`; structured case studies under `case-studies/`; foundations and governance under `docs/`; and machine-readable contracts under `schemas/`. See [Repository Structure](docs/REPOSITORY_STRUCTURE.md) and [Publication Boundary](docs/PUBLICATION_BOUNDARY.md).
 
 ## Final Portfolio Message
 

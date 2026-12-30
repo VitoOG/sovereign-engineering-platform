@@ -28,82 +28,148 @@ nav:
           - Research Contents: library/neural-quantum-research/contents.md
           - Professional Profile & CV: library/professional-profile/index.md
           - Profile Contents: library/professional-profile/contents.md
+  - Foundations:
+      - Overview: docs/foundations/README.md
+      - Systems Engineering Manifesto: docs/foundations/SYSTEMS_ENGINEERING_MANIFESTO.md
+      - Terminology: docs/foundations/TERMINOLOGY.md
+      - Mathematics: docs/mathematics/README.md
+      - Physics: docs/physics/README.md
+      - Computing: docs/computing/README.md
+      - Systems Theory: docs/systems/README.md
+      - Cybernetics: docs/cybernetics/README.md
+      - Cybersecurity Reference: docs/cybersecurity/README.md
+      - Infrastructure Reference: docs/infrastructure/README.md
+      - AI & Capability:
+          - AI Overview: docs/ai/README.md
+          - Capability System: docs/ai/CAPABILITY_SYSTEM.md
+      - Knowledge Foundations:
+          - Knowledge Overview: docs/knowledge/README.md
+          - Common Rule Language: docs/knowledge/COMMON_RULE_LANGUAGE.md
+      - Civilization:
+          - Overview: docs/civilization/README.md
+          - Civilizational System Model: docs/civilization/CIVILIZATIONAL_SYSTEM_MODEL.md
   - Architecture:
       - Overview: architecture/README.md
-      - CPS Control Loop: architecture/cps/CPS_CONTROL_LOOP.md
-      - CEA / CPBS Reference: architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md
-      - Measurement & Dosing: architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md
-      - Measurement & Instrumentation: architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md
-      - Sensor Diagnostics: architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md
+      - Canonical System Architecture: architecture/CANONICAL_ARCHITECTURE.md
+      - System Map: architecture/SOVEREIGN_ENGINEERING_MAP.md
       - Layer Contracts: architecture/LAYER_CONTRACTS.md
-      - Edge Data Fabric: architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md
-      - Intelligence Architecture: architecture/intelligence/README.md
-      - Computational Intelligence: architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md
-      - Model Lifecycle & Inference: architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md
-      - ERICA Runtime & Nodes: architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md
-      - Context Routing Benchmark: architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md
-      - Context Profiles & Tools: architecture/intelligence/CONTEXT_PROFILE_AND_TOOL_CONTRACT.md
-      - Knowledge Architecture: architecture/knowledge/README.md
-      - Knowledge Provenance: architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md
-      - Knowledge Canon Promotion: architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md
-      - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
-      - Failure & Recovery: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
-      - AI Authority Contract: architecture/security/AI_AUTHORITY_CONTRACT.md
-      - Security Research Governance: architecture/security/SECURITY_RESEARCH_GOVERNANCE.md
-      - Threat Model: architecture/security/THREAT_MODEL.md
-      - Traceability: architecture/TRACEABILITY.md
+      - CPS & CEA:
+          - CPS Overview: architecture/cps/README.md
+          - CPS Control Loop: architecture/cps/CPS_CONTROL_LOOP.md
+          - CEA / CPBS Reference: architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md
+          - Measurement & Dosing: architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md
+          - Measurement & Instrumentation: architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md
+          - Sensor Diagnostics: architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md
+      - Embedded & Edge:
+          - Embedded: architecture/embedded/README.md
+          - Edge: architecture/edge/README.md
+          - Network: architecture/network/README.md
+          - Observability: architecture/observability/README.md
+          - Reliability & Recovery: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
+      - Data:
+          - Data Architecture: architecture/data/README.md
+          - Edge Data Fabric: architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md
+      - Intelligence:
+          - Intelligence Overview: architecture/intelligence/README.md
+          - Computational Intelligence: architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md
+          - Model Lifecycle & Inference: architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md
+          - ERICA Runtime & Nodes: architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md
+          - Context Routing Benchmark: architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md
+          - Context Profiles & Tools: architecture/intelligence/CONTEXT_PROFILE_AND_TOOL_CONTRACT.md
+      - Knowledge:
+          - Knowledge Architecture: architecture/knowledge/README.md
+          - Knowledge Provenance: architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md
+          - Knowledge Canon Promotion: architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md
+      - Security:
+          - Security Overview: architecture/security/README.md
+          - AI Authority Contract: architecture/security/AI_AUTHORITY_CONTRACT.md
+          - Security Research Governance: architecture/security/SECURITY_RESEARCH_GOVERNANCE.md
+          - Threat Model: architecture/security/THREAT_MODEL.md
+      - Evidence Architecture:
+          - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
+          - Traceability: architecture/TRACEABILITY.md
+      - Evolution: architecture/evolution/README.md
   - Projects:
       - Overview: projects/README.md
-      - ERICA OS: projects/ericaos/README.md
-      - ERICAOS Engineering Intelligence: projects/ericaos-engineering-intelligence/README.md
-      - Smart Greenhouse: projects/smart-greenhouse/README.md
-      - CEA Local Server: projects/cea-local-server/README.md
-      - CEA Multi-Loop SCADA: projects/cea-multi-loop-scada/README.md
-      - SW_Station: projects/sw-station/README.md
-      - Golden Greens: projects/golden-greens/README.md
-      - Spatial Product System: projects/golden-greens-spatial-system/README.md
-      - Industrial Runtime: projects/industrial-runtime/README.md
-      - ERICA Library: projects/erica-library/README.md
-      - Engineering Knowledge Hub: projects/engineering-knowledge-hub/README.md
-      - Edge Data Fabric: projects/edge-data-fabric/README.md
-      - UCKA: projects/unified-computational-knowledge-architecture/README.md
-      - Algorithmic Seed Kernel: projects/algorithmic-seed-kernel/README.md
-      - Seed NN: projects/seed-neural-engine/README.md
-      - Wishtoken: projects/wishtoken/README.md
-      - Sovereign Mesh: projects/sovereign-mesh/README.md
-      - Offline Knowledge Archive: projects/offline-knowledge-archive/README.md
+      - Applied CEA & AgTech:
+          - Golden Greens: projects/golden-greens/README.md
+          - Smart Greenhouse: projects/smart-greenhouse/README.md
+          - CEA Local Server: projects/cea-local-server/README.md
+          - CEA Multi-Loop SCADA: projects/cea-multi-loop-scada/README.md
+          - SW_Station: projects/sw-station/README.md
+          - Spatial Product System: projects/golden-greens-spatial-system/README.md
+      - ERICA OS & Knowledge:
+          - ERICA OS: projects/ericaos/README.md
+          - Engineering Intelligence: projects/ericaos-engineering-intelligence/README.md
+          - ERICA Library: projects/erica-library/README.md
+          - Engineering Knowledge Hub: projects/engineering-knowledge-hub/README.md
+          - Offline Knowledge Archive: projects/offline-knowledge-archive/README.md
+          - Knowledge Graph Navigator: projects/knowledge-graph-navigator/README.md
+      - Computation & AI:
+          - UCKA: projects/unified-computational-knowledge-architecture/README.md
+          - Algorithmic Seed Kernel: projects/algorithmic-seed-kernel/README.md
+          - Seed NN: projects/seed-neural-engine/README.md
+          - AI Model Routing: projects/ai-model-routing/README.md
+          - Experimental Agent Lab: projects/experimental-agent-lab/README.md
+      - Infrastructure & Systems:
+          - ARM64 Workstation: projects/arm64-workstation/README.md
+          - Alpine Edge Node: projects/alpine-edge-node/README.md
+          - Sovereign Mesh: projects/sovereign-mesh/README.md
+          - Observatory: projects/observatory/README.md
+          - Edge Data Fabric: projects/edge-data-fabric/README.md
+          - Industrial Runtime: projects/industrial-runtime/README.md
+          - Deterministic Controller: projects/deterministic-controller/README.md
+          - CAR-TWIN: projects/car-twin/README.md
+          - ERICA Swarm: projects/erica-swarm/README.md
+      - Adjacent Prototypes:
+          - WishToken: projects/wishtoken/README.md
+          - Security Engineering: projects/security-engineering/README.md
   - Case Studies:
       - Overview: case-studies/README.md
-      - CASE-001 — ARM64 Workstation: case-studies/CASE-001/README.md
-      - CASE-002 — ERICA OS: case-studies/CASE-002/README.md
-      - CASE-003 — Deterministic Controller: case-studies/CASE-003/README.md
-      - CASE-004 — Sovereign Mesh: case-studies/CASE-004/README.md
-      - CASE-005 — Smart Greenhouse: case-studies/CASE-005/README.md
-      - CASE-006 — Smart Warehouse: case-studies/CASE-006/README.md
-      - CASE-007 — Observatory: case-studies/CASE-007/README.md
-      - CASE-008 — Civilizational Model: case-studies/CASE-008/README.md
-      - CASE-009 — CAR-TWIN: case-studies/CASE-009/README.md
-      - CASE-010 — Industrial Runtime: case-studies/CASE-010/README.md
-      - CASE-011 — Spatial Product System: case-studies/CASE-011/README.md
-      - CASE-012 — CEA Measurement Baseline: case-studies/CASE-012/README.md
-      - CASE-013 — Wishtoken: case-studies/CASE-013/README.md
-  - Reference:
-      - Foundations:
+      - CASE-001: case-studies/CASE-001/README.md
+      - CASE-002: case-studies/CASE-002/README.md
+      - CASE-003: case-studies/CASE-003/README.md
+      - CASE-004: case-studies/CASE-004/README.md
+      - CASE-005: case-studies/CASE-005/README.md
+      - CASE-006: case-studies/CASE-006/README.md
+      - CASE-007: case-studies/CASE-007/README.md
+      - CASE-008: case-studies/CASE-008/README.md
+      - CASE-009: case-studies/CASE-009/README.md
+      - CASE-010: case-studies/CASE-010/README.md
+      - CASE-011: case-studies/CASE-011/README.md
+      - CASE-012: case-studies/CASE-012/README.md
+      - CASE-013: case-studies/CASE-013/README.md
+  - Engineering:
+      - Evidence & Claims:
+          - Evidence Policy: docs/evidence/README.md
+          - Competency Evidence Matrix: docs/evidence/COMPETENCY_EVIDENCE_MATRIX.md
+          - Evidence Artifacts: evidence/README.md
+          - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
+          - Traceability: architecture/TRACEABILITY.md
+      - Experiments, Measurements & Tests:
+          - Experiments: experiments/README.md
+          - Measurements: measurements/README.md
+          - Test Assets: tests/README.md
+      - Protocols & Schemas:
+          - Protocols: protocols/README.md
+          - Schema Index: schemas/README.md
+      - Engineering Methods:
+          - Method & Evidence Gates: docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md
+          - System Modeling & Method Engineering: docs/engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING.md
+          - Deterministic Control: docs/engineering/DETERMINISTIC_CONTROL.md
+          - Commercialization & Validation: docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md
+      - Governance & Publishing:
+          - Governance Overview: docs/governance/README.md
           - Documentation Overview: docs/README.md
           - Repository Structure: docs/REPOSITORY_STRUCTURE.md
           - Publication Boundary: docs/PUBLICATION_BOUNDARY.md
           - Source Integration Register: docs/SOURCE_INTEGRATION_REGISTER.md
-          - Engineering Method & Evidence Gates: docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md
-          - System Modeling & Method Engineering: docs/engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING.md
-          - Engineering Commercialization & Validation: docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md
-          - Terminology: docs/foundations/TERMINOLOGY.md
-          - Deterministic Control: docs/engineering/DETERMINISTIC_CONTROL.md
           - Project Candidate Register: docs/PROJECT_CANDIDATE_REGISTER.md
-      - SEP Source & Governance:
-          - Repository Overview: sep-overview.md
-          - Architecture: ARCHITECTURE.md
-          - Competency Evidence Matrix: COMPETENCY_EVIDENCE_MATRIX.md
-          - Wiki Guide: WIKI_GUIDE.md
+          - Wiki Guide: docs/governance/WIKI_GUIDE.md
+          - SEP Repository Overview: sep-overview.md
+      - Tooling:
+          - Scripts: scripts/README.md
+          - Repository Tools: tools/README.md
 
 theme:
   name: material

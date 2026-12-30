@@ -44,3 +44,12 @@ The existence of a document, topic or declared directory does not establish an i
 ## CEA Supervisory Applications
 
 - [CEA Multi-Loop SCADA Reference Implementation](../projects/cea-multi-loop-scada/README.md) — separate simulation-oriented supervisory application, source reviewed with security and hardware gaps recorded.
+
+
+## Governance and publishing
+
+- [Governance index](governance/README.md)
+- [Wiki Guide](governance/WIKI_GUIDE.md)
+- [Repository Structure](REPOSITORY_STRUCTURE.md)
+- [Publication Boundary](PUBLICATION_BOUNDARY.md)
+- [Source Integration Register](SOURCE_INTEGRATION_REGISTER.md)

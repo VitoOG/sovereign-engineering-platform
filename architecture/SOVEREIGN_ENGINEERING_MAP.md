@@ -34,7 +34,7 @@ Inventory is not architecture. Architecture is not implementation. Implementatio
 | Cross-cutting | Web3/smart-contract audit stack | Foundry, Slither, Echidna, solc | Contract security analysis | Referenced only | CONCEPT / tooling roadmap | Self-reported | Not independently verified |
 | Cross-cutting | Security/network observability | Suricata, Zeek, Wazuh, nmap, tcpdump | Network defense, diagnostics | Referenced only | CONCEPT / tooling roadmap | Self-reported | Not independently verified |
 
-The separate Spatial Product System is included as a public application example; it is not an integrated SEP component or a control-authority subsystem. Other contradictions and evidence qualifications remain governed by [COMPETENCY_EVIDENCE_MATRIX.md](../COMPETENCY_EVIDENCE_MATRIX.md). The recurring risk pattern is narrative text (chat-pasted "canon" documents) asserting IMPLEMENTED/VERIFIED status for items with no inspectable artifact; this audit only upgrades a row when a real file was opened and read by this assistant.
+The separate Spatial Product System is included as a public application example; it is not an integrated SEP component or a control-authority subsystem. Other contradictions and evidence qualifications remain governed by [COMPETENCY_EVIDENCE_MATRIX.md](../docs/evidence/COMPETENCY_EVIDENCE_MATRIX.md). The recurring risk pattern is narrative text (chat-pasted "canon" documents) asserting IMPLEMENTED/VERIFIED status for items with no inspectable artifact; this audit only upgrades a row when a real file was opened and read by this assistant.
 
 ---
 
