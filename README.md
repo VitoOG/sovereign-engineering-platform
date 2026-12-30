@@ -64,7 +64,7 @@ See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MOD
 ## 10 Core Questions
 
 1. Who is Viktors Simonenko?
-	Systems architect focused on integrating physical and digital engineering domains.
+	Systems Integration Engineer focused on integrating physical and digital engineering domains.
 2. What systems are engineered?
 	Cyber-physical, edge, infrastructure, observability, security, and intelligence-enabled systems — with maturity classified per component; public repository artifacts are primarily CONCEPT/DESIGN.
 3. What is the architectural philosophy?
