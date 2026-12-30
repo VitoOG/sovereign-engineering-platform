@@ -1,6 +1,6 @@
 # Documentation Map
 
-This directory contains conceptual and policy documentation:
+This directory contains foundations, engineering references, and repository governance documentation:
 
 - foundations
 - mathematics
@@ -15,3 +15,5 @@ This directory contains conceptual and policy documentation:
 - knowledge
 - civilization
 - evidence
+- publication boundary policy
+- repository structure and document ownership
