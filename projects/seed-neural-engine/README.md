@@ -6,7 +6,7 @@ Parent Architecture: [Unified Computational and Intelligence Architecture](../..
 
 Maturity Status: DESIGN PROPOSAL / NOT RATIFIED. The reviewed source RFC is explicitly PROPOSED / NOT IMPLEMENTED / NOT RATIFIED.
 
-Source Repository: private `VitoGoldenGreens/000_ML_DL_AI_ERICAOS_SEED_NN`
+Source ID: SRC-SEEDNN-001 (private source; repository identity is not published in this profile)
 
 Reviewed main revision: `6b23992e30ddfccf44fb9c438799e1636089d90d`
 
@@ -67,7 +67,7 @@ The next gate is to select one bounded learning task and dataset, define evaluat
 
 ## Provenance
 
-- Seed NN main: `6b23992e30ddfccf44fb9c438799e1636089d90d`.
+- SRC-SEEDNN-001 baseline: `6b23992e30ddfccf44fb9c438799e1636089d90d`.
 - RFC: `docs/SEP-ARCHITECTURE-INTEGRATION.md`, v1.0.0-DRAFT, 2026-12-28.
 
 No source implementation or private data has been copied into SEP.
