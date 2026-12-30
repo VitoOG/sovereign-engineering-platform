@@ -30,18 +30,19 @@ Rules:
 | SRC-SEEDNN-001 | Private neural-model engineering archive | `6b23992e30ddfccf44fb9c438799e1636089d90d` | README and SEP integration RFC v1.0.0-DRAFT | Integrated as model lifecycle/inference design. RFC is PROPOSED / NOT IMPLEMENTED / NOT RATIFIED; no neural engine is claimed. |
 | SRC-KNOW-001 | Private engineering knowledge discovery application | `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11` | README: repository discovery, commit-pinned snapshots, provenance UI and current limitations | Integrated into knowledge-plane boundary. Not a complete private vault, semantic graph or full-text corpus engine. |
 | SRC-PROMPT-001 | Private AI operating-core/profile library | `e7e8c1d1335fb459c61c0f120ce983fc39af4fde` | README: proposed operating core, profile hierarchy, method/evidence/semantic/measurement standards | General method/evidence principles synthesized. Drafts are not promoted to canon and confer no runtime authority. |
-| SRC-METHOD-001 | Private systems/security research method handbook | `8c3c1f264088a5bbc0c53970652da2344a74da26` | Architecture map and method-quality/assurance standard | General method contract, independent state axes and evidence dimensions synthesized. Target dossiers and operational research details excluded. |
+| SRC-METHOD-001 | Private systems/security research method handbook | `8c3c1f264088a5bbc0c53970652da2344a74da26` | Documentation Quality Standard, Evidence and Execution Ledger, Experimental Design and Statistical Validation, plus architecture map | Integrated general documentation-quality, evidence provenance, independent-oracle, control and experiment-design principles. Private target dossiers and operational research details excluded. |
 | SRC-SEC-001 | Private security research archive | `4b7f7b3a78fb3c85323bbeb4bdce88aa9dabb090` | README and source navigation excerpts | Separate security-research lineage; no target or finding content imported. |
-| SRC-SEC-002 | Private bounty research workbench | README blob `a874c72b77d65a49cbf5cffe77b0456439e476ae` | README: workbench role, scope-first evidence workflow and status boundaries | Boundary only. All target, program, candidate, evidence and engagement details excluded. |
-| SRC-WT-001 | Private consumer application prototype | README blob `0f735b2dd15095e3cf60db580b396aab3a937e93` | README: application status, architecture summary and reported CI import failure | Separate consumer application, not a SEP subsystem. No product implementation copied. |
+| SRC-SEC-002 | Private bounty research workbench | README blob `a874c72b77d65a49cbf5cffe77b0456439e476ae` | README and repository role | Separate private research workbench. Target, program, candidate, evidence and engagement details excluded. |
+| SRC-SEC-GOV-001 | Private research governance records | `d07d2abaa93a7c982ba6085c8c44363c3404260e` | Source-of-Truth Charter (DRAFT), Canonical Record Model (DRAFT), State Transition and Review Policy | Integrated a generic, non-operational governance synthesis. Source documents are draft/review material, not ratified SEP policy. No target or candidate data imported. |
+| SRC-WT-001 | Private off-chain application prototype | Reviewed main `45ddeea9bf3a30a3d6e2cb866f3b445cc24ed758`; tested predecessor `72088413835edc8cdb8c30a2210d45489fb3f314` | API, SQLAlchemy model, migration, API tests, product specification, decision register and CI workflow. CI run `49176647732` passed on the tested predecessor revision; exact main head has no recorded run. | Integrated as separate off-chain application profile and CASE-013. No payments, wallet or blockchain implementation claimed. |
 | SRC-WORK-001 | Private paid technical-task workspace | README blob `e3d5c70c8d7399f84475446797fb6c4bff8e941c` | README: task funding, scope, eligibility and payment gates | Operational work queue only; not an engineering platform component. |
-| SRC-BUS-001 | Private business and industry learning system | README blob `3166c9bb2f4e2f1bcee7db7d96d20f5a58c204ec` | README: learning system, three candidate models and validation principles | Commercial context only. No model is marked selected or validated. |
-| SRC-DIAG-001 | Private sensor-diagnostic firmware artifact | Blob `62d05ae981add4cc7a01dd4a91a56a83d8050f46` | Arduino Nano Every diagnostic sketch v0.3 | Diagnostic reference only; not merged into production firmware and no hardware execution is claimed. |
+| SRC-BUS-001 | Private business and industry learning system | `0e7c56e9af62996f62e01179218b513a75529815` | README, knowledge architecture and business capability gap map; domains/industry/topics taxonomy, three candidate models and validation principles | Integrated as a generic engineering-commercialization and validation method. Private curriculum and founder planning content not copied; no model is marked selected or validated. |
+| SRC-DIAG-001 | Private sensor-diagnostic firmware artifact | Main `72380ee192bd11326d24bae93283dd619411563b`; blob `62d05ae981add4cc7a01dd4a91a56a83d8050f46` | Arduino Nano Every diagnostic sketch v0.3; DHT, two DS18x20 buses, CCS811 I2C discovery, non-blocking timing and channel-status output | Integrated as a diagnostic-only reference. No compile, upload, calibration or hardware execution is claimed. |
 | SRC-WEB-001 | Public multilingual engineering website | `4d4583e8ee241fd680574945b515fb3ddf48409d` | README: static multilingual site, SEO, service presentation and experimental WebGL route | External public presentation surface; no runtime dependency added to SEP. |
 | SRC-SPATIAL-001 | Public CEA spatial configurator | `ad81004a91e2499b81a9c109e45f51a859a52f67` | Public application profile and bounded CI evidence | Linked application and CASE-011; implementation evidence remains scoped to browser/software checks. |
 | SRC-RESEARCH-001 | Public neural/quantum research note | Blob `ce796fe91b39a91f9ce38cb08f82e38e4458cf7f` | Introductory AI/ML, QC, QML, PQC and mathematical reference note | Secondary research note; UCKA canonical model is the higher-level architecture source. |
 | SRC-CV-001 | Public professional-profile repository | Repository metadata; root README not present at inspected path | Repository metadata and CV publication role only | Professional profile source; not an architecture source. |
-| SRC-STUDY-001 | Private study repository | Root README not found during targeted retrieval | No substantive content review completed | UNASSESSED; not integrated. |
+| SRC-STUDY-001 | Private study and academic planning archive | `2a6128d6947cb0bb3a65482041e6a54357341813` | Targeted review of the principal study note; non-platform academic planning content | Reviewed but intentionally excluded from SEP architecture; no personal planning detail copied. |
 | SRC-MIG-001 | Private workstation-to-edge migration archive | Root README and guessed index path not found | No current canonical file was retrieved in this pass | UNASSESSED in this source pass; no content claims are made. |
 
 The SEP repository itself is the destination and cross-project architecture authority; it is not counted as an external source.
@@ -64,6 +65,7 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-CEA-MET-001 | Project baseline and decisions | `d44841737eaeb77a408cb6b71fadd6471357ecfc` |
 | SRC-CEA-MET-001 | Firmware target architecture | `704ccd07f4a857cc6d21cf0e19b12a6bc7d1c98e` |
 | SRC-CEA-MET-001 | Verification and acceptance plan | `8e6c365f57ce83e177ab78e9494d43c3a2536a97` |
+| SRC-DIAG-001 | CEA Sensor Diagnostic Firmware v0.3 | `62d05ae981add4cc7a01dd4a91a56a83d8050f46` |
 
 ### Computational / knowledge / model architecture
 
@@ -73,7 +75,22 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-ASK-001 | ASK project status | `9474db557f765bc8082a49b7caa1f57e1f6df015` |
 | SRC-ASK-001 | ASK repository boundaries | `c7fbccf81f03cb9d06edd99e33838f6b217ee361` |
 | SRC-KNOW-001 | Engineering Knowledge Hub README | `3e3e52044640164e4262aecbbfcb2e00686cac84` |
+| SRC-WT-001 | Product specification v0.1 | `b6f3e66a9b8f6eab7c15b8550d4d85b6f7e4ee99` |
+| SRC-WT-001 | Technical baseline v0.1 | `cb263e01da4dfeb4bda49e7d5c63845a785af3fd` |
+| SRC-WT-001 | Decision register | `06957233cd1c35032b9cd6edc973fa86c9adb3cb` |
+| SRC-WT-001 | FastAPI route source | `c223b3f940bad09d86e4d3749205ec351edca5c6` |
+| SRC-WT-001 | Wish / WishEvent models | `bed63ce70de42a4128c54caf30109301f23e3de4` |
+| SRC-WT-001 | API test source | `897ed7795df5bf04274637f8cf090b857ee22e11` |
+| SRC-WT-001 | Initial database migration | `8c3bd93e0ceeb91eb7a021be053fda4038611876` |
+| SRC-BUS-001 | Knowledge architecture | `f657ed287775c6d66f27c841c79d6fbdcb2cb369` |
+| SRC-BUS-001 | Business capability gap map | `ebd1aeedae18f0f29fc9ad4962f56e8040baff3a` |
+| SRC-SEC-GOV-001 | Source-of-Truth Charter | `8f36aec60245012c888948ac81fcdc7137fb6579` |
+| SRC-SEC-GOV-001 | Canonical Record Model | `983b4ec90af31562bbacb56772a1a8a1afcaee05` |
+| SRC-SEC-GOV-001 | State Transition and Review Policy | `a4963f83ec857b51da11eba4f950b2914c9c6c5e` |
 | SRC-PROMPT-001 | AI operating-core/profile README | `028061291ae86beee95260a96cc4b3832a5ff337` |
+| SRC-METHOD-001 | Documentation Quality Standard | `9e0ee5cb05c913db02a030469e9e06b7cd0d3a48` |
+| SRC-METHOD-001 | Evidence and Execution Ledger | `894c30b64d05fe6b658ad703b7b2cfef7c726d88` |
+| SRC-METHOD-001 | Experimental Design and Statistical Validation | `8cad8d72170a923f6e54d8e7b5509bbca0e2cc7a` |
 | SRC-METHOD-001 | Method Quality and Assurance Standard | `3ac4723d0728382b075002f0be9009e9a3752715` |
 
 ## 4. Integrated SEP artifacts
@@ -86,7 +103,7 @@ The source-derived integration is recorded in:
 - [Model Lifecycle and Inference Contract](../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
 - [Engineering Method and Evidence Gates](engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
-- [SW_Station profile](../projects/sw-station/README.md), [ASK profile](../projects/algorithmic-seed-kernel/README.md), [Seed NN profile](../projects/seed-neural-engine/README.md), [Engineering Knowledge Hub profile](../projects/engineering-knowledge-hub/README.md), [CASE-012](../case-studies/CASE-012/README.md).
+- [SW_Station profile](../projects/sw-station/README.md), [ASK profile](../projects/algorithmic-seed-kernel/README.md), [Seed NN profile](../projects/seed-neural-engine/README.md), [Engineering Knowledge Hub profile](../projects/engineering-knowledge-hub/README.md), [CASE-012](../case-studies/CASE-012/README.md), [Wishtoken profile](../projects/wishtoken/README.md) and [CASE-013](../case-studies/CASE-013/README.md).
 
 ## 5. Coverage and remaining work
 
