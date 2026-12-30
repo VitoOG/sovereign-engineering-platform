@@ -6,7 +6,7 @@ Parent Domain: [Golden Greens Crop](../golden-greens/README.md)
 
 Maturity Status: DESIGN / PRELIMINARY ENGINEERING BASELINE. Firmware is NOT IMPLEMENTED / NOT VERIFIED in the reviewed repository tree. Automatic dosing is NOT ENABLED / NOT VERIFIED.
 
-Source Repository: private `vitoldsvisvaldis-bit/SW_Station`
+Source ID: SRC-CEA-MET-001 (private source; repository identity is not published in this profile)
 
 Reviewed main revision: `59c23f2fe5a950a9d5afa91d96beb397a3dc6985`
 
@@ -78,7 +78,7 @@ These are planned gates, not PASS results. Where an acceptance threshold is unkn
 
 ## Source Provenance
 
-- SW_Station main `59c23f2fe5a950a9d5afa91d96beb397a3dc6985`.
+- SRC-CEA-MET-001 baseline `59c23f2fe5a950a9d5afa91d96beb397a3dc6985`.
 - CEA system architecture: blob `85f5806c7119c9cca41bf0ec384f5e7ce246567b`.
 - Project baseline/decisions: blob `d44841737eaeb77a408cb6b71fadd6471357ecfc`.
 - Firmware architecture: blob `704ccd07f4a857cc6d21cf0e19b12a6bc7d1c98e`.
