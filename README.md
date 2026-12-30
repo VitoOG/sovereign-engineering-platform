@@ -69,7 +69,7 @@ See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MOD
 	Cyber-physical, edge, infrastructure, observability, security, and intelligence-enabled systems, with maturity classified per component. SEP architecture artifacts are primarily CONCEPT/DESIGN; a separately maintained public application has bounded IMPLEMENTATION/EXPERIMENT evidence.
 3. What is the architectural philosophy?
 	Deterministic control with evidence-driven evolution under explicit constraints.
-4. What is ERICAOS?
+4. What is ERICA OS?
 	Flagship architecture for a local-first cyber-physical engineering runtime with mixed component maturity, including components labeled IMPLEMENTED — PRIVATE; see [projects/ericaos/README.md](projects/ericaos/README.md).
 5. What is the CPS model?
 	Physical-world control loop with multi-stage telemetry emission and a closed feedback path: see [architecture/cps/CPS_CONTROL_LOOP.md](architecture/cps/CPS_CONTROL_LOOP.md).
@@ -101,51 +101,47 @@ Allowed Maturity Status values:
 
 ## Repository Map
 
-- Canonical architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
-- Canonical terminology: [docs/foundations/TERMINOLOGY.md](docs/foundations/TERMINOLOGY.md)
-- Layer contracts: [architecture/LAYER_CONTRACTS.md](architecture/LAYER_CONTRACTS.md)
-- CEA / CPBS reference architecture: [architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md](architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
-- Measurement and liquid-dosing contract: [architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md](architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md)
-- CEA sensor diagnostic reference: [architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md](architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md)
-- CEA sensor diagnostic reference: [architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md](architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md)
-- Edge Data Fabric architecture: [architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md](architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md)
-- UCKA / ASK / Seed NN boundaries: [architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md](architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
-- Model lifecycle and inference contract: [architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md](architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
-- Knowledge provenance architecture: [architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md](architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
-- Engineering method and evidence gates: [docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md](docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
-- Engineering commercialization and validation: [docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md](docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md)
-- Security research governance: [architecture/security/SECURITY_RESEARCH_GOVERNANCE.md](architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
-- Adjacent off-chain application example: [Wishtoken](projects/wishtoken/README.md), [CASE-013](case-studies/CASE-013/README.md)
-- Engineering commercialization and validation: [docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md](docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md)
-- Security research governance: [architecture/security/SECURITY_RESEARCH_GOVERNANCE.md](architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
-- Adjacent off-chain application example: [Wishtoken](projects/wishtoken/README.md), [CASE-013](case-studies/CASE-013/README.md)
-- Cross-repository source integration register: [docs/SOURCE_INTEGRATION_REGISTER.md](docs/SOURCE_INTEGRATION_REGISTER.md)
-- CEA / CPBS reference architecture: [architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md](architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
-- Measurement and liquid-dosing contract: [architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md](architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md)
-- Edge Data Fabric architecture: [architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md](architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md)
-- UCKA / ASK / Seed NN boundaries: [architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md](architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
-- Model lifecycle and inference contract: [architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md](architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
-- Knowledge provenance architecture: [architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md](architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
-- Engineering method and evidence gates: [docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md](docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
-- Cross-repository source integration register: [docs/SOURCE_INTEGRATION_REGISTER.md](docs/SOURCE_INTEGRATION_REGISTER.md)
-- AI authority contract: [architecture/security/AI_AUTHORITY_CONTRACT.md](architecture/security/AI_AUTHORITY_CONTRACT.md)
-- Failure and recovery model: [architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md](architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md)
-- Threat model: [architecture/security/THREAT_MODEL.md](architecture/security/THREAT_MODEL.md)
-- Evidence model: [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md)
-- Traceability: [architecture/TRACEABILITY.md](architecture/TRACEABILITY.md)
-- Repository structure and document ownership: [docs/REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md)
-- Public/private publication policy: [docs/PUBLICATION_BOUNDARY.md](docs/PUBLICATION_BOUNDARY.md)
-- Imported project candidate register and manifesto-domain inventory: [docs/PROJECT_CANDIDATE_REGISTER.md](docs/PROJECT_CANDIDATE_REGISTER.md)
-- Public application example: [Golden Greens Spatial Product System](projects/golden-greens-spatial-system/README.md) and [CASE-011](case-studies/CASE-011/README.md)
-- Systems manifesto: [SYSTEMS_ENGINEERING_MANIFESTO.md](SYSTEMS_ENGINEERING_MANIFESTO.md)
-- Civilizational model: [CIVILIZATIONAL_SYSTEM_MODEL.md](CIVILIZATIONAL_SYSTEM_MODEL.md)
-- Competency matrix: [COMPETENCY_EVIDENCE_MATRIX.md](COMPETENCY_EVIDENCE_MATRIX.md)
-- Machine-readable schemas: [schemas](schemas)
-- Foundations and domain docs: [docs](docs)
-- Layered architecture: [architecture](architecture)
-- Flagship and related projects: [projects](projects)
-- Structured case studies: [case-studies](case-studies)
-- Declared zones (currently empty): [tests](tests), [experiments](experiments), [measurements](measurements), [evidence](evidence)
+**Canonical architecture and control**
+- [L0-L6 Layer Contracts](architecture/LAYER_CONTRACTS.md)
+- [CPS Control Loop](architecture/cps/CPS_CONTROL_LOOP.md)
+- [CEA / CPBS Reference Architecture](architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
+- [Measurement and Dosing Contract](architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md)
+- [CEA Sensor Diagnostic Firmware Reference](architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md)
+- [Edge Data Fabric Architecture](architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md)
+
+**Computation, knowledge and intelligence**
+- [Computational and Intelligence Architecture](architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
+- [Model Lifecycle and Inference Contract](architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
+- [Knowledge Provenance Architecture](architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
+- [ERICA OS](projects/ericaos/README.md)
+- [Algorithmic Seed Kernel](projects/algorithmic-seed-kernel/README.md)
+- [Seed NN](projects/seed-neural-engine/README.md)
+- [ERICA Library](projects/erica-library/README.md)
+- [Engineering Knowledge Hub](projects/engineering-knowledge-hub/README.md)
+
+**Security, evidence and governance**
+- [AI Authority Contract](architecture/security/AI_AUTHORITY_CONTRACT.md)
+- [Security Research Governance](architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
+- [Threat Model](architecture/security/THREAT_MODEL.md)
+- [Failure and Recovery Model](architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md)
+- [Evidence Model](architecture/evidence/EVIDENCE_MODEL.md)
+- [Traceability](architecture/TRACEABILITY.md)
+- [Engineering Method and Evidence Gates](docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
+- [Engineering Commercialization and Validation](docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md)
+- [Source Integration Register](docs/SOURCE_INTEGRATION_REGISTER.md)
+- [Repository Structure](docs/REPOSITORY_STRUCTURE.md)
+- [Publication Boundary](docs/PUBLICATION_BOUNDARY.md)
+
+**Applied projects and case studies**
+- [Golden Greens Crop](projects/golden-greens/README.md)
+- [Smart Greenhouse](projects/smart-greenhouse/README.md)
+- [SW_Station](projects/sw-station/README.md)
+- [Spatial Product System](projects/golden-greens-spatial-system/README.md)
+- [Wishtoken](projects/wishtoken/README.md), a separately maintained off-chain application prototype
+- [Project Map](projects/README.md)
+- [Case Studies](case-studies/README.md)
+- [Competency Evidence Matrix](COMPETENCY_EVIDENCE_MATRIX.md)
+- [Machine-readable schemas](schemas/)
 
 ## Public Application Example
 
