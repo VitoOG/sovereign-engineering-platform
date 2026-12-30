@@ -129,6 +129,6 @@ The local deterministic controller and independent safety mechanism remain autho
 
 ## 10. Provenance and maturity
 
-Source: `VitoGoldenGreens/000_ML_DL_AI_ERICAOS_SEED_NN`, main `6b23992e30ddfccf44fb9c438799e1636089d90d`, `docs/SEP-ARCHITECTURE-INTEGRATION.md` (RFC v1.0.0-DRAFT, 2026-12-28, PROPOSED / NOT IMPLEMENTED / NOT RATIFIED).
+Source: SRC-SEEDNN-001 baseline `6b23992e30ddfccf44fb9c438799e1636089d90d`, integration RFC artifact `docs/SEP-ARCHITECTURE-INTEGRATION.md` (RFC v1.0.0-DRAFT, 2026-12-28, PROPOSED / NOT IMPLEMENTED / NOT RATIFIED).
 
 This document is a derived design reference. It does not claim that the RFC was accepted, that any training/inference code is present, or that evaluation/promotion has been implemented.
