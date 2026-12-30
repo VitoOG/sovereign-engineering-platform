@@ -36,7 +36,7 @@ html.sep-book-reader-active .md-main__inner {
 }
 .sep-book-shell {
   display: grid;
-  grid-template-columns: 13.5rem 19rem minmax(0, 1fr);
+  grid-template-columns: 13.5rem clamp(3rem, 10vw, 12rem) 19rem minmax(0, 1fr);
   align-items: start;
   width: 100%;
   max-width: 116rem;
@@ -150,7 +150,7 @@ html.sep-book-reader-active .md-main__inner {
 .md-typeset details ul { margin-top: 0.25em; margin-bottom: 0.45em; }
 
 @media screen and (max-width: 82em) and (min-width: 64.01em) {
-  .sep-book-shell { grid-template-columns: 12.25rem 16rem minmax(0, 1fr); }
+  .sep-book-shell { grid-template-columns: 12.25rem clamp(2rem, 8vw, 7rem) 16rem minmax(0, 1fr); }
   .sep-book-reader { padding-inline: clamp(1.4rem, 3vw, 3rem); }
   .sep-book-panel { padding-inline: 0.65rem; }
 }
