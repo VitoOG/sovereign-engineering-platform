@@ -118,7 +118,7 @@ Knowledge provenance and operational data transport solve different problems:
 
 ## 10. Source provenance
 
-- AIKERNEL `c34479f165d16f3a742fd9d8c199e427beb08cb9`, UCKA canonical model blob `3c32067f243e8ba504ca2b88691846fd7b7b6747`.
-- Engineering Knowledge Hub `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11`, README blob `3e3e52044640164e4262aecbbfcb2e00686cac84`.
+- SRC-ASK-001 baseline `c34479f165d16f3a742fd9d8c199e427beb08cb9`, UCKA canonical model blob `3c32067f243e8ba504ca2b88691846fd7b7b6747`.
+- SRC-KNOW-001 baseline `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11`, README blob `3e3e52044640164e4262aecbbfcb2e00686cac84`.
 - SEP ERICA Library source profile at the current cleanup branch commit; historical private source lineages remain separately pinned in the profile.
 - Source integration details: [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md).
