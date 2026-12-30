@@ -39,3 +39,4 @@ Unavailable sections use `NOT IMPLEMENTED` or `[UNRESOLVED_SPEC: Requires Hardwa
 | [CASE-009](CASE-009/README.md) | CAR-TWIN Digital Twin Capture | [CAR-TWIN](../projects/car-twin/README.md) |
 | [CASE-010](CASE-010/README.md) | Industrial Runtime / Event-Driven Control | [Industrial Runtime](../projects/industrial-runtime/README.md) |
 | [CASE-011](CASE-011/README.md) | Golden Greens Spatial Product Configuration | [Spatial Product System](../projects/golden-greens-spatial-system/README.md) |
+| [CASE-012](CASE-012/README.md) | CEA Measurement and Liquid-Dosing Engineering Baseline | [SW_Station](../projects/sw-station/README.md) |
