@@ -111,8 +111,8 @@ This is a proposed SEP-wide method. Adoption as project policy requires a delibe
 ## 9. Provenance
 
 Derived from:
-- `VitoGoldenGreens/PROMPTS` main `e7e8c1d1335fb459c61c0f120ce983fc39af4fde`, README blob `028061291ae86beee95260a96cc4b3832a5ff337` (proposed, not ratified);
-- `vitoldsvisvaldis-bit/recon-refactoring` main `8c3c1f264088a5bbc0c53970652da2344a74da26`, architecture README blob `fetched at the pinned revision` and Method Engineering Quality and Assurance Standard blob `3ac4723d0728382b075002f0be9009e9a3752715` (proposed, not canon);
-- `vitoldsvisvaldis-bit/formulas` CEA source reconstruction and evidence rules.
+- SRC-PROMPT-001 baseline `e7e8c1d1335fb459c61c0f120ce983fc39af4fde`, README blob `028061291ae86beee95260a96cc4b3832a5ff337` (proposed, not ratified);
+- SRC-METHOD-001 baseline `8c3c1f264088a5bbc0c53970652da2344a74da26`, Method Engineering Quality and Assurance Standard blob `3ac4723d0728382b075002f0be9009e9a3752715` (proposed, not canon);
+- SRC-CEA-ARCH-001 CEA source reconstruction and evidence rules.
 
 See [Source Integration Register](../SOURCE_INTEGRATION_REGISTER.md).
