@@ -23,9 +23,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body { font-kerning: normal; text-rendering: optimizeLegibility; }
 .md-header { box-shadow: none; border-bottom: 1px solid var(--sep-book-rule); }
 .md-header__inner { max-width: none; padding-inline: clamp(1rem, 2.6vw, 2.75rem); }
-.md-tabs, .md-sidebar--primary, .md-sidebar--secondary { display: none !important; }
+html.sep-book-reader-active .md-tabs,
+html.sep-book-reader-active .md-sidebar--primary,
+html.sep-book-reader-active .md-sidebar--secondary { display: none !important; }
 .md-main { min-height: calc(100vh - 3rem); }
-.md-main__inner {
+html.sep-book-reader-active .md-main__inner {
   display: block !important;
   width: 100%;
   max-width: none !important;
