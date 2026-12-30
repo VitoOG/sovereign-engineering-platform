@@ -42,6 +42,12 @@ The [Security Research Governance and Evidence Model](../../architecture/securit
 
 Security research remains a separate workstream and is not part of ASK, Seed NN or CPS control implementation. AI and automation can support bounded analysis but cannot grant authorization, promote findings or submit disclosures autonomously.
 
+## Research Governance
+
+The [Security Research Governance and Evidence Model](../../architecture/security/SECURITY_RESEARCH_GOVERNANCE.md) defines independent scope, authorization, evidence, execution, impact, novelty and disclosure states. It is a DESIGN-level synthesis. It does not import private target records or authorize testing.
+
+Security research remains a separate workstream and is not part of ASK, Seed NN or CPS control implementation. AI and automation can support bounded analysis but cannot grant authorization, promote findings or submit disclosures autonomously.
+
 ## Evidence and Maturity
 
 This SEP repository contains public threat-model and AI-authority architecture documents. It does not contain an integrated security operations platform or a complete automated control environment.
