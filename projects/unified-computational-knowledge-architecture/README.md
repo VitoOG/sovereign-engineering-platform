@@ -78,6 +78,18 @@ The versioned model distinguishes the following record families:
 
 Key distinctions are deliberate: entity is not phenomenon; identity is not identifier; nomenclature is not taxonomy; phenomenon is not measurement; state is not event; model is not its real-world referent; claim is not evidence.
 
+### 4.1 Typed record and decision contracts
+
+The reviewed conceptual workspace also contains versioned JSON Schema contracts for context records, project records and decision records. They demonstrate an explicit record-contract direction:
+
+- Context records separate statement, record type, epistemic status, authority, scope, source references, validity interval, privacy classification and review status.
+- Project records separate project identity, type, status, maturity, scope, boundaries, interfaces and source references.
+- Decision records separate decision identity, date, statement, scope, authority, state, source references, consequences and supersession.
+
+These are schema artefacts, not evidence of a deployed database or a fully integrated record service. The validation script reviewed in the same source tree checks required repository files, JSON parsing, the presence of schema dialect/title/root type, and local Markdown links. It does not execute a full JSON Schema 2020-12 validator against record instances or establish semantic correctness.
+
+The public SEP profile does not publish account-attributed conversation schemas or personal context records. Only the generic project, decision and engineering provenance concepts are represented here.
+
 Unknown, conflicted, rejected and superseded records must remain representable. Meaning and identity must not be inferred solely from a display label, filename, URL or similarity score.
 
 ## 5. Smart Library and knowledge lifecycle
@@ -105,7 +117,7 @@ The following are open research concepts. Their semantics and formal contracts a
 | Matrix Indexing | User-originated concept; unresolved | Which dimensions, coordinates, ordering and address semantics apply? |
 | Custom addressing model | Research direction; unresolved | Is it semantic addressing, network addressing, routing or a separate namespace? |
 | Topology of entities and actions | Research direction | Which typed graph, geometry or topology is represented? |
-| FNI-33 | Separate address/navigation research line | Exact mapping semantics and relation to other address models require independent formalization and source verification |
+| Combinatorial expression `(33!)^(33!)` | Recorded as an unresolved expression in reconstructed research material | Its intended mathematical object, domain, interpretation and relation to addressing/navigation are not established by this review |
 
 Do not silently reduce Anchor to a database primary key or URI, Beacon to a hyperlink or ordinary service-discovery record, Matrix Indexing to a relational/vector/graph index, or the custom addressing model to an IPv4/IPv6 replacement.
 
@@ -246,7 +258,7 @@ Priority research tracks:
 7. Formalize network and CPS interfaces while preserving local safety and partial-failure behavior.
 8. Define the cybernetic projection with model-class-specific observability, stability and control properties.
 
-This profile does not claim that UCKA is a deployed unified platform, Smart Library is fully integrated with ASK, FNI-33 is implemented, a neural memory system exists, an autonomous self-improving kernel exists, or AI can directly control physical devices.
+This profile does not claim that UCKA is a deployed unified platform, Smart Library is fully integrated with ASK, the recorded combinatorial expression is mathematically interpreted, a neural memory system exists, an autonomous self-improving kernel exists, or AI can directly control physical devices.
 
 A source file, diagram, equation, CI pass or research note establishes only what its own scope demonstrates.
 
