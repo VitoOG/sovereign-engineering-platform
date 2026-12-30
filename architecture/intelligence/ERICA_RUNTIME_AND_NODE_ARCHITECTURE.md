@@ -55,6 +55,47 @@ The target environment is described by role, not by vendor-specific hardware ide
 
 The mobile node must remain useful offline. The workstation may be unavailable without invalidating local mobile state. The edge node may be unavailable without destroying the vault, source repositories, or local inference artifacts.
 
+### 4.1 Logical topology
+
+```mermaid
+flowchart TB
+    M[Mobile ARM node]
+    W[Primary workstation node]
+    E[Low-power edge node]
+    K[Versioned configuration and source artifacts]
+    L[Local knowledge and project data]
+    R[Task router and workflow state]
+    I[Selected inference adapter]
+    P[Deterministic policy and tool executor]
+    C[Local CPS controller]
+    S[Independent safety interlocks]
+    A[Physical actuators]
+
+    K --> M
+    K --> W
+    L --> M
+    L --> W
+    E -. health, queue, private connectivity .-> M
+    E -. health, queue, private connectivity .-> W
+    M --> R
+    W --> R
+    R --> I
+    I --> R
+    R --> P
+    P -. approved bounded proposal only .-> C
+    C --> S
+    S --> A
+
+    classDef compute fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef data fill:#f3f4f6,stroke:#6b7280,color:#111827
+    class M,W,E,R,I,P compute
+    class C,S,A control
+    class K,L data
+```
+
+The diagram is a target topology. It does not imply a deployed network, shared memory, shared workflow database, or live connection to the CPS controller. The advisory proposal path is explicitly separated from deterministic control and safety.
+
 ## 5. Inference modes and routing
 
 ### 5.1 Local mode
