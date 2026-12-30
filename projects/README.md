@@ -32,6 +32,7 @@ This directory contains canonical public profiles for independently scoped engin
 
 ## Computational research and model engineering
 
+- [Unified Computational Knowledge Architecture (UCKA)](unified-computational-knowledge-architecture/README.md) — umbrella system-of-systems model for information, knowledge, mathematical computation, deterministic and learned methods, runtime and CPS; conceptual baseline, not a unified implementation.
 - [Algorithmic Seed Kernel](algorithmic-seed-kernel/README.md) — research into a minimal deterministic computational substrate; runnable source absent from the reviewed remote baseline.
 - [Seed NN](seed-neural-engine/README.md) — implemented dataset/model/evaluation contracts, provenance helpers and lifecycle foundation; CI-verified. Neural engine and training backend remain unimplemented; integration RFC not ratified.
 

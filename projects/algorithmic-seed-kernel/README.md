@@ -2,13 +2,17 @@
 
 Artifact Type: COMPUTATIONAL SUBSTRATE RESEARCH PROFILE
 
-Parent Architecture: [Unified Computational and Intelligence Architecture](../../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
+Parent Architecture: [Unified Computational Knowledge Architecture (UCKA)](../unified-computational-knowledge-architecture/README.md) / [Computational and Intelligence Architecture](../../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 
 Maturity Status: RESEARCH / CONCEPT. The inspected remote source snapshot contains architecture and evidence records, not a published runnable ASK implementation.
 
 Source ID: SRC-ASK-001 (private source; repository identity is not published in this profile)
 
 Reviewed main revision: `c34479f165d16f3a742fd9d8c199e427beb08cb9`
+
+## UCKA Position
+
+ASK is one bounded computational domain inside UCKA. It is not the whole architecture and does not absorb semantic knowledge, Information Geography, learned models, runtime orchestration, distributed transport or domain-specific CPS control. The umbrella conceptual model and its current research boundaries are described in [UCKA](../unified-computational-knowledge-architecture/README.md).
 
 ## System Role
 

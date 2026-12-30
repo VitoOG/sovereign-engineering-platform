@@ -6,6 +6,8 @@ Maturity Status: DESIGN / RESEARCH BASELINE. UCKA is a documented architecture m
 
 ## 1. Purpose
 
+This document defines the computational and intelligence projection of the broader [Unified Computational Knowledge Architecture (UCKA)](../../projects/unified-computational-knowledge-architecture/README.md). UCKA also covers observation, provenance, semantic knowledge, Information Geography, mathematical methods, cybernetics, distributed infrastructure and domain applications; this document concentrates on the boundaries among deterministic computation, learned computation, knowledge and runtime orchestration.
+
 This document reconciles the computational and intelligence-related architectures across SEP, AIKERNEL, Seed NN and ERICA OS without collapsing their identities.
 
 The central rule is to separate:

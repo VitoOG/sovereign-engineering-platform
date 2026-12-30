@@ -28,7 +28,7 @@ Rules:
 |---|---|---|---|---|
 | SRC-CEA-ARCH-001 | Private CEA/CPBS source archive | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | CEA corpus map, static reconstruction audit, refactoring map, EDF v0.1 architecture/sync/command/verification, SERVER-0001, CPS Control Center and Industrial Runtime status | Integrated as CEA/CPBS architecture, source-quality findings, Edge Data Fabric and evidence boundaries. No code copied. |
 | SRC-CEA-MET-001 | Private CEA measurement/dosing requirements | `59c23f2fe5a950a9d5afa91d96beb397a3dc6985` | CEA architecture v0.2, project baseline/decision register, firmware target architecture and verification/acceptance plan | Integrated as SW_Station profile, Measurement/Dosing Contract and CASE-012. Firmware not present in reviewed tree; dosing not enabled/verified. |
-| SRC-ASK-001 | Private deterministic-computation research archive | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | ASK README/status/boundaries, ASK system context, semantic information model and UCKA canonical model 0.1.0 | Integrated as UCKA/ASK architecture boundary. No ASK source implementation or runnable tests in inspected remote tree. |
+| SRC-ASK-001 | Private computational and knowledge architecture research archive | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | UCKA conceptual architecture and canonical model 0.1.0, semantic information model, ASK system context and implementation roadmap, Smart Library lineage, project boundaries and maturity status | Integrated as a dedicated UCKA public architecture profile plus a separate ASK research boundary. UCKA is a conceptual system-of-systems model; no unified runtime or semantic platform is claimed. No ASK source implementation or runnable tests are present in the inspected remote baseline. |
 | SRC-EEI-001 | Private engineering workflow CLI source | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | CLI, task engine, workspace store, policy/provider adapters, requirements, security/authority, operations, verification, unit/CLI E2E tests and CI. Exact main revision CI run `52275846318` passed: 19 package tests and 3 inventory utility tests on Python 3.12 | Integrated as a separate task/plan/evidence/report CLI profile. The package is CI-verified but target installation, provider interoperability, backup/restore, identity/security acceptance and real-world engineering validation remain open. No execution adapter or physical control exists. |
 | SRC-SEEDNN-001 | Private neural-model engineering archive | `6b23992e30ddfccf44fb9c438799e1636089d90d` | README, architecture/data/lifecycle contracts, Python contract/provenance/lifecycle package, unit tests, project configuration and CI. Exact main revision CI run `52262017182` passed: 22 tests on Python 3.11 and 22 on Python 3.12 | Integrated as implemented contract/provenance/lifecycle foundation plus separate neural-engine design. Training, neural numerical engine, inference service and registry remain unimplemented; SEP RFC remains PROPOSED / NOT RATIFIED. |
 | SRC-KNOW-001 | Private engineering knowledge discovery application | `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11` | README: repository discovery, commit-pinned snapshots, provenance UI and current limitations | Integrated into knowledge-plane boundary. Not a complete private vault, semantic graph or full-text corpus engine. |
@@ -99,6 +99,24 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-MIG-001 | Mobile runtime architecture proposal | `7a8f229687c6476f2013be8883f27b968900b194` |
 | SRC-ERICA-ARCH-001 | Knowledge architecture canvas | `0e8fe91d79425378735e47e7a00c1854ccd0cea9` |
 | SRC-ERICA-ARCH-001 | Mathematical model map | `515f559f4ee14adb0eea51974ed668733f1c4f6a` |
+
+
+### UCKA / ASK conceptual architecture and semantic model
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-ASK-001 | UCKA Canonical Model 0.1.0 | `3c32067f243e8ba504ca2b88691846fd7b7b6747` |
+| SRC-ASK-001 | Unified Computational Knowledge Architecture | `e1a66e41127c944173133206cac8ca6df3228a8c` |
+| SRC-ASK-001 | ASK System Context | `b7481a97ccdf8d8d692ef31df0f7528249bf1dda` |
+| SRC-ASK-001 | Information and Knowledge Model | `862173e88501b5b12bb04b636f243369f87b7b46` |
+| SRC-ASK-001 | Smart Library Lineage | `202b1040daff9a99be5c9e484afe7f273c09c856` |
+| SRC-ASK-001 | ASK Implementation Roadmap | `5cc8a0aae7e6227253ddd8998367fd5028eeb0ca` |
+| SRC-ASK-001 | Project Boundaries and Non-Merger Rules | `9ae8c6c8b4e48eb891d860c7fb5822e247d87351` |
+| SRC-ASK-001 | Project Status | `9474db557f765bc8082a49b7caa1f57e1f6df015` |
+| SEP | UCKA public architecture profile | `TBD` |
+
+The conceptual sources describe separate domains and research tracks. Anchor, Beacon, Matrix Indexing, custom addressing and FNI-33 remain open research concepts; no addressing or semantic-index implementation is claimed.
+
 
 ### Seed NN contract and lifecycle foundation
 
@@ -200,6 +218,7 @@ The originating profiles and standards are draft materials. SEP publishes indepe
 
 ### Data, knowledge and intelligence
 - [Edge Data Fabric Architecture](../architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md)
+- [UCKA — Unified Computational Knowledge Architecture](../projects/unified-computational-knowledge-architecture/README.md)
 - [Computational and Intelligence Architecture](../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 - [Model Lifecycle and Inference Contract](../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)

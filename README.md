@@ -41,6 +41,10 @@ AI/Recommendation never writes directly to Deterministic Control; it passes thro
 
 For a consolidated, evidence-labeled map across all subsystems (physical, embedded, edge, network, knowledge, intelligence, and the portable ARM64 engineering environment), see [architecture/SOVEREIGN_ENGINEERING_MAP.md](architecture/SOVEREIGN_ENGINEERING_MAP.md).
 
+## System-of-Systems Architecture
+
+The [Unified Computational Knowledge Architecture (UCKA)](projects/unified-computational-knowledge-architecture/README.md) provides the conceptual map for the wider engineering environment: source observation, evidence and provenance, semantic knowledge, Information Geography, mathematical methods, deterministic and learned computation, runtime orchestration, distributed systems and CPS applications. It is a versioned conceptual model, not a claim of one integrated deployment.
+
 ## Architectural Philosophy
 
 - Local-first
