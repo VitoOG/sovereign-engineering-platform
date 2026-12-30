@@ -20,3 +20,4 @@ This directory contains foundations, engineering references, and repository gove
 - cross-repository source integration register
 - engineering method and evidence gates
 - engineering commercialization and validation
+- engineering commercialization and validation
