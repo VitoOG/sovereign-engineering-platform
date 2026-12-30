@@ -149,6 +149,16 @@ The November 2026 manifesto describes nine connected domains. The following prof
 - **Funding Map / INFOFORGE / Information Gravity:** retain as historical research/design candidates with their dispositions above; do not silently promote them to active products.
 - **Independent R&D / engineering business:** organisational and commercialisation domain represented by Golden Greens Crop and the engineering-services positioning, not a separate software product.
 
+## H. Public application admitted after the 2026-11-13 inventory snapshot
+
+The following bounded public project was reviewed after the historical 23-candidate inventory. It is an additional project profile, not a retroactive change to the original 2026-11-13 source counts or dispositions.
+
+| Project | Classification | Evidence basis | SEP record |
+|---|---|---|---|
+| Golden Greens Spatial Product System | Separate public CEA design/configuration application | Public source revision `ad81004a91e2499b81a9c109e45f51a859a52f67`; successful bounded software workflow [45381051231](https://github.com/VitoOG/golden-greens-spatial-system/actions/runs/45381051231) | [Project profile](../projects/golden-greens-spatial-system/README.md); [CASE-011](../case-studies/CASE-011/README.md) |
+
+This application belongs to the Golden Greens Crop applied CEA domain. It is not the Smart Greenhouse controller, deterministic embedded controller, ERICA OS, or a released CAD/CAE/fabrication system. Its software implementation and CI evidence do not establish physical design validity, manufacturing readiness, commissioning, or agronomic outcomes.
+ 
 ## G. Provenance
 
 This register is a reconciliation of the 2026-11-13 historical inventory, not a fresh scan of every private source tree. All source roots, commits, licenses, duplicate copies, and runtime states must be re-inspected before implementation, migration, publication of source, or status upgrade.
