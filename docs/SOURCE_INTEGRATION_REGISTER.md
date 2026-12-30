@@ -2,6 +2,8 @@
 
 Artifact Type: CROSS-REPOSITORY SOURCE / PROVENANCE REGISTER
 
+Review Date: 2026-12-30
+
 Maturity Status: INVENTORY / PARTIAL CONTENT REVIEW. This register records reviewed source snapshots and their intended integration into SEP. It is not a claim that every file in every repository has been read or that every private implementation was executed.
 
 ## 1. Integration policy
