@@ -103,13 +103,17 @@ These are source-level/static findings, not claims that tests were run in this r
 | L5 Intelligence | Advisory trend analysis, crop-response models, anomaly candidates, engineering recommendations |
 | L6 Evolution | Controlled change, experiments, calibration, acceptance evidence and recovery learning |
 
-## 8. Verification gates
+## 8. Diagnostic firmware reference
+
+A separate source artifact, [CEA Sensor Diagnostic Firmware Reference](CEA_SENSOR_DIAGNOSTIC_REFERENCE.md), records a Nano Every diagnostic sketch for DHT, two DS18x20 channels and CCS811. It is a diagnostic-only acquisition example, not a production control firmware or dosing implementation. Compilation, upload, calibration and hardware execution are not verified. Do not mix its pin map or channel semantics with SW_Station or the greenhouse deterministic controller.
+
+## 9. Verification gates
 
 Before a CEA subsystem is upgraded beyond DESIGN, the owning project must supply its exact source and hardware identity, versioned interfaces, units, calibration and validity rules, state/command contracts, reproducible tests, failure injection, recovery behavior and relevant measurement records.
 
 For liquid dosing, see the dedicated [Measurement and Dosing Contract](MEASUREMENT_AND_DOSING_CONTRACT.md). For transport and persistence, see [Edge Data Fabric Architecture](../data/EDGE_DATA_FABRIC_ARCHITECTURE.md).
 
-## 9. Source provenance
+## 10. Source provenance
 
 Reviewed source baselines (private source identities are represented by stable Source IDs; derived architectural summary only):
 
