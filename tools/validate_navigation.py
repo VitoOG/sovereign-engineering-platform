@@ -169,7 +169,7 @@ EXPECTED_NAV = yaml.load(
         - SEP Repository Overview: sep-overview.md
     - Tooling:
         - Scripts: scripts/README.md
-        - Repository Tools: tools/README.md
+        - Repository Tooling: docs/governance/REPOSITORY_TOOLING.md
 """,
     Loader=yaml.BaseLoader,
 )

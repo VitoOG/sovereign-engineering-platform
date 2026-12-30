@@ -9,6 +9,7 @@ This directory contains operating guidance for the public SEP repository and its
 - [Source Integration Register](../SOURCE_INTEGRATION_REGISTER.md) records anonymized source IDs, commit/blob provenance, review scope and integration disposition.
 - [Project Candidate Register](../PROJECT_CANDIDATE_REGISTER.md) records project and subsystem admission history.
 - [Wiki Guide](WIKI_GUIDE.md) describes the source-to-Pages publishing pipeline.
+- [Repository Tooling](REPOSITORY_TOOLING.md) documents the maintenance and publishing utilities.
 
 ## Navigation architecture
 
