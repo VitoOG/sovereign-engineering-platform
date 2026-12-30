@@ -73,7 +73,6 @@ The repository README retains an older “CI failure” note. The later pinned C
 - Wish text is stored off-chain and private by default.
 - Anonymous session identity is browser-scoped and does not provide account recovery or cross-device identity.
 - A symbolic release event is an application state change, not a financial or blockchain operation.
-- Product pricing, including the discussed `$0.50` hypothesis, is not active or charged by the reviewed implementation.
 - WT currency, NFT semantics, token supply, mint/burn rules, chain selection, payment provider and fee ownership remain open product decisions.
 - No token value, yield, return or wish-fulfilment promise is part of the engineering scope.
 
