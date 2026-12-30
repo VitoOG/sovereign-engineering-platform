@@ -175,13 +175,12 @@ EXPECTED_NAV = yaml.load(
 )
 
 REQUIRED_FEATURES = {
-    "navigation.tabs",
-    "navigation.tabs.sticky",
     "navigation.sections",
     "navigation.expand",
+    "navigation.indexes",
     "navigation.path",
 }
-FORBIDDEN_FEATURES = {"navigation.prune"}
+FORBIDDEN_FEATURES = {"navigation.tabs", "navigation.tabs.sticky", "navigation.prune"}
 GENERATED_ROUTES = {"index.md", "directory-tree.md", "sep-overview.md"}
 
 
@@ -245,9 +244,26 @@ def main() -> int:
             print(f"ERROR: incompatible navigation features enabled: {sorted(forbidden_features)}", file=sys.stderr)
         return 1
 
+    extra_css = set(data.get("extra_css", []))
+    extra_javascript = set(data.get("extra_javascript", []))
+    if "stylesheets/brand.css" not in extra_css:
+        print("ERROR: book reader stylesheet is not registered in mkdocs.yml.", file=sys.stderr)
+        return 1
+    if "javascripts/book-layout.js" not in extra_javascript:
+        print("ERROR: book reader layout script is not registered in mkdocs.yml.", file=sys.stderr)
+        return 1
+    missing_assets = [
+        path for path in ("brand.css", "book-layout.js")
+        if not (ROOT / "wiki-assets" / path).is_file()
+    ]
+    if missing_assets:
+        print(f"ERROR: book reader source assets are missing: {missing_assets}", file=sys.stderr)
+        return 1
+
     print(f"PASS: locked global navigation ({len(actual_nav)} top-level sections, {len(routes)} routes).")
     print("PASS: every repository-backed navigation route exists.")
     print("PASS: root contains only README.md as Markdown.")
+    print("PASS: two-level book reader assets and configuration are present.")
     print("PASS: expanded navigation tree; no pruning.")
     return 0
 

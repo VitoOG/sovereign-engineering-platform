@@ -219,11 +219,11 @@ def write_home_page():
         "",
         "## Reading and navigation",
         "",
-        "- Use the **Directory** tab to browse the complete published folder and file hierarchy.",
-        "- Use the **Library** tab to select a source repository and open its table of contents.",
+        "- Use the left **Chapters** column to switch between the main sections.",
+        "- Use the middle **In this chapter** column to open a page or subsection.",
+        "- Read the selected document in the wide right-hand column; source and commit links remain at the bottom of imported pages.",
         "- Use search to find a term across the published documents.",
-        "- Use the source and commit links at the bottom of imported pages to inspect the authoritative GitHub revision.",
-        "- Use the document outline on the right to move within long technical pages.",
+        "- On smaller screens, open the collapsed Chapters and In this chapter panels above the document.",
         "",
         "## Publication boundary",
         "",
@@ -392,8 +392,10 @@ def rewrite_internal_links():
 def main():
     missing=[d for d in LOCAL_DIRS if not (ROOT/d).is_dir()]
     if missing: raise RuntimeError(f"Missing documentation directories: {', '.join(missing)}")
-    if not (ROOT/"README.md").is_file() or not (ROOT/"wiki-assets"/"brand.css").is_file():
-        raise RuntimeError("Root README.md and wiki-assets/brand.css are required.")
+    required_assets = ("brand.css", "book-layout.js")
+    missing_assets = [name for name in required_assets if not (ROOT/"wiki-assets"/name).is_file()]
+    if not (ROOT/"README.md").is_file() or missing_assets:
+        raise RuntimeError(f"README.md or required reader assets are missing: {missing_assets}")
     root_markdown={p.name for p in ROOT.glob("*.md")}
     unexpected=sorted(root_markdown-{"README.md"})
     if unexpected:
@@ -406,6 +408,8 @@ def main():
     write_home_page()
     (DEST/"stylesheets").mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/"wiki-assets"/"brand.css",DEST/"stylesheets"/"brand.css")
+    (DEST/"javascripts").mkdir(parents=True,exist_ok=True)
+    shutil.copy2(ROOT/"wiki-assets"/"book-layout.js",DEST/"javascripts"/"book-layout.js")
     imported=sync_public_library(); rewrites=rewrite_internal_links()
     print(f"Wiki Markdown pages: {sum(1 for p in DEST.rglob('*.md') if p.is_file())}")
     print(f"Staged files: {sum(1 for p in DEST.rglob('*') if p.is_file())}")
