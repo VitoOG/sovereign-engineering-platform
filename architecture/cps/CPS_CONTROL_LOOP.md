@@ -106,3 +106,14 @@ Per [schemas/state.schema.json](../../schemas/state.schema.json), records where 
 - Sensors/Acquisition/Validation/State Estimation/Deterministic Control/Actuation are considered inside the local deterministic trust boundary (L0-L1/L2).
 - AI/Agent and Knowledge layers (L4-L5) are outside the deterministic trust boundary and can only reach Actuation through the AI Authority Contract.
 - See [architecture/security/THREAT_MODEL.md](../security/THREAT_MODEL.md) for full trust-boundary enumeration.
+
+
+## Applied CEA / CPBS Instantiation
+
+The generic CPS loop is instantiated for CEA in [CEA / CPBS Reference Architecture](CEA_CPS_REFERENCE_ARCHITECTURE.md). It separates sensing, validated state, deterministic local control, physical actuation, edge coordination, server/application and advisory intelligence.
+
+For liquid dosing, the corresponding measurement, calibration, pump-state and interlock contract is [Measurement and Dosing Contract](MEASUREMENT_AND_DOSING_CONTRACT.md). A remote server or AI model may request or recommend a bounded change, but the local controller remains responsible for checking current measurements, calibration, state, limits and interlocks before any output.
+
+The [Edge Data Fabric Architecture](../data/EDGE_DATA_FABRIC_ARCHITECTURE.md) governs durable telemetry/event synchronization. Its command lane is not an alternate control loop: delivery acknowledgement does not prove that the local controller accepted a command or that the physical process reached the intended state.
+
+All three documents remain DESIGN-level references; they do not establish an integrated greenhouse, firmware enforcement, HIL or field commissioning.
