@@ -31,9 +31,15 @@ nav:
   - Architecture:
       - Overview: architecture/README.md
       - CPS Control Loop: architecture/cps/CPS_CONTROL_LOOP.md
+      - CEA / CPBS Reference: architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md
+      - Measurement & Dosing: architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md
       - Layer Contracts: architecture/LAYER_CONTRACTS.md
+      - Edge Data Fabric: architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md
       - Intelligence Architecture: architecture/intelligence/README.md
+      - Computational Intelligence: architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md
+      - Model Lifecycle & Inference: architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md
       - Knowledge Architecture: architecture/knowledge/README.md
+      - Knowledge Provenance: architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md
       - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
       - Failure & Recovery: architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md
       - AI Authority Contract: architecture/security/AI_AUTHORITY_CONTRACT.md
@@ -43,11 +49,15 @@ nav:
       - Overview: projects/README.md
       - ERICA OS: projects/ericaos/README.md
       - Smart Greenhouse: projects/smart-greenhouse/README.md
+      - SW_Station: projects/sw-station/README.md
       - Golden Greens: projects/golden-greens/README.md
       - Spatial Product System: projects/golden-greens-spatial-system/README.md
       - Industrial Runtime: projects/industrial-runtime/README.md
       - ERICA Library: projects/erica-library/README.md
+      - Engineering Knowledge Hub: projects/engineering-knowledge-hub/README.md
       - Edge Data Fabric: projects/edge-data-fabric/README.md
+      - Algorithmic Seed Kernel: projects/algorithmic-seed-kernel/README.md
+      - Seed NN: projects/seed-neural-engine/README.md
       - Sovereign Mesh: projects/sovereign-mesh/README.md
       - Offline Knowledge Archive: projects/offline-knowledge-archive/README.md
   - Case Studies:
@@ -63,11 +73,14 @@ nav:
       - CASE-009 — CAR-TWIN: case-studies/CASE-009/README.md
       - CASE-010 — Industrial Runtime: case-studies/CASE-010/README.md
       - CASE-011 — Spatial Product System: case-studies/CASE-011/README.md
+      - CASE-012 — CEA Measurement Baseline: case-studies/CASE-012/README.md
   - Reference:
       - Foundations:
           - Documentation Overview: docs/README.md
           - Repository Structure: docs/REPOSITORY_STRUCTURE.md
           - Publication Boundary: docs/PUBLICATION_BOUNDARY.md
+          - Source Integration Register: docs/SOURCE_INTEGRATION_REGISTER.md
+          - Engineering Method & Evidence Gates: docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md
           - Terminology: docs/foundations/TERMINOLOGY.md
           - Deterministic Control: docs/engineering/DETERMINISTIC_CONTROL.md
           - Project Candidate Register: docs/PROJECT_CANDIDATE_REGISTER.md
