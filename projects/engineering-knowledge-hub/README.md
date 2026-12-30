@@ -4,7 +4,7 @@ Artifact Type: ENGINEERING KNOWLEDGE DISCOVERY APPLICATION PROFILE
 
 Maturity Status: MIXED. The reviewed repository documents a public-source discovery/reading application and its provenance model. Full-text corpus indexing and authenticated private-vault access are not implemented in the reviewed baseline.
 
-Source Repository: private `vitoldsvisvaldis-bit/engineering-knowledge-hub`
+Source ID: SRC-KNOW-001 (private source; repository identity is not published in this profile)
 
 Reviewed main revision: `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11`
 
@@ -43,7 +43,7 @@ The Hub is a discovery and reading surface. Smart Library / ERICA Library owns a
 
 ## Provenance
 
-- Engineering Knowledge Hub main: `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11`.
+- SRC-KNOW-001 baseline: `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11`.
 - README blob: `3e3e52044640164e4262aecbbfcb2e00686cac84`.
 
 This profile is a derived summary of the reviewed README and does not claim that every repository path or runtime feature was independently tested.
