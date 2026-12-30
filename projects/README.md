@@ -9,6 +9,7 @@ This directory contains canonical public profiles for independently scoped engin
   - [Deterministic Cyber-Physical Controller](deterministic-controller/README.md) — shared embedded/control capability.
   - [SW_Station](sw-station/README.md) — bounded pH/EC measurement and liquid-dosing subsystem; reviewed firmware source absent.
   - [CEA Local Server Runtime](cea-local-server/README.md) — local asynchronous server, Markdown catalog and telemetry-parser prototype; current runtime unverified.
+  - [CEA Multi-Loop SCADA](cea-multi-loop-scada/README.md) — separate NestJS/React supervisory-control prototype with simulated device path; security and hardware acceptance open.
   - [Golden Greens Spatial Product System](golden-greens-spatial-system/README.md) — separate public browser configurator; not a control runtime or released CAD/CAE system.
 - [CAR-TWIN — Digital Twin Capture](car-twin/README.md) — capture, motion, camera, dataset and reconstruction application.
 - [Industrial Runtime](industrial-runtime/README.md) — isolated event-driven runtime / simulation research.

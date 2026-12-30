@@ -28,6 +28,7 @@ Rules:
 |---|---|---|---|---|
 | SRC-CEA-ARCH-001 | Private CEA/CPBS source archive | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | CEA corpus map, static reconstruction audit, refactoring map, EDF v0.1 architecture/sync/command/verification, SERVER-0001, CPS Control Center and Industrial Runtime status | Integrated as CEA/CPBS architecture, source-quality findings, Edge Data Fabric and evidence boundaries. No code copied. |
 | SRC-CEA-MET-001 | Private CEA measurement/dosing requirements | `59c23f2fe5a950a9d5afa91d96beb397a3dc6985` | CEA architecture v0.2, project baseline/decision register, firmware target architecture and verification/acceptance plan | Integrated as SW_Station profile, Measurement/Dosing Contract and CASE-012. Firmware not present in reviewed tree; dosing not enabled/verified. |
+| SRC-CEA-SCADA-001 | Private CEA supervisory-control application source | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | React/TypeScript UI, NestJS REST/WebSocket service, multi-rate loops, state engine, sensor processing, in-memory device manager and command queue, simulator, scenario/audit modules and deployment scaffold | Integrated as a separate simulation-oriented CEA application profile. Static review identified unauthenticated REST/WebSocket handlers, wildcard WebSocket origin, no physical device adapter, no durable state integration, and no test/CI files in the reviewed project tree. No production or hardware claim adopted. |
 | SRC-ASK-001 | Private computational and knowledge architecture research archive | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | UCKA conceptual architecture and canonical model 0.1.0, semantic information model, typed context/project/decision schemas, structural schema validator, ASK system context and roadmap, Smart Library lineage, project boundaries and maturity status | Integrated as a dedicated UCKA public architecture profile plus a separate ASK research boundary. UCKA is a conceptual system-of-systems model; no unified runtime or semantic platform is claimed. The reviewed validator performs structural checks, not full JSON Schema instance validation. No ASK source implementation or runnable tests are present in the inspected remote baseline. |
 | SRC-EEI-001 | Private engineering workflow CLI source | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | CLI, task engine, workspace store, policy/provider adapters, requirements, security/authority, operations, verification, unit/CLI E2E tests and CI. Exact main revision CI run `52275846318` passed: 19 package tests and 3 inventory utility tests on Python 3.12 | Integrated as a separate task/plan/evidence/report CLI profile. The package is CI-verified but target installation, provider interoperability, backup/restore, identity/security acceptance and real-world engineering validation remain open. No execution adapter or physical control exists. |
 | SRC-SEEDNN-001 | Private neural-model engineering archive | `6b23992e30ddfccf44fb9c438799e1636089d90d` | README, architecture/data/lifecycle contracts, Python contract/provenance/lifecycle package, unit tests, project configuration and CI. Exact main revision CI run `52262017182` passed: 22 tests on Python 3.11 and 22 on Python 3.12 | Integrated as implemented contract/provenance/lifecycle foundation plus separate neural-engine design. Training, neural numerical engine, inference service and registry remain unimplemented; SEP RFC remains PROPOSED / NOT RATIFIED. |
@@ -71,6 +72,32 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-CEA-MET-001 | Firmware target architecture | `704ccd07f4a857cc6d21cf0e19b12a6bc7d1c98e` |
 | SRC-CEA-MET-001 | Verification and acceptance plan | `8e6c365f57ce83e177ab78e9494d43c3a2536a97` |
 | SRC-DIAG-001 | CEA Sensor Diagnostic Firmware v0.3 | `62d05ae981add4cc7a01dd4a91a56a83d8050f46` |
+
+### CEA multi-loop SCADA prototype
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-CEA-SCADA-001 | Project README | `7d66e6b2cd4a02b093021224020b8945bd00c939` |
+| SRC-CEA-SCADA-001 | Architecture | `287d05e821f6d8a615dd93d26590438df5125b24` |
+| SRC-CEA-SCADA-001 | Implementation summary | `8d3d5749e71abbfe8fc9b25760e6dd87e64e4be8` |
+| SRC-CEA-SCADA-001 | Backend package manifest | `d12374884eb0cc6f58341693abeeae44be2cd0ec` |
+| SRC-CEA-SCADA-001 | Core types and state contracts | `1650c3a5a3603773da47189919fa9ee8f27a86e1` |
+| SRC-CEA-SCADA-001 | Multi-rate loop controller | `6ac5d4d9dcbc164215703a16314653a46df3f050` |
+| SRC-CEA-SCADA-001 | Supervisory system initialization | `a12c1dae3fed28b2f36c914b02aca3274bcd0316` |
+| SRC-CEA-SCADA-001 | Device manager and command queue | `cd1c34ba03be5a308d2cd0a93ada1023250b1b7a` |
+| SRC-CEA-SCADA-001 | Sensor processor | `6097613c280a239cfdf45d7eda4d934f9f2507c4` |
+| SRC-CEA-SCADA-001 | State engine | `270889f5183a4e7b8508188ef50f9b0659c274d6` |
+| SRC-CEA-SCADA-001 | Device simulator | `f7f700599fff8d131cd6000439442bfcf150e080` |
+| SRC-CEA-SCADA-001 | REST controller | `96886d718dbf7aa75dbf86669502c072b6a262d8` |
+| SRC-CEA-SCADA-001 | WebSocket gateway | `acc2c6823db775b5818dcb5f8aa99e9b03e6d935` |
+| SRC-CEA-SCADA-001 | Scenario engine | `c67ff9f759d26b09fe316ff359b4a92bc24c5d6e` |
+| SRC-CEA-SCADA-001 | Audit module | `d889c7dfd4195e4cbd2c97be2975d9be36411eb4` |
+| SRC-CEA-SCADA-001 | Frontend application | `db52d1fe05db2732603a31c853d31b5428dee395` |
+| SRC-CEA-SCADA-001 | Frontend visual system component | `cfc6efafb81a5437388ff75e119fc1531411ed49` |
+| SRC-CEA-SCADA-001 | Container topology | `dcf52589d5e9dbec97b31844abea7ea50175b1c3` |
+| SRC-CEA-SCADA-001 | Nginx configuration | `3c2b6c695c16cd7327359b80f4c92d4b03afeeeb` |
+| SRC-CEA-SCADA-001 | Frontend package manifest | `751c259a232936ad87510bef31aab62156c597ca` |
+| SRC-CEA-SCADA-001 | Environment example template | `964bd1319f15d7ed4808d617ae8caae676d318a3` |
 
 ### CEA local server and knowledge catalog
 
