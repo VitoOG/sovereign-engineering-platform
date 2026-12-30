@@ -7,6 +7,7 @@ This directory contains canonical public profiles for independently scoped engin
 - [Golden Greens Crop — CEA / AgTech R&D](golden-greens/README.md) — applied CEA domain.
   - [Smart Greenhouse Controller](smart-greenhouse/README.md) — controller/backend child project.
   - [Deterministic Cyber-Physical Controller](deterministic-controller/README.md) — shared embedded/control capability.
+  - [SW_Station](sw-station/README.md) — bounded pH/EC measurement and liquid-dosing subsystem; firmware not verified.
   - [Golden Greens Spatial Product System](golden-greens-spatial-system/README.md) — separate public browser configurator for parametric product configuration and conceptual spatial visualization; not a control runtime or released CAD/CAE system.
 - [CAR-TWIN — Digital Twin Capture](car-twin/README.md) — capture, motion, camera, dataset, and reconstruction application.
 - [Industrial Runtime](industrial-runtime/README.md) — isolated event-driven runtime / simulation research.
@@ -18,10 +19,16 @@ This directory contains canonical public profiles for independently scoped engin
   - [ERICA Swarm](erica-swarm/README.md) — historical advisory/orchestration candidate; no separate task authority assumed.
   - [ERICA Model Routing](ai-model-routing/README.md) — task-to-model routing, model identity, specialist workers, and inference boundary.
   - [Knowledge Graph Navigator](knowledge-graph-navigator/README.md) — historical knowledge-navigation candidate.
+  - [Engineering Knowledge Hub](engineering-knowledge-hub/README.md) — public-source discovery and provenance UI; not the canonical Library store.
 - [Observatory](observatory/README.md) — observability architecture profile; no implementation claim.
 - [Sovereign Mesh](sovereign-mesh/README.md) — private-network architecture and tooling inventory.
 - [Portable ARM64 Engineering Workstation](arm64-workstation/README.md) — private device/tooling profile.
 - [Alpine Edge Node](alpine-edge-node/README.md) — Raspberry Pi / Alpine private infrastructure node.
+
+## Computational research and model engineering
+
+- [Algorithmic Seed Kernel](algorithmic-seed-kernel/README.md) — research into a minimal deterministic computational substrate; remote source implementation not present in the reviewed baseline.
+- [Seed NN](seed-neural-engine/README.md) — proposed neural model engineering component; RFC not implemented or ratified.
 
 ## Cross-cutting engineering and research
 
