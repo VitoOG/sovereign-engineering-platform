@@ -66,7 +66,7 @@ See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MOD
 1. Who is Viktors Simonenko?
 	Systems Integration Engineer focused on integrating physical and digital engineering domains.
 2. What systems are engineered?
-	Cyber-physical, edge, infrastructure, observability, security, and intelligence-enabled systems — with maturity classified per component; public repository artifacts are primarily CONCEPT/DESIGN.
+	Cyber-physical, edge, infrastructure, observability, security, and intelligence-enabled systems, with maturity classified per component. SEP architecture artifacts are primarily CONCEPT/DESIGN; a separately maintained public application has bounded IMPLEMENTATION/EXPERIMENT evidence.
 3. What is the architectural philosophy?
 	Deterministic control with evidence-driven evolution under explicit constraints.
 4. What is ERICAOS?
