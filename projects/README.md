@@ -41,6 +41,10 @@ This directory contains canonical public profiles for independently scoped engin
 
 - [Wishtoken](wishtoken/README.md) — separately scoped off-chain application prototype. Its private implementation does not make it an ERICA OS, SEP or blockchain subsystem.
 
+## Adjacent application prototypes
+
+- [Wishtoken](wishtoken/README.md) — separately scoped off-chain application prototype. Its private implementation does not make it an ERICA OS, SEP or blockchain subsystem.
+
 ## Cross-cutting engineering and research
 
 - [Security Engineering — DevSecOps / IT-OT](security-engineering/README.md) — security architecture, hardening, scoped assessment, and evidence practice.
