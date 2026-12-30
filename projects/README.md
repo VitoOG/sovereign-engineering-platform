@@ -7,6 +7,7 @@ This directory contains canonical public profiles for independently scoped engin
 - [Golden Greens Crop — CEA / AgTech R&D](golden-greens/README.md) — applied CEA domain.
   - [Smart Greenhouse Controller](smart-greenhouse/README.md) — controller/backend child project.
   - [Deterministic Cyber-Physical Controller](deterministic-controller/README.md) — shared embedded/control capability.
+  - [Golden Greens Spatial Product System](golden-greens-spatial-system/README.md) — separate public browser configurator for parametric product configuration and conceptual spatial visualization; not a control runtime or released CAD/CAE system.
 - [CAR-TWIN — Digital Twin Capture](car-twin/README.md) — capture, motion, camera, dataset, and reconstruction application.
 - [Industrial Runtime](industrial-runtime/README.md) — isolated event-driven runtime / simulation research.
 
