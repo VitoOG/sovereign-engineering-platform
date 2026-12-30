@@ -41,5 +41,3 @@ Unavailable sections use `NOT IMPLEMENTED` or `[UNRESOLVED_SPEC: Requires Hardwa
 | [CASE-011](CASE-011/README.md) | Golden Greens Spatial Product Configuration | [Spatial Product System](../projects/golden-greens-spatial-system/README.md) |
 | [CASE-012](CASE-012/README.md) | CEA Measurement and Liquid-Dosing Engineering Baseline | [SW_Station](../projects/sw-station/README.md) |
 | [CASE-013](CASE-013/README.md) | Wishtoken Off-Chain Application Bootstrap | [Wishtoken](../projects/wishtoken/README.md) |
-| [CASE-013](CASE-013/README.md) | Wishtoken Off-Chain Application Bootstrap | [Wishtoken](../projects/wishtoken/README.md) |
-| [CASE-012](CASE-012/README.md) | CEA Measurement and Liquid-Dosing Engineering Baseline | [SW_Station](../projects/sw-station/README.md) |
