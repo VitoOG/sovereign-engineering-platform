@@ -178,7 +178,6 @@ REQUIRED_FEATURES = {
     "navigation.tabs",
     "navigation.tabs.sticky",
     "navigation.sections",
-    "navigation.expand",
     "navigation.path",
 }
 FORBIDDEN_FEATURES = {"navigation.prune"}
@@ -248,7 +247,7 @@ def main() -> int:
     print(f"PASS: locked global navigation ({len(actual_nav)} top-level sections, {len(routes)} routes).")
     print("PASS: every repository-backed navigation route exists.")
     print("PASS: root contains only README.md as Markdown.")
-    print("PASS: expanded navigation tree; no pruning.")
+    print("PASS: active navigation path remains visible; groups stay collapsible and pruning is disabled.")
     return 0
 
 
