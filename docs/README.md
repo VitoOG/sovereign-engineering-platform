@@ -17,3 +17,5 @@ This directory contains foundations, engineering references, and repository gove
 - evidence
 - publication boundary policy
 - repository structure and document ownership
+- cross-repository source integration register
+- engineering method and evidence gates
