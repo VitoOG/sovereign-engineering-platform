@@ -178,8 +178,6 @@ theme:
   icon:
     repo: fontawesome/brands/github
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.sections
     - navigation.expand
     - navigation.indexes
@@ -207,6 +205,9 @@ theme:
 
 extra_css:
   - stylesheets/brand.css
+
+extra_javascript:
+  - javascripts/book-layout.js
 
 plugins:
   - search:

@@ -11,7 +11,8 @@ This page documents the repository-level utilities used to maintain and publish 
 | Utility | Responsibility |
 |---|---|
 | `tools/build_wiki_source.py` | Stages canonical repository documentation and explicitly allowlisted public sources into the ignored `.wiki-src/` directory. Resolves source commits, verifies Git blob hashes, normalizes internal links and generates the published Directory Tree. |
-| `tools/validate_navigation.py` | Validates the exact MkDocs navigation contract, required navigation features, local source routes and the root Markdown allowlist. |
+| `tools/validate_navigation.py` | Validates the exact MkDocs navigation contract, required navigation features, local source routes, reader assets and the root Markdown allowlist. |
+| `wiki-assets/brand.css` and `wiki-assets/book-layout.js` | Define the responsive three-column book reader: chapter navigation, current-chapter navigation and document reading area. The builder copies them into generated Pages assets. |
 
 ## Build sequence
 

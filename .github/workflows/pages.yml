@@ -43,6 +43,9 @@ jobs:
       - name: Validate fixed global navigation
         run: python tools/validate_navigation.py
 
+      - name: Validate book reader JavaScript
+        run: node --check wiki-assets/book-layout.js
+
       - name: Stage canonical and public source documentation
         env:
           GH_TOKEN: ${{ github.token }}
