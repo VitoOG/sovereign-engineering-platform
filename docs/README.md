@@ -39,3 +39,8 @@ The existence of a document, topic or declared directory does not establish an i
 - [System Modeling and Method Engineering](engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING.md)
 - [Measurement and Instrumentation Reference](../architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md)
 - [Context Profile and Tool Contract](../architecture/intelligence/CONTEXT_PROFILE_AND_TOOL_CONTRACT.md)
+
+
+## CEA Supervisory Applications
+
+- [CEA Multi-Loop SCADA Reference Implementation](../projects/cea-multi-loop-scada/README.md) — separate simulation-oriented supervisory application, source reviewed with security and hardware gaps recorded.
