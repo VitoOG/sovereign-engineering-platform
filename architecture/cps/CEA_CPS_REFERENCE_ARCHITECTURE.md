@@ -77,7 +77,7 @@ The observation path and command path are separate message classes. A telemetry 
 
 ## 6. Source-derived findings and corrective requirements
 
-The 2026-12-24 static source audit in `vitoldsvisvaldis-bit/formulas` found the following classes of defects in historical CEA generations:
+The 2026-12-24 static source audit in `SRC-CEA-ARCH-001` (private CEA/CPBS source archive) found the following classes of defects in historical CEA generations:
 
 | Source family | Static finding | SEP treatment |
 |---|---|---|
@@ -111,14 +111,14 @@ For liquid dosing, see the dedicated [Measurement and Dosing Contract](MEASUREME
 
 ## 9. Source provenance
 
-Reviewed source baselines (all private source repositories; derived architectural summary only):
+Reviewed source baselines (private source identities are represented by stable Source IDs; derived architectural summary only):
 
 | Source | Revision / artifact | Blob SHA |
 |---|---|---|
-| `vitoldsvisvaldis-bit/formulas` | `CEA/README.md` | `ffb3300c8a6e2f30b814a8e4c9e60e704907f888` |
-| `vitoldsvisvaldis-bit/formulas` | `CEA/RECONSTRUCTION_AUDIT_2026-12-24.md` | `820d241b24a06d577655c8a07bc34e26c644e295` |
-| `vitoldsvisvaldis-bit/formulas` | `CEA/REFACTORING_MAP_2026-12-24.md` | `0150335bbdc1b73b7ef024541748504efa34363f` |
-| `vitoldsvisvaldis-bit/SW_Station` | `docs/engineering/CEA_GREENHOUSE_CPS_SYSTEM_ARCHITECTURE_RU.md` | `85f5806c7119c9cca41bf0ec384f5e7ce246567b` |
-| `vitoldsvisvaldis-bit/SW_Station` | `docs/engineering/PROJECT_BASELINE_AND_DECISIONS.md` | `d44841737eaeb77a408cb6b71fadd6471357ecfc` |
+| `SRC-CEA-ARCH-001` (private CEA/CPBS source archive) | `CEA/README.md` | `ffb3300c8a6e2f30b814a8e4c9e60e704907f888` |
+| `SRC-CEA-ARCH-001` (private CEA/CPBS source archive) | `CEA/RECONSTRUCTION_AUDIT_2026-12-24.md` | `820d241b24a06d577655c8a07bc34e26c644e295` |
+| `SRC-CEA-ARCH-001` (private CEA/CPBS source archive) | `CEA/REFACTORING_MAP_2026-12-24.md` | `0150335bbdc1b73b7ef024541748504efa34363f` |
+| `SRC-CEA-MET-001` (private CEA measurement/dosing requirements) | `docs/engineering/CEA_GREENHOUSE_CPS_SYSTEM_ARCHITECTURE_RU.md` | `85f5806c7119c9cca41bf0ec384f5e7ce246567b` |
+| `SRC-CEA-MET-001` (private CEA measurement/dosing requirements) | `docs/engineering/PROJECT_BASELINE_AND_DECISIONS.md` | `d44841737eaeb77a408cb6b71fadd6471357ecfc` |
 
 The repository revision pins and additional artifacts are listed in [Source Integration Register](../../docs/SOURCE_INTEGRATION_REGISTER.md).
