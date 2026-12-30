@@ -148,9 +148,9 @@ Before implementation:
 
 ## 9. Provenance
 
-- AIKERNEL main `c34479f165d16f3a742fd9d8c199e427beb08cb9`
+- SRC-ASK-001 baseline `c34479f165d16f3a742fd9d8c199e427beb08cb9`
 - `docs/canon/UCKA-CANONICAL-MODEL-0.1.0.md`, blob `3c32067f243e8ba504ca2b88691846fd7b7b6747`
 - `README.md`, blob `eca7c55b65c8ba865b5c66f853399edf5c7b7a0f`
 - `docs/PROJECT-STATUS.md`, blob `9474db557f765bc8082a49b7caa1f57e1f6df015`
-- Seed NN main `6b23992e30ddfccf44fb9c438799e1636089d90d`
+- SRC-SEEDNN-001 baseline `6b23992e30ddfccf44fb9c438799e1636089d90d`
 - `docs/SEP-ARCHITECTURE-INTEGRATION.md`, reviewed at that commit; DRAFT / NOT RATIFIED.
