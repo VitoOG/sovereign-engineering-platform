@@ -116,6 +116,7 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-SEEDNN-001 | Provenance tests | `923e50533d2c1f5aedf4cc5cee2aa7b185e9fce9` |
 | SRC-SEEDNN-001 | CI workflow | `a81d1b7b5a1a5886c9fda597049f73e3f0ead9a2` |
 | SRC-SEEDNN-001 | Integration RFC v1.0.0-DRAFT | `6473129639f8507f16fddc715fde9c2ec82b51b6` |
+| SRC-SEEDNN-001 | Python package/build configuration | `217a085935e1a17976fdd204d4a501368f1daf17` |
 
 ### ERICAOS Engineering Intelligence CLI
 
@@ -138,6 +139,8 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-EEI-001 | Provider tests | `9842ad222c2abb1eab978117949780ce5139dd69` |
 | SRC-EEI-001 | CLI end-to-end test | `ecc9f2137be1219f1d91726fdac6ea8a862ec74e` |
 | SRC-EEI-001 | CI workflow | `b8c9df972ab8484d95b54394d5b514ef6d96fe3b` |
+| SRC-EEI-001 | Python package/build configuration | `36f646592f63e5864f6d0daa1e43565076d3b53e` |
+| SRC-EEI-001 | Makefile validation and operator targets | `6314bb5ef0c9b790fa83d00776fc52f77b3f94fb` |
 
 ### Computational / knowledge / model architecture
 

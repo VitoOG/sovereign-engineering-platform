@@ -8,6 +8,8 @@ Reviewed source revision: `c34479f165d16f3a742fd9d8c199e427beb08cb9`
 
 Version: 0.1.0
 
+Runtime: Python >=3.11; no runtime package dependencies. The project build backend requires setuptools >=68.
+
 ## Maturity Summary
 
 **CI-VERIFIED:** Reference CLI implementation present; target-environment acceptance remains open.
