@@ -14,3 +14,9 @@ Telemetry is emitted by every stage (see CPS_CONTROL_LOOP.md telemetry taxonomy)
 Safety rule:
 
 No uncontrolled LLM to GPIO/relay/dosing/pump path.
+
+
+## Measurement references
+
+- [Measurement and Dosing Contract](MEASUREMENT_AND_DOSING_CONTRACT.md) — bounded CEA measurement and pump-command requirements.
+- [Measurement and Instrumentation Reference](MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md) — raw/calibrated/estimated data, calibration semantics, validity, time, interference and physical feedback.

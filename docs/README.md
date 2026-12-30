@@ -32,3 +32,10 @@ The existence of a document, topic or declared directory does not establish an i
 ## Engineering Workflow Tooling
 
 - [ERICAOS Engineering Intelligence](../projects/ericaos-engineering-intelligence/README.md) — local task, plan, evidence and reporting CLI; CI-verified reference implementation.
+
+
+## System Modeling, Measurement and AI Context
+
+- [System Modeling and Method Engineering](engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING.md)
+- [Measurement and Instrumentation Reference](../architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md)
+- [Context Profile and Tool Contract](../architecture/intelligence/CONTEXT_PROFILE_AND_TOOL_CONTRACT.md)

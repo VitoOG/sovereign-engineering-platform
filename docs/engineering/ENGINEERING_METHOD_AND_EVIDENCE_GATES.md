@@ -10,6 +10,8 @@ An engineering method is a bounded decision procedure, not an essay or an unorde
 
 The quality objective is repeatable decisions with bounded risk, not document length, tool count, coverage claims or impressive-looking outputs.
 
+The detailed companion reference is [System Modeling and Method Engineering](SYSTEM_MODELING_AND_METHOD_ENGINEERING.md), which defines six system views, state/invariant modeling, path feasibility, simulation levels and consequential procedure-step contracts.
+
 ## 2. Required method record
 
 Every substantial method should identify:

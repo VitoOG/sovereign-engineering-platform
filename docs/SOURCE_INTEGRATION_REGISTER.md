@@ -32,7 +32,7 @@ Rules:
 | SRC-EEI-001 | Private engineering workflow CLI source | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | CLI, task engine, workspace store, policy/provider adapters, requirements, security/authority, operations, verification, unit/CLI E2E tests and CI. Exact main revision CI run `52275846318` passed: 19 package tests and 3 inventory utility tests on Python 3.12 | Integrated as a separate task/plan/evidence/report CLI profile. The package is CI-verified but target installation, provider interoperability, backup/restore, identity/security acceptance and real-world engineering validation remain open. No execution adapter or physical control exists. |
 | SRC-SEEDNN-001 | Private neural-model engineering archive | `6b23992e30ddfccf44fb9c438799e1636089d90d` | README, architecture/data/lifecycle contracts, Python contract/provenance/lifecycle package, unit tests, project configuration and CI. Exact main revision CI run `52262017182` passed: 22 tests on Python 3.11 and 22 on Python 3.12 | Integrated as implemented contract/provenance/lifecycle foundation plus separate neural-engine design. Training, neural numerical engine, inference service and registry remain unimplemented; SEP RFC remains PROPOSED / NOT RATIFIED. |
 | SRC-KNOW-001 | Private engineering knowledge discovery application | `a9d953d3c075c15569b618e7d2f2a2d8ef27fd11` | README: repository discovery, commit-pinned snapshots, provenance UI and current limitations | Integrated into knowledge-plane boundary. Not a complete private vault, semantic graph or full-text corpus engine. |
-| SRC-PROMPT-001 | Private AI operating-core/profile library | `e7e8c1d1335fb459c61c0f120ce983fc39af4fde` | README: proposed operating core, profile hierarchy, method/evidence/semantic/measurement standards | General method/evidence principles synthesized. Drafts are not promoted to canon and confer no runtime authority. |
+| SRC-PROMPT-001 | Private AI operating-core/profile and engineering method library | `e7e8c1d1335fb459c61c0f120ce983fc39af4fde` | README, profile hierarchy, system modeling, measurement/instrumentation, evidence engineering, AI/ML, semantic knowledge, prompt/skill engineering, method engineering and documentation-quality drafts reviewed at source-file level | Integrated independently authored SEP references for six-view system modeling, procedure/evidence gates, measurement validity, context composition and role/skill/tool boundaries. Upstream materials remain PROPOSED / NOT RATIFIED; no runtime permission or policy authority is inferred. |
 | SRC-METHOD-001 | Private systems/security research method handbook | `8c3c1f264088a5bbc0c53970652da2344a74da26` | Documentation Quality Standard, Evidence and Execution Ledger, Experimental Design and Statistical Validation, plus architecture map | Integrated general documentation-quality, evidence provenance, independent-oracle, control and experiment-design principles. Private target dossiers and operational research details excluded. |
 | SRC-SEC-001 | Private security research archive | `4b7f7b3a78fb3c85323bbeb4bdce88aa9dabb090` | README and source navigation excerpts | Separate security-research lineage; no target or finding content imported. |
 | SRC-SEC-002 | Private bounty research workbench | README blob `a874c72b77d65a49cbf5cffe77b0456439e476ae` | README and repository role | Separate private research workbench. Target, program, candidate, evidence and engagement details excluded. |
@@ -168,6 +168,27 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-METHOD-001 | Experimental Design and Statistical Validation | `8cad8d72170a923f6e54d8e7b5509bbca0e2cc7a` |
 | SRC-METHOD-001 | Method Quality and Assurance Standard | `3ac4723d0728382b075002f0be9009e9a3752715` |
 
+
+### Engineering method, system modeling and measurement profiles
+
+| Source ID | Artifact | Blob SHA |
+|---|---|---|
+| SRC-PROMPT-001 | Profile hierarchy and context composition | `7e776fc6c9c0e530d1e2aedde52105d302a92bed` |
+| SRC-PROMPT-001 | System modeling profile and six complementary views | `b24a4073824a5d538d68ffe19edfee5b1f8ec991` |
+| SRC-PROMPT-001 | Measurement and instrumentation profile | `706a220c7c52af4a5f9da4eae59fe1a0a6df924a` |
+| SRC-PROMPT-001 | Evidence engineering profile | `88ddd9bdb0dfbb94727d88934a0a96b9d7d4a132` |
+| SRC-PROMPT-001 | Prompt and skill engineering standard | `f73d93deff504e9d1f3b33c1b400dbeb3d41189c` |
+| SRC-PROMPT-001 | Method engineering standard | `762cbcc35521755bc18259033e11ca0a294b6e87` |
+| SRC-PROMPT-001 | Documentation quality standard | `3c163f4ad290c36633a54c71613560af926dc1ca` |
+| SRC-PROMPT-001 | AI/ML engineering profile | `290fa79fa2573f5fd2678fa21d40ce6b1e1efa4c` |
+| SRC-PROMPT-001 | Semantic knowledge modeling profile | `c7686caea54512ff6a94d7dfc3fb19cfd047a4f9` |
+| SEP | System Modeling and Method Engineering reference | `803137f791577259e7888288af0c0ef32edbcb3f` |
+| SEP | Measurement and Instrumentation reference | `46fd97ee78419d18380bae5581e9c2126a4dd300` |
+| SEP | Context Profile and Tool Contract | `60209af2bb47f81c6bae7cc9ae961d9ee58b8625` |
+
+The originating profiles and standards are draft materials. SEP publishes independently authored engineering references and preserves the original authority boundary.
+
+
 ## 4. Integrated SEP artifacts
 
 ### CEA / CPBS and physical control
@@ -193,6 +214,9 @@ The SEP repository itself is the destination and cross-project architecture auth
 
 ### Governance, methods and separate application profiles
 - [Engineering Method and Evidence Gates](engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
+- [System Modeling and Method Engineering](engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING.md)
+- [Measurement and Instrumentation Reference](../architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md)
+- [Context Profile and Tool Contract](../architecture/intelligence/CONTEXT_PROFILE_AND_TOOL_CONTRACT.md)
 - [Engineering Commercialization and Validation](engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md)
 - [Security Research Governance](../architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
 - [Wishtoken profile](../projects/wishtoken/README.md)
