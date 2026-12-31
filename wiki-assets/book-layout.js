@@ -141,21 +141,17 @@
     });
     chapters.body.appendChild(chapterList);
 
-    const section = createPanel("sep-book-section", "In this chapter");
-    const selectedTitle = itemLabel(selectedRoot);
-    const context = document.createElement("div");
-    context.className = "sep-book-context";
-    context.textContent = selectedTitle || "Current chapter";
-    section.body.appendChild(context);
-
     const selectedChildren = childList(selectedRoot);
-    if (selectedChildren && selectedChildren.children.length) {
+    const hasSectionNav = Boolean(selectedChildren && selectedChildren.children.length);
+    let section = null;
+
+    if (hasSectionNav) {
+      section = createPanel("sep-book-section", "In this chapter");
+      const context = document.createElement("div");
+      context.className = "sep-book-context";
+      context.textContent = itemLabel(selectedRoot) || "Current chapter";
+      section.body.appendChild(context);
       section.body.appendChild(renderTree(selectedChildren));
-    } else {
-      const empty = document.createElement("p");
-      empty.className = "sep-book-empty";
-      empty.textContent = "This chapter has no additional pages.";
-      section.body.appendChild(empty);
     }
 
     const reader = document.createElement("section");
@@ -163,15 +159,20 @@
     reader.setAttribute("aria-label", "Document");
     reader.appendChild(content);
 
-    // Keep both navigation rails together on the left; the document owns the remaining width.
-    book.append(chapters.panel, section.panel, reader);
+    // Show the second navigation rail only when the selected chapter has child pages.
+    if (hasSectionNav) {
+      book.classList.add("has-section-nav");
+      book.append(chapters.panel, section.panel, reader);
+    } else {
+      book.append(chapters.panel, reader);
+    }
     mainInner.prepend(book);
     primary.hidden = true;
     if (secondary) secondary.hidden = true;
     const tabs = document.querySelector(".md-tabs");
     if (tabs) tabs.hidden = true;
 
-    const panels = [chapters.panel, section.panel];
+    const panels = hasSectionNav ? [chapters.panel, section.panel] : [chapters.panel];
     const mobile = window.matchMedia("(max-width: 64em)");
     const syncPanelState = () => panels.forEach((panel) => { panel.open = !mobile.matches; });
     syncPanelState();
