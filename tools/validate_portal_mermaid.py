@@ -45,13 +45,13 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
     if 'layout: "dagre"' not in layout or 'look: "classic"' not in layout:
         raise RuntimeError("Mermaid must explicitly use the classic Dagre layout and classic look to preserve the original SEP graph geometry.")
-    if "rankSpacing: 10" not in layout or "nodeSpacing: 8" not in layout or "diagramPadding: 4" not in layout:
+    if "rankSpacing: 16" not in layout or "nodeSpacing: 12" not in layout or "diagramPadding: 8" not in layout:
         raise RuntimeError("Mermaid node/rank spacing and diagram padding must remain compact.")
     if "flowchart: {" not in layout or "useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true }" not in layout:
         raise RuntimeError("Mermaid diagrams must scale to the document column instead of forcing intrinsic page width.")
     if 'theme: "base"' not in layout or 'lineColor: "#c5df9d"' not in layout:
         raise RuntimeError("Mermaid must use the explicit high-contrast documentation palette.")
-    if 'fontSize: "18px"' not in layout or "wrappingWidth: 132" not in layout or "minNodeWidth: 92" not in layout:
+    if 'fontSize: "18px"' not in layout or "wrappingWidth: 180" not in layout or "minNodeWidth: 180" not in layout:
         raise RuntimeError("Mermaid nodes must keep readable labels without excessive minimum width.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
@@ -61,10 +61,14 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid diagrams must not add a redundant full-width caption shell.")
     if 'svgElement.removeAttribute("height")' not in layout or 'svgElement.removeAttribute("width")' not in layout:
         raise RuntimeError("Mermaid SVG must not retain forced width/height attributes.")
+    if 'source.includes("%% SEP_DIAGRAM_NATURAL_SIZE")' not in layout:
+        raise RuntimeError("Canonical Mermaid diagrams must opt into intrinsic sizing.")
+    if 'naturalWidth + "px"' not in layout or 'naturalHeight + "px"' not in layout or 'canvas.dataset.sizing = "intrinsic"' not in layout:
+        raise RuntimeError("Intrinsic Mermaid diagrams must use their exact viewBox dimensions.")
+    if 'viewBoxWidth > 720 || viewBoxHeight > 1400' not in layout:
+        raise RuntimeError("Intrinsic Mermaid diagrams must reject oversized geometry instead of rendering microscopic labels.")
     if 'svgElement.style.setProperty("width", "100%", "important")' not in layout or 'svgElement.style.setProperty("max-width", "100%", "important")' not in layout:
-        raise RuntimeError("Mermaid SVG must fit the available document column while preserving its viewBox aspect ratio.")
-    if "--diagram-natural-width" in layout or "max(100%, var(--diagram-natural-width))" in layout:
-        raise RuntimeError("Mermaid SVG must not force natural-width overflow.")
+        raise RuntimeError("Responsive Mermaid diagrams must still fit the document column.")
     if 'canvas.dataset.orientation =' in layout:
         raise RuntimeError("Diagram orientation must not force a fixed card aspect ratio.")
     card_rule = re.search(r"\.diagram-card\s*\{([^}]*)\}", styles)
@@ -99,12 +103,33 @@ def validate() -> tuple[int, int]:
         diagrams = re.findall(r"```mermaid\s*([\s\S]*?)```", source)
         if len(diagrams) < 2:
             raise RuntimeError(f"Canonical architecture diagrams are missing: {canonical_doc.relative_to(ROOT)}")
-        for index, expected_directions in ((0, 4), (1, 3)):
-            diagram_lines = diagrams[index].strip().splitlines()
-            if not diagram_lines or diagram_lines[0].strip() != "flowchart TB":
-                raise RuntimeError(f"Canonical diagram {index + 1} must use a vertical group layout: {canonical_doc.relative_to(ROOT)}")
-            if sum(line.strip() == "direction LR" for line in diagram_lines) != expected_directions:
-                raise RuntimeError(f"Canonical diagram {index + 1} must use compact horizontal stages: {canonical_doc.relative_to(ROOT)}")
+        for index in (0, 1):
+            diagram = diagrams[index].strip()
+            diagram_lines = diagram.splitlines()
+            if not diagram_lines or diagram_lines[0].strip() != "%% SEP_DIAGRAM_NATURAL_SIZE":
+                raise RuntimeError(f"Canonical diagram {index + 1} must opt into intrinsic SVG sizing: {canonical_doc.relative_to(ROOT)}")
+            if len(diagram_lines) < 3 or diagram_lines[1].strip() != "flowchart TB":
+                raise RuntimeError(f"Canonical diagram {index + 1} must use a simple top-to-bottom flow: {canonical_doc.relative_to(ROOT)}")
+            if "subgraph " in diagram:
+                raise RuntimeError(f"Canonical diagram {index + 1} must not use nested subgraphs that inflate Dagre geometry: {canonical_doc.relative_to(ROOT)}")
+        is_ru = "translations" in canonical_doc.parts
+        physical_loop = diagrams[0]
+        required_loop_nodes = (
+            ("ФИЗИЧЕСКИЙ МИР", "ДАТЧИКИ", "СБОР ДАННЫХ", "ВАЛИДАЦИЯ", "ОЦЕНКА СОСТОЯНИЯ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ", "ВОЗДЕЙСТВИЕ")
+            if is_ru else
+            ("PHYSICAL WORLD", "SENSORS", "ACQUISITION", "VALIDATION", "STATE ESTIMATION", "DETERMINISTIC CONTROL", "ACTUATION")
+        )
+        feedback_label = "физическая обратная связь" if is_ru else "physical feedback"
+        if not all(node in physical_loop for node in required_loop_nodes) or feedback_label not in physical_loop.lower():
+            raise RuntimeError(f"Canonical physical loop lost a required stage or feedback edge: {canonical_doc.relative_to(ROOT)}")
+        advisory_path = diagrams[1]
+        required_advisory_nodes = (
+            ("OBSERVATORY", "ЛОКАЛЬНЫЙ ИИ", "ИНЖЕНЕРНОЕ РЕШЕНИЕ", "ПРОВЕРКА ПОЛИТИКИ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ")
+            if is_ru else
+            ("OBSERVATORY", "LOCAL AI", "ENGINEERING DECISION", "POLICY VALIDATION", "DETERMINISTIC CONTROL")
+        )
+        if not all(node in advisory_path for node in required_advisory_nodes):
+            raise RuntimeError(f"Canonical telemetry/advisory path lost a required stage: {canonical_doc.relative_to(ROOT)}")
 
     pages = sorted(DIST.rglob("*.html"))
     total = 0
