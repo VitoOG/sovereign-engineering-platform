@@ -55,6 +55,8 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid diagram cards must not use a separate internal expand/scroll mode.")
     if 'canvas.dataset.orientation =' not in layout or 'viewBoxWidth / viewBoxHeight' not in layout:
         raise RuntimeError("Mermaid cards must classify the rendered SVG as portrait or landscape.")
+    if 'split(" ").filter(Boolean).map(Number)' not in layout:
+        raise RuntimeError("Mermaid viewBox dimensions must be parsed into numeric width and height values.")
     if 'svgElement.setAttribute("width", "100%")' not in layout or 'svgElement.setAttribute("height", "100%")' not in layout:
         raise RuntimeError("Mermaid SVG must fill the card viewport rather than determine the card height.")
     if 'setAttribute("preserveAspectRatio", "xMidYMid meet")' not in layout:
