@@ -143,39 +143,40 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: "strict",
-            theme: "dark",
+            theme: "base",
             look: "classic",
             // Mermaid v12 defaults to ELK; pin classic Dagre to preserve the original SEP geometry.
             layout: "dagre",
-            nodeSpacing: 14,
-            rankSpacing: 14,
-            diagramPadding: 6,
+            nodeSpacing: 18,
+            rankSpacing: 20,
+            diagramPadding: 10,
             themeVariables: {
-              background: "#0c0f0b",
-              primaryColor: "#1e261c",
-              primaryBorderColor: "#536448",
-              primaryTextColor: "#edf0e8",
-              lineColor: "#b9d58e",
-              secondaryColor: "#151a14",
-              tertiaryColor: "#10130f",
-              mainBkg: "#1e261c",
-              nodeBorder: "#71885d",
-              clusterBkg: "#151a14",
-              clusterBorder: "#536448",
-              edgeLabelBackground: "#151a14",
+              background: "#0d100c",
+              primaryColor: "#253321",
+              primaryBorderColor: "#91ad72",
+              primaryTextColor: "#f0f4e9",
+              lineColor: "#c5df9d",
+              secondaryColor: "#1c281d",
+              tertiaryColor: "#151e15",
+              textColor: "#edf2e8",
+              mainBkg: "#253321",
+              nodeBorder: "#91ad72",
+              clusterBkg: "#172117",
+              clusterBorder: "#86a66c",
+              edgeLabelBackground: "#11180f",
               fontFamily: "Manrope, sans-serif",
               fontSize: "16px"
             },
             flowchart: {
-              useMaxWidth: true,
+              useMaxWidth: false,
               htmlLabels: false,
-              nodeSpacing: 14,
-              rankSpacing: 14,
-              diagramPadding: 6,
-              wrappingWidth: 140,
+              nodeSpacing: 18,
+              rankSpacing: 20,
+              diagramPadding: 10,
+              wrappingWidth: 150,
               curve: "linear"
             },
-            sequence: { useMaxWidth: true }
+            sequence: { useMaxWidth: false }
           });
 
           for (let index = 0; index < candidates.length; index += 1) {
@@ -219,20 +220,26 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
                 throw new Error("Mermaid returned an SVG without a usable viewBox.");
               }
               svgElement.setAttribute("role", "img");
-              svgElement.setAttribute("preserveAspectRatio", "xMidYMid meet");
+              svgElement.setAttribute("preserveAspectRatio", "xMinYMin meet");
               svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
 
-              // Let the document column define the SVG width. Its height must
-              // follow the viewBox ratio; forcing width and height together makes
-              // tall diagrams shrink into a tiny centered graphic.
-              svgElement.setAttribute("preserveAspectRatio", "xMidYMid meet");
-              svgElement.setAttribute("width", "100%");
+              // Mermaid viewBox units represent the renderer's intended geometry.
+              // Never squeeze that geometry into the reader column: keep its natural
+              // width and let the canvas provide horizontal scrolling when required.
+              const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(/\\s+/).filter(Boolean).map(Number);
+              const viewBoxWidth = viewBox[2];
+              const viewBoxHeight = viewBox[3];
+              if (!Number.isFinite(viewBoxWidth) || !Number.isFinite(viewBoxHeight) || viewBoxWidth <= 0 || viewBoxHeight <= 0) {
+                throw new Error("Mermaid returned an invalid SVG viewBox.");
+              }
+              svgElement.removeAttribute("width");
               svgElement.removeAttribute("height");
-              svgElement.style.removeProperty("display");
-              svgElement.style.removeProperty("width");
-              svgElement.style.removeProperty("height");
-              svgElement.style.removeProperty("max-width");
-              svgElement.style.removeProperty("max-height");
+              canvas.style.setProperty("--diagram-natural-width", Math.ceil(viewBoxWidth) + "px");
+              svgElement.style.setProperty("display", "block", "important");
+              svgElement.style.setProperty("width", "max(100%, var(--diagram-natural-width))", "important");
+              svgElement.style.setProperty("height", "auto", "important");
+              svgElement.style.setProperty("max-width", "none", "important");
+              svgElement.style.setProperty("max-height", "none", "important");
               if (bindFunctions) bindFunctions(canvas);
               loading.remove();
               canvas.dataset.renderState = "rendered";
