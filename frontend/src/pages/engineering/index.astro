@@ -1,5 +1,6 @@
 ---
 import PortalLayout from "../../layouts/PortalLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const groups = [
   {
     number: "01",
@@ -94,7 +95,7 @@ const groups = [
         <h2>{group.title}</h2>
         <p>{group.description}</p>
         <ul>
-          {group.links.map(([label, href]) => <li><a href={href}>{label}<span aria-hidden="true">↗</span></a></li>)}
+          {group.links.map(([label, href]) => <li><a href={base + href}>{label}<span aria-hidden="true">↗</span></a></li>)}
         </ul>
       </article>
     ))}

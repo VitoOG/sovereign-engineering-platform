@@ -1,16 +1,17 @@
 ---
 import PortalLayout from "../../../layouts/PortalLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const groups = [
   {
     number: "01",
     title: "Доказательства и утверждения",
     description: "Политика доказательств, происхождение источников, записи проверок и границы публикации security research.",
     links: [
-      ["Политика доказательств", "/sovereign-engineering-platform/docs/evidence/"],
-      ["Артефакты доказательств", "/sovereign-engineering-platform/evidence/"],
-      ["Модель доказательств", "/sovereign-engineering-platform/architecture/evidence/EVIDENCE_MODEL/"],
-      ["Прослеживаемость", "/sovereign-engineering-platform/architecture/TRACEABILITY/"],
-      ["Портфолио security research", "/sovereign-engineering-platform/docs/SECURITY_RESEARCH_PORTFOLIO/"],
+      ["Политика доказательств", "/docs/evidence/"],
+      ["Артефакты доказательств", "/evidence/"],
+      ["Модель доказательств", "/architecture/evidence/EVIDENCE_MODEL/"],
+      ["Прослеживаемость", "/architecture/TRACEABILITY/"],
+      ["Портфолио security research", "/docs/SECURITY_RESEARCH_PORTFOLIO/"],
     ],
   },
   {
@@ -18,9 +19,9 @@ const groups = [
     title: "Эксперименты и измерения",
     description: "Экспериментальные записи, измерительные материалы и тестовые артефакты.",
     links: [
-      ["Эксперименты", "/sovereign-engineering-platform/experiments/"],
-      ["Измерения", "/sovereign-engineering-platform/measurements/"],
-      ["Тестовые материалы", "/sovereign-engineering-platform/tests/"],
+      ["Эксперименты", "/experiments/"],
+      ["Измерения", "/measurements/"],
+      ["Тестовые материалы", "/tests/"],
     ],
   },
   {
@@ -28,8 +29,8 @@ const groups = [
     title: "Протоколы и схемы",
     description: "Машиночитаемые контракты, описания протоколов и реестр схем.",
     links: [
-      ["Протоколы", "/sovereign-engineering-platform/protocols/"],
-      ["Схемы", "/sovereign-engineering-platform/schemas/"],
+      ["Протоколы", "/protocols/"],
+      ["Схемы", "/schemas/"],
     ],
   },
   {
@@ -37,11 +38,11 @@ const groups = [
     title: "Инженерные методики",
     description: "Методические этапы, ввод в эксплуатацию, системное моделирование, детерминированное управление и валидация.",
     links: [
-      ["Инженерный метод и evidence gates", "/sovereign-engineering-platform/docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES/"],
-      ["Пусконаладка CEA-пилота", "/sovereign-engineering-platform/docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING/"],
-      ["Системное моделирование", "/sovereign-engineering-platform/docs/engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING/"],
-      ["Детерминированное управление", "/sovereign-engineering-platform/docs/engineering/DETERMINISTIC_CONTROL/"],
-      ["Коммерциализация и валидация", "/sovereign-engineering-platform/docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION/"],
+      ["Инженерный метод и evidence gates", "/docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES/"],
+      ["Пусконаладка CEA-пилота", "/docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING/"],
+      ["Системное моделирование", "/docs/engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING/"],
+      ["Детерминированное управление", "/docs/engineering/DETERMINISTIC_CONTROL/"],
+      ["Коммерциализация и валидация", "/docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION/"],
     ],
   },
   {
@@ -49,12 +50,12 @@ const groups = [
     title: "Управление и публикация",
     description: "Границы публичной публикации, управление репозиторием и контроль интеграции источников.",
     links: [
-      ["Обзор governance", "/sovereign-engineering-platform/docs/governance/"],
-      ["Карта документации", "/sovereign-engineering-platform/docs/"],
-      ["Структура репозитория", "/sovereign-engineering-platform/docs/REPOSITORY_STRUCTURE/"],
-      ["Граница публикации", "/sovereign-engineering-platform/docs/PUBLICATION_BOUNDARY/"],
-      ["Реестр интеграции источников", "/sovereign-engineering-platform/docs/SOURCE_INTEGRATION_REGISTER/"],
-      ["Контракт метаданных", "/sovereign-engineering-platform/docs/governance/DOCUMENT_METADATA_CONTRACT/"],
+      ["Обзор governance", "/docs/governance/"],
+      ["Карта документации", "/docs/"],
+      ["Структура репозитория", "/docs/REPOSITORY_STRUCTURE/"],
+      ["Граница публикации", "/docs/PUBLICATION_BOUNDARY/"],
+      ["Реестр интеграции источников", "/docs/SOURCE_INTEGRATION_REGISTER/"],
+      ["Контракт метаданных", "/docs/governance/DOCUMENT_METADATA_CONTRACT/"],
     ],
   },
   {
@@ -62,9 +63,9 @@ const groups = [
     title: "Инструменты",
     description: "Скрипты репозитория, инструменты валидации и воспроизводимая инженерная поддержка.",
     links: [
-      ["Скрипты", "/sovereign-engineering-platform/scripts/"],
-      ["Инструменты репозитория", "/sovereign-engineering-platform/docs/governance/REPOSITORY_TOOLING/"],
-      ["Обзор SEP", "/sovereign-engineering-platform/sep-overview/"],
+      ["Скрипты", "/scripts/"],
+      ["Инструменты репозитория", "/docs/governance/REPOSITORY_TOOLING/"],
+      ["Обзор SEP", "/sep-overview/"],
     ],
   },
 ];
@@ -94,7 +95,7 @@ const groups = [
         <h2>{group.title}</h2>
         <p>{group.description}</p>
         <ul>
-          {group.links.map(([label, href]) => <li><a href={href}>{label}<span aria-hidden="true">↗</span></a></li>)}
+          {group.links.map(([label, href]) => <li><a href={base + href}>{label}<span aria-hidden="true">↗</span></a></li>)}
         </ul>
       </article>
     ))}

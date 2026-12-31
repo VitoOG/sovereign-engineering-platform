@@ -11,6 +11,7 @@ on:
       - "tools/validate_portal_routes.py"
       - "mkdocs.yml"
       - "tests/test_portal_content_staging.py"
+      - "tests/test_portal_route_validation.py"
       - "wiki-sources.json"
       - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
       - ".github/workflows/portal-preview.yml"
