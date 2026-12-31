@@ -51,7 +51,7 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid diagrams must preserve their intrinsic geometry instead of scaling down.")
     if 'theme: "base"' not in layout or 'lineColor: "#c5df9d"' not in layout:
         raise RuntimeError("Mermaid must use the explicit high-contrast documentation palette.")
-    if 'fontSize: "16px"' not in layout or "wrappingWidth: 140" not in layout:
+    if 'fontSize: "16px"' not in layout or "wrappingWidth: 150" not in layout:
         raise RuntimeError("Mermaid node labels must use the readable 16px profile with a compact wrapping width.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
