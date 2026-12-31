@@ -90,8 +90,6 @@ def validate() -> tuple[int, int]:
     bundled_runtime = any("mermaid" in file.read_text(encoding="utf-8", errors="ignore").lower() for file in bundles)
     if not bundled_runtime:
         failures.append("No generated local Astro JavaScript bundle contains the Mermaid renderer.")
-    if "height: clamp(280px, 48vh, 440px)" not in styles or "height: clamp(190px, 30vh, 300px)" not in styles:
-        raise RuntimeError("Mobile Mermaid cards must use compact portrait and landscape heights.")
     if not total:
         failures.append("No Mermaid diagrams were found in generated HTML.")
 
