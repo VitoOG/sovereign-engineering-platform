@@ -168,7 +168,7 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               fontSize: "16px"
             },
             flowchart: {
-              useMaxWidth: false,
+              useMaxWidth: true,
               htmlLabels: false,
               nodeSpacing: 8,
               rankSpacing: 10,
@@ -220,9 +220,9 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               svgElement.setAttribute("preserveAspectRatio", "xMinYMin meet");
               svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
 
-              // Mermaid viewBox units represent the renderer's intended geometry.
-              // Never squeeze that geometry into the reader column: keep its natural
-              // width and let the canvas provide horizontal scrolling when required.
+              // Fit the complete diagram to the document column. The SVG viewBox
+              // preserves the aspect ratio while CSS prevents the graph from widening
+              // the page beyond the available reading area.
               const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(/\s+/).filter(Boolean).map(Number);
               const viewBoxWidth = viewBox[2];
               const viewBoxHeight = viewBox[3];
@@ -231,11 +231,10 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               }
               svgElement.removeAttribute("width");
               svgElement.removeAttribute("height");
-              canvas.style.setProperty("--diagram-natural-width", Math.ceil(viewBoxWidth) + "px");
               svgElement.style.setProperty("display", "block", "important");
-              svgElement.style.setProperty("width", "max(100%, var(--diagram-natural-width))", "important");
+              svgElement.style.setProperty("width", "100%", "important");
               svgElement.style.setProperty("height", "auto", "important");
-              svgElement.style.setProperty("max-width", "none", "important");
+              svgElement.style.setProperty("max-width", "100%", "important");
               svgElement.style.setProperty("max-height", "none", "important");
               if (bindFunctions) bindFunctions(canvas);
               loading.remove();
