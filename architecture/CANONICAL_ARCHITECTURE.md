@@ -26,7 +26,7 @@ flowchart TB
     VA --> SE[STATE ESTIMATION]
     SE --> DC[DETERMINISTIC CONTROL]
     DC --> AC[ACTUATION]
-    AC -->|physical feedback| PW
+    AC --> PW
 ```
 
 Telemetry is emitted independently by Sensors, Acquisition, Validation, State Estimation, Deterministic Control and Actuation, then aggregated by the Observatory. Local AI is advisory: engineering decisions pass policy validation before an approved request reaches Deterministic Control. The detailed telemetry taxonomy and authority boundary remain defined in [CPS Control Loop](cps/CPS_CONTROL_LOOP.md) and [AI Authority Contract](security/AI_AUTHORITY_CONTRACT.md).

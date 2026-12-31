@@ -178,9 +178,9 @@ def validate() -> tuple[int, int]:
             if is_ru else
             ("PHYSICAL WORLD", "SENSORS", "ACQUISITION", "VALIDATION", "STATE ESTIMATION", "DETERMINISTIC CONTROL", "ACTUATION")
         )
-        feedback_label = "физическая обратная связь" if is_ru else "physical feedback"
-        if not all(node in physical_loop for node in required_loop_nodes) or feedback_label not in physical_loop.lower():
-            raise RuntimeError(f"Canonical physical loop lost a required stage or feedback edge: {canonical_doc.relative_to(ROOT)}")
+        feedback_edge = "AC --> PW"
+        if not all(node in physical_loop for node in required_loop_nodes) or feedback_edge not in physical_loop:
+            raise RuntimeError(f"Canonical physical loop lost a required stage or closed feedback edge: {canonical_doc.relative_to(ROOT)}")
         advisory_path = diagrams[1]
         required_advisory_nodes = (
             ("OBSERVATORY", "ЛОКАЛЬНЫЙ ИИ", "ИНЖЕНЕРНОЕ РЕШЕНИЕ", "ПРОВЕРКА ПОЛИТИКИ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ")
