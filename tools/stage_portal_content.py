@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / ".wiki-src"
 FRONTEND = ROOT / "frontend"
 DOCS_OUT = FRONTEND / "src" / "content" / "docs"
+RU_DOCS_OUT = FRONTEND / "src" / "content" / "ru"
+TRANSLATIONS_ROOT = ROOT / "translations" / "ru"
 ASSETS_OUT = FRONTEND / "public" / "assets"
 MANIFEST_OUT = FRONTEND / "src" / "data" / "portal-source-manifest.json"
 BUILDER_MANIFEST = STAGE / "_provenance" / "external-sources.json"
@@ -91,8 +93,10 @@ def exact_field(text: str, field: str) -> str | None:
     match = re.search(rf"(?mi)^\s*{re.escape(field)}\s*:\s*(.*?)\s*$", text[:6000])
     return match.group(1).strip() if match else None
 
-def route_url(route: str, base_path: str) -> str:
-    return base_path + (f"/{route}/" if route else "/")
+def route_url(route: str, base_path: str, locale: str = "en") -> str:
+    locale_prefix = "/ru" if locale == "ru" else ""
+    route_path = f"/{route}/" if route else "/"
+    return base_path + locale_prefix + route_path
 
 def resolve_relative_target(current_path: str, target_path: str, available_files: set[str], available_dirs: set[str]) -> str | None:
     if not target_path:
@@ -115,7 +119,7 @@ def resolve_relative_target(current_path: str, target_path: str, available_files
                 return candidate
     return None
 
-def rewrite_link_target(target: str, current_path: str, available_files: set[str], available_dirs: set[str], base_path: str) -> str:
+def rewrite_link_target(target: str, current_path: str, available_files: set[str], available_dirs: set[str], base_path: str, locale: str = "en") -> str:
     parsed = urlsplit(target)
     if parsed.scheme.casefold() in DANGEROUS_SCHEME:
         return "#"
@@ -125,7 +129,7 @@ def rewrite_link_target(target: str, current_path: str, available_files: set[str
     if resolved is None:
         return target
     if resolved.casefold().endswith(".md"):
-        new_path = route_url(document_route(resolved), base_path)
+        new_path = route_url(document_route(resolved), base_path, locale)
     else:
         new_path = base_path + "/assets/" + quote(resolved, safe="/-._~()")
     return urlunsplit(("", "", new_path, parsed.query, parsed.fragment))
@@ -138,7 +142,7 @@ def sanitize_non_code_html(line: str) -> str:
     line = DANGEROUS_HTML_URL.sub(lambda m: f'{m.group(1)}="#"', line)
     return line
 
-def rewrite_markdown(text: str, current_path: str, available_files: set[str], available_dirs: set[str], base_path: str) -> tuple[str, int]:
+def rewrite_markdown(text: str, current_path: str, available_files: set[str], available_dirs: set[str], base_path: str, locale: str = "en") -> tuple[str, int]:
     output: list[str] = []
     fenced, fence_char, fence_len = False, "", 0
     unsafe_block: str | None = None
@@ -187,7 +191,7 @@ def rewrite_markdown(text: str, current_path: str, available_files: set[str], av
             bits = raw.split(None, 1)
             target = bits[0]
             suffix = " " + bits[1] if len(bits) > 1 else ""
-            new_target = rewrite_link_target(target, current_path, available_files, available_dirs, base_path)
+            new_target = rewrite_link_target(target, current_path, available_files, available_dirs, base_path, locale)
             if new_target != target:
                 rewritten += 1
             return f"{match.group(1)}[{match.group(2)}]({new_target}{suffix})"
@@ -262,8 +266,10 @@ def main() -> int:
         route_owners[route] = relative
 
     safe_remove_tree(DOCS_OUT, FRONTEND / "src" / "content")
+    safe_remove_tree(RU_DOCS_OUT, FRONTEND / "src" / "content")
     safe_remove_tree(ASSETS_OUT, FRONTEND / "public")
     DOCS_OUT.mkdir(parents=True, exist_ok=True)
+    RU_DOCS_OUT.mkdir(parents=True, exist_ok=True)
     ASSETS_OUT.mkdir(parents=True, exist_ok=True)
 
     copied_assets = 0
@@ -351,19 +357,78 @@ def main() -> int:
             "translation_status": "not-assessed",
         }
 
+    translation_records: dict[str, dict] = {}
+    translation_orphans: list[str] = []
+    translation_routes: dict[str, str] = {}
+    translation_files = sorted(TRANSLATIONS_ROOT.rglob("*.md")) if TRANSLATIONS_ROOT.is_dir() else []
+
+    for source in translation_files:
+        relative = source.relative_to(TRANSLATIONS_ROOT).as_posix()
+        canonical = STAGE / PurePosixPath(relative)
+        if not canonical.is_file():
+            translation_orphans.append(relative)
+            continue
+        entry_id = collection_id(relative)
+        if entry_id not in documents:
+            translation_orphans.append(relative)
+            continue
+        if entry_id in translation_records:
+            raise RuntimeError(f"Duplicate Russian translation identity: {entry_id}")
+        route = document_route(relative)
+        if route in translation_routes:
+            raise RuntimeError(f"Russian translation route collision: {route}: {translation_routes[route]} vs {relative}")
+        translation_routes[route] = relative
+
+        original_text = source.read_text(encoding="utf-8")
+        transformed, count = rewrite_markdown(
+            original_text, relative, available_files, available_dirs, base_path, locale="ru"
+        )
+        rewritten_links += count
+        destination = RU_DOCS_OUT / PurePosixPath(relative)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(transformed, encoding="utf-8")
+
+        documents[entry_id]["translation_status"] = "translated-reviewed"
+        translation_records[entry_id] = {
+            "document_id": entry_id,
+            "locale": "ru",
+            "status": "translated-reviewed",
+            "path": relative,
+            "blob_sha": git_blob_sha(source.read_bytes()),
+            "title": markdown_title(original_text, entry_id),
+            "source_revision": revision,
+        }
+
+    if translation_orphans:
+        details = "\\n".join(f"  - {item}" for item in translation_orphans)
+        raise RuntimeError("Russian translations without a canonical source document:\\n" + details)
+
+    translated_count = len(translation_records)
+    total_documents = len(documents)
+    translation_coverage = round((translated_count / total_documents * 100), 2) if total_documents else 0
+    for entry_id, record in documents.items():
+        if record["translation_status"] != "translated-reviewed":
+            record["translation_status"] = "fallback"
+
     manifest = {
-        "schema_version": "1.0", "build_revision": revision, "base_path": base_path,
+        "schema_version": "1.1", "build_revision": revision, "base_path": base_path,
         "documents_total": len(documents), "registered_documents": registered_count,
         "path_derived_documents": len(documents) - registered_count,
         "external_snapshot_documents": external_count, "assets_total": copied_assets,
-        "rewritten_internal_links": rewritten_links, "documents": documents,
+        "rewritten_internal_links": rewritten_links,
+        "translation_total": translated_count,
+        "translation_fallback_total": total_documents - translated_count,
+        "translation_coverage_percent": translation_coverage,
+        "translations": translation_records,
+        "documents": documents,
     }
     MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"Portal content staged: {len(documents)} Markdown documents, {copied_assets} assets, "
         f"{rewritten_links} links normalized; {registered_count} registered IDs, "
-        f"{len(documents)-registered_count} path-derived identities; {external_count} external source records."
+        f"{len(documents)-registered_count} path-derived identities; {external_count} external source records; "
+        f"{translated_count}/{total_documents} Russian translations ({translation_coverage}% coverage)."
     )
     return 0
 
