@@ -43,16 +43,32 @@ def validate() -> tuple[int, int]:
     styles = STYLES.read_text(encoding="utf-8")
     if 'import mermaid from "mermaid"' not in layout or "mermaid.render(" not in layout:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
-    if "flowchart: { useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true" not in layout:
-        raise RuntimeError("Mermaid layout must enable responsive diagram sizing.")
+    if "flowchart: { useMaxWidth: false" not in layout or "sequence: { useMaxWidth: false" not in layout:
+        raise RuntimeError("Mermaid must retain intrinsic SVG dimensions for internal scrolling.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
+    if 'className = "diagram-expand"' not in layout or 'figure.classList.toggle("is-expanded")' not in layout:
+        raise RuntimeError("Mermaid diagrams must provide an explicit expand/collapse control.")
+    canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
     svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
-    if not svg_rule:
-        raise RuntimeError("Responsive Mermaid SVG CSS rule is missing.")
+    expanded_canvas_rule = re.search(r"\.diagram-card\.is-expanded \.diagram-canvas\s*\{([^}]*)\}", styles)
+    expanded_svg_rule = re.search(r"\.diagram-card\.is-expanded \.diagram-canvas svg\s*\{([^}]*)\}", styles)
+    if not canvas_rule or not svg_rule or not expanded_canvas_rule or not expanded_svg_rule:
+        raise RuntimeError("Mermaid viewport, fit, or expanded SVG CSS rule is missing.")
+    canvas_css = canvas_rule.group(1)
     svg_css = svg_rule.group(1)
-    if "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
-        raise RuntimeError("Mermaid SVG must be constrained to its content column and preserve aspect ratio.")
+    expanded_canvas_css = expanded_canvas_rule.group(1)
+    expanded_svg_css = expanded_svg_rule.group(1)
+    if "max-height: min(58vh, 400px)" not in canvas_css or "overflow: auto" not in canvas_css:
+        raise RuntimeError("Mermaid viewport must cap default height and scroll internally.")
+    if "max-height: none" not in expanded_canvas_css or "overflow: auto" not in expanded_canvas_css:
+        raise RuntimeError("Expanded Mermaid viewport must allow full-height inspection.")
+    if "max-height: min(50vh, 320px)" not in styles:
+        raise RuntimeError("Mobile Mermaid viewport must use a compact height cap.")
+    if "width: 100%" not in svg_css or "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
+        raise RuntimeError("Default Mermaid diagrams must fit the document column and preserve aspect ratio.")
+    if "width: auto" not in expanded_svg_css or "max-width: none" not in expanded_svg_css:
+        raise RuntimeError("Expanded Mermaid diagrams must expose their intrinsic size for detailed inspection.")
 
     pages = sorted(DIST.rglob("*.html"))
     total = 0
