@@ -160,8 +160,8 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               fontFamily: "Manrope, sans-serif",
               fontSize: "14px"
             },
-            flowchart: { useMaxWidth: false, htmlLabels: false, curve: "linear" },
-            sequence: { useMaxWidth: false }
+            flowchart: { useMaxWidth: true, htmlLabels: false, curve: "linear" },
+            sequence: { useMaxWidth: true }
           });
 
           for (let index = 0; index < candidates.length; index += 1) {
@@ -177,6 +177,12 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
             const canvas = document.createElement("div");
             canvas.className = "diagram-canvas";
             canvas.setAttribute("aria-live", "polite");
+            canvas.dataset.renderState = "pending";
+
+            const loading = document.createElement("p");
+            loading.className = "diagram-loading";
+            loading.textContent = document.documentElement.lang === "ru" ? "Построение диаграммы…" : "Rendering diagram…";
+            canvas.append(loading);
 
             const details = document.createElement("details");
             details.className = "diagram-source";
@@ -194,13 +200,25 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               const { svg, bindFunctions } = await mermaid.render("sep-mermaid-" + (index + 1), source);
               canvas.innerHTML = svg;
               const svgElement = canvas.querySelector("svg");
-              if (svgElement) {
-                svgElement.setAttribute("role", "img");
-                svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
+              if (!svgElement || !svgElement.getAttribute("viewBox")) {
+                throw new Error("Mermaid returned an SVG without a usable viewBox.");
               }
+              svgElement.setAttribute("role", "img");
+              svgElement.setAttribute("preserveAspectRatio", "xMidYMid meet");
+              svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
+              svgElement.style.setProperty("width", "100%", "important");
+              svgElement.style.setProperty("max-width", "100%", "important");
+              svgElement.style.setProperty("height", "auto", "important");
+              svgElement.style.setProperty("display", "block", "important");
+              svgElement.style.setProperty("margin", "0 auto", "important");
               if (bindFunctions) bindFunctions(canvas);
+              loading.remove();
+              canvas.dataset.renderState = "rendered";
+              figure.dataset.renderState = "rendered";
               figure.classList.add("is-rendered");
             } catch (error) {
+              canvas.dataset.renderState = "error";
+              figure.dataset.renderState = "error";
               figure.classList.add("is-error");
               const message = document.createElement("p");
               message.className = "diagram-error";
@@ -213,6 +231,7 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
           }
         } catch (error) {
           candidates.forEach((original) => {
+            original.dataset.renderState = "unavailable";
             original.classList.add("diagram-unavailable");
             const note = document.createElement("p");
             note.className = "diagram-error";
