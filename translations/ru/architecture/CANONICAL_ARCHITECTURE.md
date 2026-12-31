@@ -33,11 +33,11 @@ flowchart TB
         H[ЗНАНИЯ / OBSERVATORY] --> I[ЛОКАЛЬНЫЙ ИИ] --> J[ИНЖЕНЕРНОЕ РЕШЕНИЕ] --> K[ПРОВЕРКА ПОЛИТИКИ] --> L[ЭВОЛЮЦИЯ]
     end
 
-    E --> F
-    G --> A
-    E -.телеметрия.-> H
-    F -.телеметрия.-> H
-    K --> F
+    OBSERVATION -->|проверенное состояние| CONTROL
+    CONTROL -->|физическая обратная связь| OBSERVATION
+    OBSERVATION -.телеметрия.-> INTELLIGENCE
+    CONTROL -.телеметрия.-> INTELLIGENCE
+    INTELLIGENCE -->|решение в рамках политики| CONTROL
 ```
 
 ## Стек от основ к доказательствам
@@ -59,8 +59,7 @@ flowchart TB
         F6[ИЗМЕРЕНИЯ] --> F7[ДОКАЗАТЕЛЬСТВА] --> F8[ЭВОЛЮЦИЯ]
     end
 
-    F2 --> F3
-    F5 --> F6
+    FOUNDATION --> ENGINEERING --> ASSURANCE
 ```
 
 ## Разделение полномочий
@@ -79,7 +78,7 @@ flowchart TB
         C[Детерминированное управление] --> E[Прошивка / PLC / Edge] --> A[Исполнительные механизмы]
     end
 
-    P --> C
+    DECISION -->|разрешённый запрос| EXECUTION
 ```
 
 Критическое правило:
@@ -112,13 +111,11 @@ flowchart TB
         ED[Инженерное решение] --> CV[Проверка политики] --> CP[Одобренная команда]
     end
 
-    VA --> ST
-    AC --> PW
-    ST --> TM
-    CT --> TM2[Телеметрия управления]
-    TM2 --> KN
-    LA --> ED
-    CP --> CT
+    PHYSICAL -->|проверенные измерения| CONTROL
+    CONTROL -->|воздействие и обратная связь| PHYSICAL
+    CONTROL -.телеметрия.-> KNOWLEDGE
+    KNOWLEDGE --> GOVERNANCE
+    GOVERNANCE -->|одобренная команда| CONTROL
 ```
 
 ## Контракты уровней
@@ -159,12 +156,7 @@ flowchart TB
         O[OBSERVATORY] --> SS[СОСТОЯНИЕ СИСТЕМЫ] --> W[WATCHDOG] --> FD[ОБНАРУЖЕНИЕ ОТКАЗОВ] --> RC[ВОССТАНОВЛЕНИЕ]
     end
 
-    D --> O
-    Z --> O
-    B --> O
-    F --> O
-    DI --> O
-    C --> O
+    SPATIAL -->|наблюдение всех пространственных уровней| OBSERVABILITY
 ```
 
 Наблюдаемость является механизмом построения состояния системы, а не только панелью мониторинга.
@@ -203,8 +195,7 @@ flowchart TB
         VR[ПОДТВЕРЖДЁННЫЙ РЕЗУЛЬТАТ] --> EK[ИНЖЕНЕРНОЕ ЗНАНИЕ]
     end
 
-    D --> IM
-    E --> VR
+    RESEARCH --> DELIVERY --> OUTCOME
 ```
 
 ## Навигация
