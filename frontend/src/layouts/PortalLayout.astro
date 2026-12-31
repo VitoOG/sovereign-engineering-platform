@@ -226,7 +226,7 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               // Mermaid viewBox units represent the renderer's intended geometry.
               // Never squeeze that geometry into the reader column: keep its natural
               // width and let the canvas provide horizontal scrolling when required.
-              const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(/\\s+/).filter(Boolean).map(Number);
+              const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(/\s+/).filter(Boolean).map(Number);
               const viewBoxWidth = viewBox[2];
               const viewBoxHeight = viewBox[3];
               if (!Number.isFinite(viewBoxWidth) || !Number.isFinite(viewBoxHeight) || viewBoxWidth <= 0 || viewBoxHeight <= 0) {
