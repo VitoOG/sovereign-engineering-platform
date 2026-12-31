@@ -260,7 +260,15 @@ Stage E — Cutover:
 - Record the cutover revision and smoke-test the published site.
 - Remove old build dependencies only in a separate cleanup change after rollback is no longer required.
 
-## 14. Release gates
+## 14. Stage B implementation record
+
+The first content-adapter increment uses the existing `tools/build_wiki_source.py` snapshot builder and its public-source allowlist. It writes an exact external source manifest containing repository, commit, source path, blob SHA and source URL. The portal staging step then generates Astro content from the filtered snapshot, copies permitted static assets and writes a build-local provenance manifest.
+
+The generated document routes preserve the source-relative MkDocs directory route convention. Documents without a reviewed registry ID are marked as path-derived and unreviewed. Unknown source language is represented as undetermined rather than assumed to be English. Russian fallback pages identify themselves as source-language fallback and are not represented as completed translations.
+
+The preview CI now executes the existing MkDocs navigation list against the generated portal output. Every Markdown target in `mkdocs.yml` must exist in the source snapshot and have a corresponding generated route. This is a coverage check, not yet a full link/anchor equivalence proof; the full route and link audit remains a cutover gate.
+
+## 15. Release gates
 
 The new frontend is not a replacement release until all of the following are true:
 

@@ -8,6 +8,8 @@ on:
       - "frontend/**"
       - "tools/build_wiki_source.py"
       - "tools/stage_portal_content.py"
+      - "tools/validate_portal_routes.py"
+      - "mkdocs.yml"
       - "tests/test_portal_content_staging.py"
       - "wiki-sources.json"
       - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
@@ -53,7 +55,7 @@ jobs:
         working-directory: .
         env:
           PYTHONPATH: .
-        run: python3 -m unittest discover -s tests -p 'test_portal_content_staging.py'
+        run: python3 -m unittest discover -s tests -p 'test_portal_*.py'
 
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
@@ -62,6 +64,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: npm run build
+
+      - name: Verify all legacy Wiki navigation routes
+        working-directory: .
+        run: python3 tools/validate_portal_routes.py
 
       - name: Verify required routes
         run: |
@@ -73,6 +79,7 @@ jobs:
           test -s dist/case-studies/index.html
           test -s dist/evidence/index.html
           test -s dist/engineering/index.html
+          test -s dist/ru/engineering/index.html
           test -s dist/knowledge/index.html
           test -s dist/architecture/CANONICAL_ARCHITECTURE/index.html
           test -s dist/projects/golden-greens/index.html

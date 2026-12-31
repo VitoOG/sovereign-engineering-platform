@@ -238,3 +238,52 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   .doc-body h2 { font-size: 26px; }
   .doc-body h3 { font-size: 22px; }
 }
+
+
+/* Curated engineering domain index */
+.engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.engineering-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--color-border);
+  background: rgba(25, 31, 24, .74);
+}
+.engineering-card h2 {
+  margin: 18px 0 8px;
+  color: var(--color-text);
+  font: 500 26px/1.05 var(--font-display);
+}
+.engineering-card > p {
+  min-height: 48px;
+  margin: 0 0 16px;
+  color: var(--color-text-soft);
+  font-size: 11px;
+}
+.engineering-card ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+.engineering-card li { margin: 0; padding: 0; border-bottom: 1px solid var(--color-border); }
+.engineering-card li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
+  padding: 10px 0;
+  color: var(--color-text-soft);
+  font-size: 10px;
+}
+.engineering-card li a span { color: var(--color-accent); }
+.engineering-card li a:hover { color: var(--color-accent-strong); }
+@media (max-width: 760px) {
+  .engineering-grid { grid-template-columns: 1fr; }
+  .engineering-card > p { min-height: 0; }
+}
