@@ -78,9 +78,12 @@ jobs:
         working-directory: .
         run: python3 tools/validate_portal_links.py
 
-      - name: Verify Mermaid diagrams and local renderer
+      - name: Validate static Mermaid SVG rendering
         working-directory: .
         run: python3 tools/validate_portal_mermaid.py
+
+      - name: Verify Mermaid images in Chromium
+        run: npm run validate:mermaid:browser
 
       - name: Verify Russian translation coverage and page states
         working-directory: .
@@ -117,5 +120,6 @@ jobs:
           path: |
             frontend/dist
             frontend/package-lock.json
+            frontend/.artifacts/mermaid-visual-check
           if-no-files-found: error
           retention-days: 7
