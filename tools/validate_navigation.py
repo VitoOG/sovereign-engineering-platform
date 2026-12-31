@@ -145,6 +145,7 @@ EXPECTED_NAV = yaml.load(
         - Evidence Policy: docs/evidence/README.md
         - Competency Evidence Matrix: docs/evidence/COMPETENCY_EVIDENCE_MATRIX.md
         - Evidence Artifacts: evidence/README.md
+        - Sanitized Security Research Portfolio: docs/SECURITY_RESEARCH_PORTFOLIO.md
         - Evidence Model: architecture/evidence/EVIDENCE_MODEL.md
         - Traceability: architecture/TRACEABILITY.md
     - Experiments, Measurements & Tests:
