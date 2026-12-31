@@ -224,7 +224,7 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
 
               // Classify the SVG by its viewBox so wide and tall diagrams receive
               // different card heights instead of stretching every card alike.
-              const viewBox = svgElement.getAttribute("viewBox").trim().split(/[\\s,]+/).map(Number);
+              const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(" ").filter(Boolean).map(Number);
               const viewBoxWidth = viewBox[2];
               const viewBoxHeight = viewBox[3];
               if (!Number.isFinite(viewBoxWidth) || !Number.isFinite(viewBoxHeight) || viewBoxWidth <= 0 || viewBoxHeight <= 0) {
