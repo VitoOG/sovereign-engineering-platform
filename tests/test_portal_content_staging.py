@@ -91,5 +91,21 @@ class PortalContentStageTests(unittest.TestCase):
         self.assertEqual(git_blob_sha(b"abc"), "f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f")
 
 
+    def test_russian_markdown_links_stay_in_russian_locale(self):
+        result = rewrite_link_target(
+            "../README.md", "architecture/cps/README.md",
+            self.files, self.dirs, "/sovereign-engineering-platform", locale="ru",
+        )
+        self.assertEqual(result, "/sovereign-engineering-platform/ru/architecture/")
+
+    def test_russian_markdown_rewrites_internal_links_to_ru_routes(self):
+        text = "[Архитектура](../README.md)\\n"
+        result, count = rewrite_markdown(
+            text, "architecture/cps/README.md", self.files, self.dirs,
+            "/sovereign-engineering-platform", locale="ru",
+        )
+        self.assertIn("(/sovereign-engineering-platform/ru/architecture/)", result)
+        self.assertEqual(count, 1)
+
 if __name__ == "__main__":
     unittest.main()
