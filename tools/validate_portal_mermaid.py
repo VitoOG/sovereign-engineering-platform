@@ -53,16 +53,26 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
     if 'className = "diagram-expand"' in layout or 'figure.classList.toggle("is-expanded")' in layout:
         raise RuntimeError("Mermaid diagram cards must not use a separate internal expand/scroll mode.")
+    if 'canvas.dataset.orientation =' not in layout or 'viewBoxWidth / viewBoxHeight' not in layout:
+        raise RuntimeError("Mermaid cards must classify the rendered SVG as portrait or landscape.")
+    if 'svgElement.setAttribute("width", "100%")' not in layout or 'svgElement.setAttribute("height", "100%")' not in layout:
+        raise RuntimeError("Mermaid SVG must fill the card viewport rather than determine the card height.")
+    if 'setAttribute("preserveAspectRatio", "xMidYMid meet")' not in layout:
+        raise RuntimeError("Mermaid SVG must preserve its aspect ratio while fitting the card.")
     canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
     svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
-    if not canvas_rule or not svg_rule:
-        raise RuntimeError("Mermaid document-flow or SVG CSS rule is missing.")
+    landscape_rule = re.search(r"\.diagram-canvas\[data-orientation=\\"landscape\\"\]\s*\{([^}]*)\}", styles)
+    if not canvas_rule or not svg_rule or not landscape_rule:
+        raise RuntimeError("Mermaid card, SVG fit or landscape layout CSS rule is missing.")
     canvas_css = canvas_rule.group(1)
     svg_css = svg_rule.group(1)
-    if "max-height: none" not in canvas_css or "overflow: visible" not in canvas_css:
-        raise RuntimeError("Mermaid canvas must show the entire diagram without an inner scroll viewport.")
-    if "width: 100%" not in svg_css or "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
-        raise RuntimeError("Mermaid diagrams must fit the reader column and preserve their aspect ratio.")
+    landscape_css = landscape_rule.group(1)
+    if "height: clamp(360px, 54vh, 620px)" not in canvas_css or "overflow: hidden" not in canvas_css:
+        raise RuntimeError("Portrait Mermaid diagrams must be fitted into a bounded card viewport.")
+    if "height: clamp(220px, 32vh, 360px)" not in landscape_css:
+        raise RuntimeError("Landscape Mermaid diagrams must use a shorter card viewport.")
+    if "width: 100%" not in svg_css or "height: 100%" not in svg_css or "max-height: 100%" not in svg_css:
+        raise RuntimeError("Mermaid SVG must fit both card dimensions and preserve the full viewBox.")
 
     pages = sorted(DIST.rglob("*.html"))
     total = 0
@@ -82,6 +92,8 @@ def validate() -> tuple[int, int]:
     bundled_runtime = any("mermaid" in file.read_text(encoding="utf-8", errors="ignore").lower() for file in bundles)
     if not bundled_runtime:
         failures.append("No generated local Astro JavaScript bundle contains the Mermaid renderer.")
+    if "height: clamp(280px, 48vh, 440px)" not in styles or "height: clamp(190px, 30vh, 300px)" not in styles:
+        raise RuntimeError("Mobile Mermaid cards must use compact portrait and landscape heights.")
     if not total:
         failures.append("No Mermaid diagrams were found in generated HTML.")
 
