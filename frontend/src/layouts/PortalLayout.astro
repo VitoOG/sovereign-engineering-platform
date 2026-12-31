@@ -13,6 +13,8 @@ const base = import.meta.env.BASE_URL;
 const isRu = lang === "ru";
 const homeHref = base + (isRu ? "ru/" : "");
 const sectionHref = (id) => base + (isRu ? "ru/" : "") + id + "/";
+const englishLocaleHref = base + (activeSection && activeSection !== "overview" ? activeSection + "/" : "");
+const russianLocaleHref = base + "ru/" + (activeSection && activeSection !== "overview" ? activeSection + "/" : "");
 ---
 
 <!doctype html>
@@ -38,8 +40,8 @@ const sectionHref = (id) => base + (isRu ? "ru/" : "") + id + "/";
         <div class="topbar-meta">
           <span class="topbar-context">SOVEREIGN ENGINEERING PLATFORM / 01</span>
           <nav class="locale-switch" aria-label={isRu ? "Выбор языка" : "Language selector"}>
-            <a href={base} aria-current={!isRu ? "page" : undefined}>EN</a>
-            <a href={base + "ru/"} aria-current={isRu ? "page" : undefined}>RU</a>
+            <a href={englishLocaleHref} aria-current={!isRu ? "page" : undefined}>EN</a>
+            <a href={russianLocaleHref} aria-current={isRu ? "page" : undefined}>RU</a>
           </nav>
         </div>
       </header>
