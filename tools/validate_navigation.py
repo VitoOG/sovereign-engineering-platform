@@ -273,24 +273,44 @@ def main() -> int:
     if "sep-book-gutter" in layout_script:
         print("ERROR: obsolete spacer column remains in the book reader DOM.", file=sys.stderr)
         return 1
+    if "const hasSectionNav = Boolean(selectedChildren && selectedChildren.children.length)" not in layout_script:
+        print("ERROR: section navigation must be conditional on available child pages.", file=sys.stderr)
+        return 1
+    if "book.classList.add(\"has-section-nav\")" not in layout_script:
+        print("ERROR: reader does not mark pages that require a second navigation rail.", file=sys.stderr)
+        return 1
+    if "book.append(chapters.panel, reader)" not in layout_script:
+        print("ERROR: reader must render a single navigation rail when no child pages exist.", file=sys.stderr)
+        return 1
     if "book.append(chapters.panel, section.panel, reader)" not in layout_script:
-        print("ERROR: book reader DOM must contain chapter navigation, section navigation, and document in that order.", file=sys.stderr)
+        print("ERROR: reader DOM order must be chapter navigation, section navigation, then document.", file=sys.stderr)
         return 1
 
     stylesheet = (ROOT / "wiki-assets" / "brand.css").read_text(encoding="utf-8")
     required_layout_rules = (
-        "grid-template-columns: 12.25rem 15.5rem minmax(0, 1fr);",
-        "grid-template-columns: 11rem 14rem minmax(0, 1fr);",
+        "grid-template-columns: 11.75rem minmax(0, 1fr);",
+        "grid-template-columns: 11.75rem 14rem minmax(0, 1fr);",
+        "grid-template-columns: 10.5rem 12.5rem minmax(0, 1fr);",
         ".md-content__inner { width: 100%; max-width: none; margin: 0; padding: 0; }",
+        "--sep-header-bg: #1b242b;",
+        ".sep-status {",
     )
     missing_layout_rules = [rule for rule in required_layout_rules if rule not in stylesheet]
     if missing_layout_rules:
-        print(f"ERROR: three-column reader layout rules are missing: {missing_layout_rules}", file=sys.stderr)
+        print(f"ERROR: graphite reader layout rules are missing: {missing_layout_rules}", file=sys.stderr)
         return 1
     if "84ch" in stylesheet or ".sep-book-gutter" in stylesheet:
         print("ERROR: obsolete narrow reader width or spacer column remains in the stylesheet.", file=sys.stderr)
         return 1
-    print("PASS: two compact navigation rails sit beside a full-width document reader.")
+
+    projects_index = (ROOT / "projects" / "README.md").read_text(encoding="utf-8")
+    if "reviewed firmware source absent" in projects_index or "current runtime unverified" in projects_index:
+        print("ERROR: project maturity notes remain embedded in plain list prose.", file=sys.stderr)
+        return 1
+    if "sep-status--review" not in projects_index or "sep-status--unverified" not in projects_index:
+        print("ERROR: compact project maturity labels are missing.", file=sys.stderr)
+        return 1
+    print("PASS: conditional chapter navigation, graphite theme, and explicit maturity labels.")
     print("PASS: expanded navigation tree; no pruning.")
     return 0
 
