@@ -54,10 +54,12 @@ jobs:
           test -s dist/engineering/index.html
           test -s dist/knowledge/index.html
 
-      - name: Upload preview artifact
+      - name: Upload preview and generated lockfile
         uses: actions/upload-artifact@v4
         with:
           name: sep-engineering-portal-preview
-          path: frontend/dist
+          path: |
+            frontend/dist
+            frontend/package-lock.json
           if-no-files-found: error
           retention-days: 7
