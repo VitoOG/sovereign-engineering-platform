@@ -55,8 +55,11 @@ jobs:
       - name: Validate generated local links
         run: python3 tools/validate_portal_links.py
 
-      - name: Validate Mermaid diagrams and local renderer
+      - name: Validate static Mermaid SVGs and source preservation
         run: python3 tools/validate_portal_mermaid.py
+
+      - name: Verify Mermaid diagrams in desktop and mobile browsers
+        run: node frontend/scripts/verify-mermaid-browser.mjs
 
       - name: Validate Russian translation coverage and page states
         run: python3 tools/validate_portal_locales.py
