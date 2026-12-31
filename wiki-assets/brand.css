@@ -43,6 +43,10 @@ html.sep-book-reader-active .md-main__inner {
   min-height: calc(100vh - 3rem);
   margin-inline: auto;
 }
+.sep-book-gutter {
+  min-width: 0;
+  pointer-events: none;
+}
 .sep-book-panel {
   position: sticky;
   top: var(--md-header-height, 2.4rem);
@@ -155,6 +159,7 @@ html.sep-book-reader-active .md-main__inner {
   .sep-book-panel { padding-inline: 0.65rem; }
 }
 @media screen and (max-width: 64em) {
+  .sep-book-gutter { display: none; }
   .sep-book-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .sep-book-panel {
     position: static;

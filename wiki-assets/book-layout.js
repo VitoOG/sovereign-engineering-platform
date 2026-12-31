@@ -163,7 +163,13 @@
     reader.setAttribute("aria-label", "Document");
     reader.appendChild(content);
 
-    book.append(chapters.panel, section.panel, reader);
+    // The desktop grid intentionally reserves a variable gutter between
+    // the chapter rail and the active chapter contents panel.
+    const gutter = document.createElement("div");
+    gutter.className = "sep-book-gutter";
+    gutter.setAttribute("aria-hidden", "true");
+
+    book.append(chapters.panel, gutter, section.panel, reader);
     mainInner.prepend(book);
     primary.hidden = true;
     if (secondary) secondary.hidden = true;
