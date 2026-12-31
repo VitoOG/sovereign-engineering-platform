@@ -20,11 +20,11 @@ Allowed root files:
 |---|---|
 | `README.md` | GitHub repository landing page and navigation entry point |
 | `.gitignore` | Generated files, local environments and working-state exclusions |
-| `mkdocs.yml` | Documentation-site configuration and global navigation |
-| `requirements-wiki.txt` | Pinned documentation build dependencies |
+| `mkdocs.yml` | Legacy navigation input retained for Portal route-compatibility validation; not the production renderer |
+| `requirements-wiki.txt` | Legacy MkDocs dependency lock retained during migration; not required by the Astro Portal |
 | `wiki-sources.json` | Explicit allowlist and filtering policy for public source imports |
 
-All technical Markdown must live under its owning directory. Do not add domain documents, duplicate architecture indexes, competency matrices, or operational notes to the root. The Wiki builder enforces this root Markdown allowlist.
+All technical Markdown must live under its owning directory. Do not add domain documents, duplicate architecture indexes, competency matrices, or operational notes to the root. The root Markdown allowlist is enforced by repository validation.
 
 ## 3. Canonical Directory Responsibilities
 
@@ -39,7 +39,7 @@ All technical Markdown must live under its owning directory. Do not add domain d
 | `docs/cybersecurity/`, `infrastructure/` | Cross-domain engineering references | Defensive security and infrastructure architecture references |
 | `docs/engineering/` | Engineering methods | Deterministic control, method engineering, system modeling, evidence gates, validation and commercialization frameworks |
 | `docs/evidence/` | Evidence policy and claim mapping | Evidence model summaries, competency evidence matrix and claim qualification |
-| `docs/governance/` | Repository and publication governance | Wiki operating guide, navigation ownership and governance indexes |
+| `docs/governance/` | Repository and publication governance | Portal publishing guide, content-source policy, navigation compatibility and governance indexes |
 | `docs/` | Shared documentation index and governance records | Repository structure, publication boundary, source integration and project candidate registers |
 | `evidence/` | Evidence records and references | Sanitized, source-bound records that satisfy the evidence schema |
 | `experiments/` | Experimental procedures and results | Hypothesis, setup, variables, procedure, result, limitations and linked evidence |
@@ -48,9 +48,10 @@ All technical Markdown must live under its owning directory. Do not add domain d
 | `protocols/` | Interface and interoperability specifications | Message contracts, transport semantics, versioning and compatibility |
 | `schemas/` | Machine-readable contracts | Versioned schemas for state, telemetry, commands, policy, evidence and recovery events |
 | `scripts/` | Reusable engineering workflow scripts | Repeatable project or operator utilities |
-| `tools/` | Repository maintenance utilities | Wiki generation, navigation validation and repository tooling; no application runtime authority |
-| `wiki-assets/` | Documentation presentation assets | CSS and static visual assets used by the read-only Pages reader |
-| `.github/workflows/` | Repository automation | CI validation and GitHub Pages build/deployment workflows |
+| `tools/` | Repository maintenance utilities | Source staging, Portal content generation, route/link/locale/Mermaid validation and repository tooling; no application runtime authority |
+| `frontend/` | Static Engineering Portal | Astro layouts, components, routes, styles, localized shells and generated static-site output |
+| `translations/ru/` | Reviewed Russian document editions | Localized Markdown mapped to canonical document IDs and routes; unmatched or unreviewed content must not be treated as translated |
+| `.github/workflows/` | Repository automation | CI validation, pull-request preview artifacts and GitHub Pages build/deployment workflows |
 
 ## 4. Source-of-Truth Hierarchy
 
@@ -60,9 +61,9 @@ Use the following authority order:
 2. **Project profile:** records project ownership, scope, status, relationships and links to canonical contracts.
 3. **Case study:** records a bounded implementation or experiment and its evidence.
 4. **Evidence artifact:** supports narrowly defined claims with source identity and provenance.
-5. **Wiki rendering:** read-only presentation of this repository and explicitly allowlisted public sources.
+5. **Engineering Portal:** read-only presentation of this repository and explicitly allowlisted public sources.
 
-The Wiki is not an independent source of truth. Imported public documents retain their upstream repository and immutable source-commit references.
+The Portal is not an independent source of truth. Imported public documents retain their upstream repository and immutable source-commit references.
 
 When two documents appear to define the same rule, the document explicitly designated as canonical takes precedence. Other documents must summarize and link to it rather than silently creating a competing definition.
 
@@ -85,16 +86,19 @@ Evidence must distinguish public reproducibility from private inspection. Privat
 
 ## 7. Navigation and Publication
 
-- `mkdocs.yml` owns the global page navigation and section ordering.
-- `tools/validate_navigation.py` checks the locked navigation contract, required Material features, route existence and the root Markdown allowlist.
-- The generated Directory Tree is built from the actual publication set and supplements, but does not replace, the global navigation.
-- `docs/governance/WIKI_GUIDE.md` documents the publishing pipeline and Pages reader.
+- The Astro application under `frontend/` owns production rendering, responsive layout, page routes and the localized document reader.
+- `translations/ru/` contains reviewed Russian editions. English and Russian editions share a canonical document identity; the generated manifest records translation provenance and coverage.
 - `wiki-sources.json` is an explicit allowlist, not a discovery mechanism. Only repositories confirmed public at build time may be registered.
-- Private repositories must not be queried, copied, or made public to satisfy the Wiki.
+- `tools/build_wiki_source.py` stages canonical source documents and permitted public snapshots, pins source commits and verifies Git blob hashes.
+- `tools/stage_portal_content.py` generates locale-aware Astro content collections and the source/provenance manifest.
+- `tools/validate_portal_links.py`, `validate_portal_mermaid.py`, `validate_portal_locales.py` and `validate_portal_routes.py` enforce post-build invariants.
+- `mkdocs.yml` is retained as a legacy navigation input. It is used only to check route compatibility while the migration preserves existing document paths; it is not the production navigation renderer.
+- Pull requests build a preview artifact and run release gates. Only the production workflow on `main` deploys the static `frontend/dist/` output to GitHub Pages.
+- Private repositories must not be queried, copied, or made public to satisfy the Portal.
 
-The builder pins source commits, verifies Git blob hashes, preserves source footers and excludes prohibited security-research material. The generated `.wiki-src/` and `site/` trees are build artifacts and must not be edited or committed.
+The builder preserves source provenance and publication exclusions. Generated staging and site output are build artifacts and must not be edited or committed.
 
-See [Public Portfolio Boundary](PUBLICATION_BOUNDARY.md), [Source Integration Register](SOURCE_INTEGRATION_REGISTER.md) and [Wiki Guide](governance/WIKI_GUIDE.md).
+See [Public Portfolio Boundary](PUBLICATION_BOUNDARY.md), [Source Integration Register](SOURCE_INTEGRATION_REGISTER.md) and [Engineering Portal Guide](governance/WIKI_GUIDE.md).
 
 ## 8. Change Control
 
