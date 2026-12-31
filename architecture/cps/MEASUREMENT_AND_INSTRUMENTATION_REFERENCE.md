@@ -50,6 +50,40 @@ A material measurement should carry, where available:
 
 Display eligibility and control eligibility are separate. A diagnostic value can be displayed while marked invalid for process control.
 
+A normalized measurement record should preserve raw and transformed values separately. The machine-readable DESIGN contract is [schemas/measurement-record.schema.json](../../schemas/measurement-record.schema.json). A representative record shape is:
+
+```yaml
+measurement_id: MEAS-PH-20261230-0042
+measurand: pH
+sensor_id: SNS-PH-01
+raw_value: 512
+raw_unit: ADC count
+value: 6.1
+unit: pH
+observed_at: 2026-12-30T12:00:00Z
+acquired_at: 2026-12-30T12:00:00.020Z
+clock_basis: controller_clock_synchronized_to_edge
+sequence: 42
+calibration:
+  calibration_id: CAL-PH-01
+  revision: r3
+  status: VALID
+transformation_model: ph-calibration-r3
+uncertainty:
+  value: 0.05
+  unit: pH
+  method: reference-buffer characterization
+quality: VALID
+validity: VALID_FOR_DISPLAY_ONLY
+freshness:
+  age_ms: 20
+  stale_after_ms: 5000
+  status: FRESH
+raw_data_reference: local://measurements/MEAS-PH-20261230-0042.raw
+```
+
+This is an illustrative schema example, not a measured sample or calibration claim. The record must keep physical observation time distinct from acquisition/receipt time, and source sequence distinct from wall-clock ordering. A value may be valid for display but not valid for control.
+
 ## 4. Calibration, adjustment, verification and validation
 
 Do not use these terms as synonyms:

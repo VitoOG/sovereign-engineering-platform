@@ -1,0 +1,31 @@
+{
+  "training_run_id": "RUN-SEED-0001",
+  "run_status": "SUCCEEDED",
+  "model_id": "example-model",
+  "model_version": "0.1.0",
+  "dataset_id": "dataset-example",
+  "dataset_version": "1.0.0",
+  "dataset_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "code_revision": "0123456789abcdef0123456789abcdef01234567",
+  "dependency_lock_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "preprocessing_revision": "prep-v1",
+  "split_policy_id": "split-by-group-and-time-v1",
+  "random_seed": 42,
+  "objective": "classification baseline",
+  "optimizer": "example-optimizer",
+  "hyperparameters": {
+    "learning_rate": 0.001,
+    "epochs": 3
+  },
+  "hardware_profile": {
+    "platform": "cpu-reference"
+  },
+  "runtime": {
+    "framework": "reference-placeholder",
+    "framework_version": "0.0.0"
+  },
+  "started_at": "2026-12-30T12:00:00Z",
+  "completed_at": "2026-12-30T12:01:00Z",
+  "checkpoint_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "log_reference": "artifact://training/run-example/log"
+}

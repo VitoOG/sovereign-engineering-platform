@@ -20,3 +20,7 @@ Maturity: MIXED — engineering/control system is IMPLEMENTED — PRIVATE; biolo
 15. Lessons: A real, working control-and-telemetry engineering system can coexist with zero verified biological/agronomic outcome evidence — these are independent claims and must be scored independently.
 16. Next Iteration: Define an experiment protocol with provenance conforming to [schemas/evidence.schema.json](../../schemas/evidence.schema.json), separating control-system verification from agronomic outcome verification.
 17. Maturity: MIXED (see line 2 above)
+
+## Pilot execution method
+
+The staged route from source and asset inventory through dry commissioning and a controlled cultivation experiment is defined in [CEA Pilot Execution and Commissioning](../../docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md). This method does not change the current case maturity or imply that any gate has been executed.

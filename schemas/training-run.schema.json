@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sovereign-engineering-platform/schemas/training-run.schema.json",
+  "title": "Model Training Run Record",
+  "description": "DESIGN-level training-run contract derived from the Seed NN lifecycle boundary. It is not evidence that a training backend exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "training_run_id",
+    "run_status",
+    "model_id",
+    "model_version",
+    "dataset_id",
+    "dataset_version",
+    "dataset_digest",
+    "code_revision",
+    "preprocessing_revision",
+    "split_policy_id",
+    "random_seed",
+    "objective",
+    "optimizer",
+    "hyperparameters",
+    "hardware_profile",
+    "runtime",
+    "started_at"
+  ],
+  "properties": {
+    "training_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_status": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "RUNNING",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "code_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "dependency_lock_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "preprocessing_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split_policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "random_seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "optimizer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hyperparameters": {
+      "type": "object"
+    },
+    "hardware_profile": {
+      "type": "object",
+      "required": [
+        "platform"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "accelerator": {
+          "type": "string"
+        },
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "framework"
+      ],
+      "properties": {
+        "framework": {
+          "type": "string"
+        },
+        "framework_version": {
+          "type": "string"
+        },
+        "python_version": {
+          "type": "string"
+        },
+        "precision": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "checkpoint_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^([0-9a-f]{64})?$"
+    },
+    "log_reference": {
+      "type": "string"
+    },
+    "failure_summary": {
+      "type": "string"
+    }
+  }
+}

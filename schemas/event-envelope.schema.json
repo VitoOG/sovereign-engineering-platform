@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sovereign-engineering-platform/schemas/event-envelope.schema.json",
+  "title": "Edge Data Fabric Event Envelope",
+  "description": "DESIGN-level transport envelope for an immutable event record. No producer, receiver or end-to-end EDF deployment is claimed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope_version",
+    "event_id",
+    "event_type",
+    "schema_name",
+    "schema_version",
+    "source",
+    "occurred_at",
+    "received_at",
+    "clock",
+    "payload"
+  ],
+  "properties": {
+    "envelope_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Stable idempotency key for this logical event. Retries reuse the same value."
+    },
+    "event_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$"
+    },
+    "schema_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "device_id",
+        "boot_id",
+        "sequence"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Producer boot/session identity. Sequence is scoped to this identity."
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Monotonic source-local sequence; not a global ordering guarantee."
+        }
+      }
+    },
+    "occurred_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Producer event time. Null when the source has no defensible wall-clock timestamp; never fabricate it."
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "First receiver/gateway receipt time. Preserve separately from producer event time."
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp_source",
+        "sync_state",
+        "uncertainty_ms"
+      ],
+      "properties": {
+        "timestamp_source": {
+          "type": "string",
+          "enum": [
+            "device_clock",
+            "edge_gateway",
+            "monotonic_anchor",
+            "unknown"
+          ]
+        },
+        "sync_state": {
+          "type": "string",
+          "enum": [
+            "SYNCED",
+            "HOLDOVER",
+            "UNSYNCED",
+            "UNKNOWN"
+          ]
+        },
+        "uncertainty_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "payload": {
+      "type": "object",
+      "description": "Domain payload validated against schema_name and schema_version.",
+      "additionalProperties": true
+    }
+  }
+}

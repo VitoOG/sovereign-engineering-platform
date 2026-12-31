@@ -19,3 +19,9 @@ Maturity: DESIGN / PRELIMINARY. The source repositories contain architecture, de
 13. **Limitations:** No hardware execution, HIL, independent electrical design review, chemistry acceptance, commissioning or automatic dosing is verified.
 14. **Next Iteration:** Complete T0 inventory; pin firmware source and board; establish units/schema; characterize each sensor and pump; execute bounded bench/fault tests; record raw data and acceptance results.
 15. **Maturity:** DESIGN / PRELIMINARY. Automatic dosing NOT ENABLED / NOT VERIFIED.
+
+## Reference mathematics and evidence status
+
+A cross-repository source review identified a separate non-actuating CEA reference-mathematics module and seven associated unit-test cases. The source tests were inspected but were not executed as part of this SEP integration. No PASS result is claimed, and no calculator code has been copied into this repository. Before public reuse, the formulas require independent reference vectors, dimensional checks, mass/charge balance where applicable, solver verification and a reviewed source/publication decision.
+
+The system-level CEA pilot sequence is documented separately in [CEA Pilot Execution and Commissioning](../../docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md). It does not replace this subsystem's T0–T7 qualification gates.

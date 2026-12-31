@@ -1,0 +1,28 @@
+{
+  "envelope_version": "1.0",
+  "event_id": "edge-node:controller:boot-20261230:42",
+  "event_type": "sensor.sample",
+  "schema_name": "sensor.sample",
+  "schema_version": 1,
+  "source": {
+    "node_id": "edge-node",
+    "device_id": "controller-01",
+    "boot_id": "boot-20261230",
+    "sequence": 42
+  },
+  "occurred_at": "2026-12-30T12:00:00Z",
+  "received_at": "2026-12-30T12:00:00.125Z",
+  "clock": {
+    "timestamp_source": "device_clock",
+    "sync_state": "SYNCED",
+    "uncertainty_ms": 15
+  },
+  "correlation_id": "sample-batch-20261230-01",
+  "payload": {
+    "sensor_id": "SNS-PH-01",
+    "measurand": "pH",
+    "value": 6.1,
+    "unit": "pH",
+    "quality": "VALID"
+  }
+}

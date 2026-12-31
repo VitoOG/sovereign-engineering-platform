@@ -1,0 +1,206 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sovereign-engineering-platform/schemas/measurement-record.schema.json",
+  "title": "Engineering Measurement Record",
+  "description": "DESIGN-level measurement record. It does not prescribe any sensor calibration or establish physical measurement accuracy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "measurement_id",
+    "measurand",
+    "sensor_id",
+    "value",
+    "unit",
+    "observed_at",
+    "acquired_at",
+    "clock_basis",
+    "sequence",
+    "quality",
+    "validity",
+    "freshness"
+  ],
+  "properties": {
+    "measurement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sensor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel_id": {
+      "type": "string"
+    },
+    "zone_id": {
+      "type": "string"
+    },
+    "instrument_model": {
+      "type": "string"
+    },
+    "instrument_serial": {
+      "type": "string"
+    },
+    "firmware_version": {
+      "type": "string"
+    },
+    "raw_value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "raw_unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "clock_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration_id",
+        "revision",
+        "status"
+      ],
+      "properties": {
+        "calibration_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "DUE",
+            "EXPIRED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "transformation_model": {
+      "type": "string"
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "method"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "quality": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "SUSPECT",
+        "INVALID",
+        "STALE",
+        "MISSING"
+      ]
+    },
+    "validity": {
+      "type": "string",
+      "enum": [
+        "VALID_FOR_CONTROL",
+        "VALID_FOR_DISPLAY_ONLY",
+        "INVALID",
+        "UNRESOLVED"
+      ]
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_ms",
+        "stale_after_ms",
+        "status"
+      ],
+      "properties": {
+        "age_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "stale_after_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "FRESH",
+            "STALE",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "raw_data_reference": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

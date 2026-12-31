@@ -62,6 +62,8 @@ The architecture field is descriptive; the current package does not instantiate 
 
 The lifecycle primitive validates state order and digest syntax. It does not implement identity management, cryptographic signatures, access control, artifact registry, or deployment.
 
+The extended public contract direction is `DatasetManifest → ModelManifest → TrainingRun → EvaluationReport → PromotionDecision`. Dataset, model and evaluation foundations are described above. The Training Run and Promotion Decision records added to SEP are DESIGN-level schemas, not implementations of a training engine or autonomous promotion service. See [training-run.schema.json](../../schemas/training-run.schema.json), [promotion-decision.schema.json](../../schemas/promotion-decision.schema.json) and the [Model Lifecycle and Inference Contract](../../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md).
+
 ## CI Evidence
 
 The exact reviewed source revision has a successful CI run:

@@ -58,12 +58,12 @@ The [Unified Computational Knowledge Architecture (UCKA)](projects/unified-compu
 
 ## Maturity Status vs Artifact Type
 
-Every document in this repository declares two independent fields:
+Every document in this repository declares two baseline human-readable fields:
 
 - **Maturity Status** (lifecycle stage of the claim/artifact): CONCEPT, HYPOTHESIS, DESIGN, IMPLEMENTATION, EXPERIMENT, MEASURED, VERIFIED. Unknown/unverifiable details are marked `[UNRESOLVED_SPEC: Requires Hardware/Code Verification]`.
 - **Artifact Type** (what kind of thing the document is): SPEC, MODEL, POLICY, SCHEMA, FLAGSHIP ARCHITECTURE, DECLARED ZONE, etc. Artifact Type is never used as a substitute for Maturity Status.
 
-See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md) for qualification criteria per level.
+See [architecture/evidence/EVIDENCE_MODEL.md](architecture/evidence/EVIDENCE_MODEL.md) for qualification criteria per level. Registered records may add independent claim, time, verification, authority, lifecycle and disposition axes under the [Document Metadata Contract](docs/governance/DOCUMENT_METADATA_CONTRACT.md). The initial registry is a controlled subset and does not claim that all legacy documents have been migrated.
 
 ## 10 Core Questions
 
@@ -113,11 +113,13 @@ Allowed Maturity Status values:
 - [Measurement and Dosing Contract](architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md)
 - [CEA Sensor Diagnostic Firmware Reference](architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md)
 - [Edge Data Fabric Architecture](architecture/data/EDGE_DATA_FABRIC_ARCHITECTURE.md)
+- [CEA Pilot Execution and Commissioning](docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md)
 
 **Computation, knowledge and intelligence**
 - [Computational and Intelligence Architecture](architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 - [Model Lifecycle and Inference Contract](architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
+- [Semantic Information Model](architecture/knowledge/SEMANTIC_INFORMATION_MODEL.md)
 - [ERICA OS](projects/ericaos/README.md)
 - [Algorithmic Seed Kernel](projects/algorithmic-seed-kernel/README.md)
 - [Seed NN](projects/seed-neural-engine/README.md)
@@ -136,6 +138,7 @@ Allowed Maturity Status values:
 - [Source Integration Register](docs/SOURCE_INTEGRATION_REGISTER.md)
 - [Repository Structure](docs/REPOSITORY_STRUCTURE.md)
 - [Publication Boundary](docs/PUBLICATION_BOUNDARY.md)
+- [Document Metadata Contract](docs/governance/DOCUMENT_METADATA_CONTRACT.md)
 
 **Applied projects and case studies**
 - [Golden Greens Crop](projects/golden-greens/README.md)

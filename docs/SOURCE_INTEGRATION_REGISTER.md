@@ -26,7 +26,7 @@ Rules:
 
 | Source ID | Source class | Reviewed baseline | Content review | SEP disposition |
 |---|---|---|---|---|
-| SRC-CEA-ARCH-001 | Private CEA/CPBS source archive | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | CEA corpus map, static reconstruction audit, refactoring map, EDF v0.1 architecture/sync/command/verification, SERVER-0001, CPS Control Center and Industrial Runtime status | Integrated as CEA/CPBS architecture, source-quality findings, Edge Data Fabric and evidence boundaries. No code copied. |
+| SRC-CEA-ARCH-001 | Private CEA/CPBS source archive | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | CEA corpus map, static reconstruction audit, refactoring map, EDF v0.1 architecture/sync/command/verification, Golden Greens pilot execution package v0.2 (G0–G5), SERVER-0001, CPS Control Center and Industrial Runtime status | Integrated as CEA/CPBS architecture, source-quality findings, Edge Data Fabric, pilot execution gates and evidence boundaries. No source code copied. |
 | SRC-CEA-MET-001 | Private CEA measurement/dosing requirements | `59c23f2fe5a950a9d5afa91d96beb397a3dc6985` | CEA architecture v0.2, project baseline/decision register, firmware target architecture and verification/acceptance plan | Integrated as SW_Station profile, Measurement/Dosing Contract and CASE-012. Firmware not present in reviewed tree; dosing not enabled/verified. |
 | SRC-CEA-SCADA-001 | Private CEA supervisory-control application source | `183a6d83bec4b87bc7d3a2fa0fe74da4f77028bc` | React/TypeScript UI, NestJS REST/WebSocket service, multi-rate loops, state engine, sensor processing, in-memory device manager and command queue, simulator, scenario/audit modules and deployment scaffold | Integrated as a separate simulation-oriented CEA application profile. Static review identified unauthenticated REST/WebSocket handlers, wildcard WebSocket origin, no physical device adapter, no durable state integration, and no test/CI files in the reviewed project tree. No production or hardware claim adopted. |
 | SRC-ASK-001 | Private computational and knowledge architecture research archive | `c34479f165d16f3a742fd9d8c199e427beb08cb9` | UCKA conceptual architecture and canonical model 0.1.0, semantic information model, typed context/project/decision schemas, structural schema validator, ASK system context and roadmap, Smart Library lineage, project boundaries and maturity status | Integrated as a dedicated UCKA public architecture profile plus a separate ASK research boundary. UCKA is a conceptual system-of-systems model; no unified runtime or semantic platform is claimed. The reviewed validator performs structural checks, not full JSON Schema instance validation. No ASK source implementation or runnable tests are present in the inspected remote baseline. |
@@ -62,6 +62,10 @@ The SEP repository itself is the destination and cross-project architecture auth
 | SRC-CEA-ARCH-001 | CEA corpus map | `ffb3300c8a6e2f30b814a8e4c9e60e704907f888` |
 | SRC-CEA-ARCH-001 | Static reconstruction audit, 2026-12-24 | `820d241b24a06d577655c8a07bc34e26c644e295` |
 | SRC-CEA-ARCH-001 | Refactoring map, 2026-12-24 | `0150335bbdc1b73b7ef024541748504efa34363f` |
+| SRC-CEA-ARCH-001 | Golden Greens pilot execution plan v0.2 | `c3cee42d26985b0376c8b3065a1cf1e63b53cd6e` |
+| SRC-CEA-ARCH-001 | Golden Greens pilot system architecture v0.2 | `fc92650e0ccfa229634052c06a1c32b1f16c6019` |
+| SRC-CEA-ARCH-001 | Golden Greens requirements and interface register v0.2 | `795a84c362fc1f9433b33a6b127cb9ffa1ab32e7` |
+| SRC-CEA-ARCH-001 | Golden Greens preliminary failure and verification plan v0.2 | `c0382ee747164e358f977da2a75ab2f0ee014a2d` |
 | SRC-CEA-ARCH-001 | EDF v0.1 concept/status | `508f7c7fa50808ce9a63015744476f7db79ad8a1` |
 | SRC-CEA-ARCH-001 | EDF v0.1 reference architecture | `e8733dfac8948b9e80016a069aba3661be0f7d24` |
 | SRC-CEA-ARCH-001 | EDF sync mechanics | `3a02daf9d37b865ef10a4dcf76535dbe9e771be6` |
@@ -246,6 +250,7 @@ The originating profiles and standards are draft materials. SEP publishes indepe
 - [Measurement and Dosing Contract](../architecture/cps/MEASUREMENT_AND_DOSING_CONTRACT.md)
 - [CEA Sensor Diagnostic Firmware Reference](../architecture/cps/CEA_SENSOR_DIAGNOSTIC_REFERENCE.md)
 - [CASE-012 — CEA Measurement and Liquid-Dosing Baseline](../case-studies/CASE-012/README.md)
+- [CEA Pilot Execution and Commissioning](engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md)
 - [SW_Station profile](../projects/sw-station/README.md)
 
 ### Data, knowledge and intelligence
@@ -254,6 +259,7 @@ The originating profiles and standards are draft materials. SEP publishes indepe
 - [Computational and Intelligence Architecture](../architecture/intelligence/COMPUTATIONAL_INTELLIGENCE_ARCHITECTURE.md)
 - [Model Lifecycle and Inference Contract](../architecture/intelligence/MODEL_LIFECYCLE_AND_INFERENCE_CONTRACT.md)
 - [Knowledge Provenance Architecture](../architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md)
+- [Semantic Information Model](../architecture/knowledge/SEMANTIC_INFORMATION_MODEL.md)
 - [ERICAOS Engineering Intelligence profile](../projects/ericaos-engineering-intelligence/README.md)
 - [ERICA OS Runtime and Node Architecture](../architecture/intelligence/ERICA_RUNTIME_AND_NODE_ARCHITECTURE.md)
 - [Context Routing and Runtime Benchmark](../architecture/intelligence/CONTEXT_ROUTING_AND_RUNTIME_BENCHMARK.md)
@@ -269,6 +275,7 @@ The originating profiles and standards are draft materials. SEP publishes indepe
 - [Measurement and Instrumentation Reference](../architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md)
 - [Context Profile and Tool Contract](../architecture/intelligence/CONTEXT_PROFILE_AND_TOOL_CONTRACT.md)
 - [Engineering Commercialization and Validation](engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md)
+- [Document Metadata Contract](governance/DOCUMENT_METADATA_CONTRACT.md)
 - [Security Research Governance](../architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
 - [Wishtoken profile](../projects/wishtoken/README.md)
 - [CASE-013 — Wishtoken Off-Chain Application](../case-studies/CASE-013/README.md)
