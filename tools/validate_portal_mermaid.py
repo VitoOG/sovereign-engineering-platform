@@ -2,6 +2,7 @@
 """Check that Mermaid source survives Markdown rendering and a local runtime is bundled."""
 from __future__ import annotations
 
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "frontend" / "dist"
 LAYOUT = ROOT / "frontend" / "src" / "layouts" / "PortalLayout.astro"
+STYLES = ROOT / "frontend" / "src" / "styles" / "global.css"
 
 
 class MermaidCollector(HTMLParser):
@@ -38,8 +40,19 @@ def validate() -> tuple[int, int]:
     if not DIST.is_dir():
         raise RuntimeError(f"Portal output missing: {DIST}")
     layout = LAYOUT.read_text(encoding="utf-8")
+    styles = STYLES.read_text(encoding="utf-8")
     if 'import mermaid from "mermaid"' not in layout or "mermaid.render(" not in layout:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
+    if "flowchart: { useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true" not in layout:
+        raise RuntimeError("Mermaid layout must enable responsive diagram sizing.")
+    if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
+        raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
+    svg_rule = re.search(r"\.diagram-canvas svg\\s*\\{([^}]*)\\}", styles)
+    if not svg_rule:
+        raise RuntimeError("Responsive Mermaid SVG CSS rule is missing.")
+    svg_css = svg_rule.group(1)
+    if "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
+        raise RuntimeError("Mermaid SVG must be constrained to its content column and preserve aspect ratio.")
 
     pages = sorted(DIST.rglob("*.html"))
     total = 0
