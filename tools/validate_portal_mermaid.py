@@ -112,12 +112,22 @@ def validate() -> tuple[int, int]:
                 raise RuntimeError(f"Canonical diagram {index + 1} must use a simple top-to-bottom flow: {canonical_doc.relative_to(ROOT)}")
             if "subgraph " in diagram:
                 raise RuntimeError(f"Canonical diagram {index + 1} must not use nested subgraphs that inflate Dagre geometry: {canonical_doc.relative_to(ROOT)}")
+        is_ru = "translations" in canonical_doc.parts
         physical_loop = diagrams[0]
-        required_loop_nodes = ("PHYSICAL WORLD", "SENSORS", "ACQUISITION", "VALIDATION", "STATE ESTIMATION", "DETERMINISTIC CONTROL", "ACTUATION")
-        if not all(node in physical_loop for node in required_loop_nodes) or "physical feedback" not in physical_loop.lower():
+        required_loop_nodes = (
+            ("ФИЗИЧЕСКИЙ МИР", "ДАТЧИКИ", "СБОР ДАННЫХ", "ВАЛИДАЦИЯ", "ОЦЕНКА СОСТОЯНИЯ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ", "ВОЗДЕЙСТВИЕ")
+            if is_ru else
+            ("PHYSICAL WORLD", "SENSORS", "ACQUISITION", "VALIDATION", "STATE ESTIMATION", "DETERMINISTIC CONTROL", "ACTUATION")
+        )
+        feedback_label = "физическая обратная связь" if is_ru else "physical feedback"
+        if not all(node in physical_loop for node in required_loop_nodes) or feedback_label not in physical_loop.lower():
             raise RuntimeError(f"Canonical physical loop lost a required stage or feedback edge: {canonical_doc.relative_to(ROOT)}")
         advisory_path = diagrams[1]
-        required_advisory_nodes = ("OBSERVATORY", "LOCAL AI", "ENGINEERING DECISION", "POLICY VALIDATION", "DETERMINISTIC CONTROL")
+        required_advisory_nodes = (
+            ("OBSERVATORY", "ЛОКАЛЬНЫЙ ИИ", "ИНЖЕНЕРНОЕ РЕШЕНИЕ", "ПРОВЕРКА ПОЛИТИКИ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ")
+            if is_ru else
+            ("OBSERVATORY", "LOCAL AI", "ENGINEERING DECISION", "POLICY VALIDATION", "DETERMINISTIC CONTROL")
+        )
         if not all(node in advisory_path for node in required_advisory_nodes):
             raise RuntimeError(f"Canonical telemetry/advisory path lost a required stage: {canonical_doc.relative_to(ROOT)}")
 
