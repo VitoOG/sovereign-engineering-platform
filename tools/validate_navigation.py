@@ -270,13 +270,27 @@ def main() -> int:
     print("PASS: two-level book reader assets and configuration are present.")
 
     layout_script = (ROOT / "wiki-assets" / "book-layout.js").read_text(encoding="utf-8")
-    if 'gutter.className = "sep-book-gutter"' not in layout_script:
-        print("ERROR: book reader gutter element is missing.", file=sys.stderr)
+    if "sep-book-gutter" in layout_script:
+        print("ERROR: obsolete spacer column remains in the book reader DOM.", file=sys.stderr)
         return 1
-    if "book.append(chapters.panel, gutter, section.panel, reader)" not in layout_script:
-        print("ERROR: book reader DOM order does not match the four-column desktop grid.", file=sys.stderr)
+    if "book.append(chapters.panel, section.panel, reader)" not in layout_script:
+        print("ERROR: book reader DOM must contain chapter navigation, section navigation, and document in that order.", file=sys.stderr)
         return 1
-    print("PASS: book reader DOM matches its chapter / gutter / section / document grid.")
+
+    stylesheet = (ROOT / "wiki-assets" / "brand.css").read_text(encoding="utf-8")
+    required_layout_rules = (
+        "grid-template-columns: 12.25rem 15.5rem minmax(0, 1fr);",
+        "grid-template-columns: 11rem 14rem minmax(0, 1fr);",
+        ".md-content__inner { width: 100%; max-width: none; margin: 0; padding: 0; }",
+    )
+    missing_layout_rules = [rule for rule in required_layout_rules if rule not in stylesheet]
+    if missing_layout_rules:
+        print(f"ERROR: three-column reader layout rules are missing: {missing_layout_rules}", file=sys.stderr)
+        return 1
+    if "84ch" in stylesheet or ".sep-book-gutter" in stylesheet:
+        print("ERROR: obsolete narrow reader width or spacer column remains in the stylesheet.", file=sys.stderr)
+        return 1
+    print("PASS: two compact navigation rails sit beside a full-width document reader.")
     print("PASS: expanded navigation tree; no pruning.")
     return 0
 

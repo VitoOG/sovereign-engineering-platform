@@ -36,16 +36,12 @@ html.sep-book-reader-active .md-main__inner {
 }
 .sep-book-shell {
   display: grid;
-  grid-template-columns: 13.5rem clamp(3rem, 10vw, 12rem) 19rem minmax(0, 1fr);
+  grid-template-columns: 12.25rem 15.5rem minmax(0, 1fr);
   align-items: start;
   width: 100%;
   max-width: 116rem;
   min-height: calc(100vh - 3rem);
   margin-inline: auto;
-}
-.sep-book-gutter {
-  min-width: 0;
-  pointer-events: none;
 }
 .sep-book-panel {
   position: sticky;
@@ -119,10 +115,15 @@ html.sep-book-reader-active .md-main__inner {
 }
 .sep-book-reader {
   min-width: 0;
-  padding: clamp(2rem, 4vw, 4.5rem) clamp(2rem, 5vw, 7rem) 7rem;
+  padding: clamp(2rem, 4vw, 4.5rem) clamp(1.5rem, 2.5vw, 3rem) 7rem;
 }
 .md-content { width: 100%; max-width: none; min-width: 0; margin: 0; }
-.md-content__inner { max-width: 84ch; margin: 0 auto; padding: 0; }
+.md-content__inner { width: 100%; max-width: none; margin: 0; padding: 0; }
+/* Keep prose readable without constraining tables and code to a narrow page column. */
+.md-typeset > p,
+.md-typeset > ul,
+.md-typeset > ol,
+.md-typeset > blockquote { max-width: 112ch; }
 .md-typeset { max-width: none; font-size: 1rem; line-height: 1.82; }
 .md-typeset h1 {
   margin: 0 0 1.35rem;
@@ -154,12 +155,11 @@ html.sep-book-reader-active .md-main__inner {
 .md-typeset details ul { margin-top: 0.25em; margin-bottom: 0.45em; }
 
 @media screen and (max-width: 82em) and (min-width: 64.01em) {
-  .sep-book-shell { grid-template-columns: 12.25rem clamp(2rem, 8vw, 7rem) 16rem minmax(0, 1fr); }
-  .sep-book-reader { padding-inline: clamp(1.4rem, 3vw, 3rem); }
+  .sep-book-shell { grid-template-columns: 11rem 14rem minmax(0, 1fr); }
+  .sep-book-reader { padding-inline: clamp(1.2rem, 2.2vw, 2rem); }
   .sep-book-panel { padding-inline: 0.65rem; }
 }
 @media screen and (max-width: 64em) {
-  .sep-book-gutter { display: none; }
   .sep-book-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .sep-book-panel {
     position: static;
@@ -190,7 +190,6 @@ html.sep-book-reader-active .md-main__inner {
   .sep-book-panel__body { padding: 0 0 0.8rem; }
   .sep-book-context { margin-top: 0.2rem; }
   .sep-book-reader { padding: 2.2rem clamp(1.2rem, 5vw, 3rem) 5rem; }
-  .md-content__inner { max-width: 84ch; }
 }
 @media screen and (max-width: 40em) {
   .md-header__inner { padding-inline: 0.9rem; }

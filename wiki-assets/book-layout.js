@@ -163,13 +163,8 @@
     reader.setAttribute("aria-label", "Document");
     reader.appendChild(content);
 
-    // The desktop grid intentionally reserves a variable gutter between
-    // the chapter rail and the active chapter contents panel.
-    const gutter = document.createElement("div");
-    gutter.className = "sep-book-gutter";
-    gutter.setAttribute("aria-hidden", "true");
-
-    book.append(chapters.panel, gutter, section.panel, reader);
+    // Keep both navigation rails together on the left; the document owns the remaining width.
+    book.append(chapters.panel, section.panel, reader);
     mainInner.prepend(book);
     primary.hidden = true;
     if (secondary) secondary.hidden = true;
