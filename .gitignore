@@ -16,3 +16,6 @@ frontend/.astro/
 .venv/
 __pycache__/
 *.py[cod]
+
+# Local browser verification captures
+.artifacts/
