@@ -1,0 +1,80 @@
+---
+import PortalLayout from "../../layouts/PortalLayout.astro";
+import { overview, sections, systemDomains } from "../../data/portal.mjs";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<PortalLayout
+  title="Инженерные системы для реального мира"
+  description={overview.descriptionRu}
+  lang="ru"
+  activeSection="overview"
+>
+  <section class="page-kicker">
+    <span class="eyebrow">SOVEREIGN ENGINEERING PLATFORM / 01</span>
+    <span class="kicker-rule"></span>
+    <span class="eyebrow">ОБЗОР СИСТЕМЫ / L0–L6</span>
+  </section>
+
+  <section class="hero">
+    <p class="hero-overline">ИНЖЕНЕРНАЯ АРХИТЕКТУРА / ПУБЛИЧНАЯ ВЕРСИЯ</p>
+    <h1>{overview.titleRu}</h1>
+    <p class="hero-lead">{overview.leadRu}</p>
+    <p class="hero-description">{overview.descriptionRu}</p>
+    <div class="hero-actions">
+      <a class="primary-action" href={base + "ru/architecture/"}>
+        Исследовать архитектуру <span aria-hidden="true">↗</span>
+      </a>
+      <a class="text-action" href={base + "ru/projects/"}>Смотреть проекты <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">01 / ИНФОРМАЦИОННАЯ МОДЕЛЬ</span>
+        <h2>Исследуйте SEP по направлениям</h2>
+      </div>
+      <p>Одна инженерная запись может отображаться в нескольких представлениях. Идентичность, происхождение и зрелость сохраняются.</p>
+    </div>
+    <div class="section-grid">
+      {sections.map((section) => (
+        <a class="section-card" href={base + "ru/" + section.id + "/"}>
+          <div class="card-topline">
+            <span class="eyebrow">{section.number} / {section.subtitleRu}</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>{section.labelRu}</h3>
+          <p>{section.descriptionRu}</p>
+          <span class="card-source">ИСТОЧНИК / {section.sourcePath}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block system-block">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">02 / СИСТЕМНОЕ ПРЕДСТАВЛЕНИЕ</span>
+        <h2>На стыке инженерных областей</h2>
+      </div>
+      <p>SEP связывает физические процессы, управление, инфраструктуру, данные и интеллектуальные компоненты, сохраняя границы их ответственности.</p>
+    </div>
+    <div class="domain-flow">
+      {systemDomains.map((domain, index) => (
+        <div class="domain-node">
+          <span class="domain-index">0{index + 1}</span>
+          <h3>{domain.labelRu}</h3>
+          <p>{domain.detailRu}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="statement-panel">
+    <div class="eyebrow">ПОЛИТИКА ДОКАЗАТЕЛЬСТВ / ОГРАНИЧЕНИЕ</div>
+    <p>SEP — инженерная архитектура и система доказательств. Описанный проект, публичный исходный код, успешная программная проверка и физически верифицированная система являются разными уровнями доказательств.</p>
+    <a href="https://github.com/VitoOG/sovereign-engineering-platform/blob/main/docs/PUBLICATION_BOUNDARY.md" target="_blank" rel="noreferrer">Политика публикации <span aria-hidden="true">↗</span></a>
+  </section>
+</PortalLayout>

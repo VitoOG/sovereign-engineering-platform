@@ -1,0 +1,63 @@
+name: SEP Engineering Portal Preview
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
+      - ".github/workflows/portal-preview.yml"
+  push:
+    branches:
+      - feature/sep-engineering-portal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sep-portal-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static portal preview
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify required routes
+        run: |
+          test -s dist/index.html
+          test -s dist/ru/index.html
+          test -s dist/architecture/index.html
+          test -s dist/ru/architecture/index.html
+          test -s dist/projects/index.html
+          test -s dist/case-studies/index.html
+          test -s dist/evidence/index.html
+          test -s dist/engineering/index.html
+          test -s dist/knowledge/index.html
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sep-engineering-portal-preview
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 7

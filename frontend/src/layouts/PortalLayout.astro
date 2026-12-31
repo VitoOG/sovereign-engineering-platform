@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+import { sections } from "../data/portal.mjs";
+
+const {
+  title = "SEP Engineering Portal",
+  description = "Sovereign Engineering Platform",
+  lang = "en",
+  activeSection = "",
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const isRu = lang === "ru";
+const homeHref = base + (isRu ? "ru/" : "");
+const sectionHref = (id) => base + (isRu ? "ru/" : "") + id + "/";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#10130f" />
+    <title>{title} — SEP</title>
+  </head>
+  <body>
+    <div class="portal-shell">
+      <header class="topbar">
+        <a class="brand" href={homeHref} aria-label="SEP Engineering Portal home">
+          <span class="brand-mark">S</span>
+          <span class="brand-copy">
+            <strong>SEP</strong>
+            <small>ENGINEERING PORTAL</small>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <span class="topbar-context">SOVEREIGN ENGINEERING PLATFORM / 01</span>
+          <nav class="locale-switch" aria-label={isRu ? "Выбор языка" : "Language selector"}>
+            <a href={base} aria-current={!isRu ? "page" : undefined}>EN</a>
+            <a href={base + "ru/"} aria-current={isRu ? "page" : undefined}>RU</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="portal-frame">
+        <aside class="sidebar">
+          <div class="sidebar-heading">{isRu ? "НАВИГАЦИЯ" : "NAVIGATION"}</div>
+          <nav class="primary-nav" aria-label={isRu ? "Основная навигация" : "Primary navigation"}>
+            <a class:list={["nav-link", { active: activeSection === "overview" }]} href={homeHref}>
+              <span class="nav-index">00</span>
+              <span>{isRu ? "Обзор" : "Overview"}</span>
+            </a>
+            {sections.map((section) => (
+              <a class:list={["nav-link", { active: activeSection === section.id }]} href={sectionHref(section.id)}>
+                <span class="nav-index">{section.number}</span>
+                <span>{isRu ? section.labelRu : section.label}</span>
+              </a>
+            ))}
+          </nav>
+          <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span>{isRu ? "ПУБЛИЧНАЯ ВЕРСИЯ" : "PUBLIC EDITION"}</span>
+          </div>
+        </aside>
+
+        <main class="main-content" id="main-content">
+          <slot />
+        </main>
+
+        <aside class="context-rail">
+          <div class="rail-block">
+            <div class="eyebrow">{isRu ? "ПЛАТФОРМА" : "PLATFORM"}</div>
+            <p class="rail-title">Sovereign Engineering Platform</p>
+            <p class="rail-copy">{isRu ? "Архитектура, инженерные методы и доказательная база." : "Architecture, engineering methods and evidence framework."}</p>
+          </div>
+          <div class="rail-block">
+            <div class="eyebrow">{isRu ? "ПРИНЦИПЫ" : "OPERATING PRINCIPLES"}</div>
+            <ul class="principle-list">
+              <li>Local-first</li>
+              <li>Deterministic</li>
+              <li>Evidence-driven</li>
+              <li>Failure-aware</li>
+            </ul>
+          </div>
+          <div class="rail-block rail-note">
+            <div class="eyebrow">{isRu ? "ГРАНИЦА" : "PUBLICATION BOUNDARY"}</div>
+            <p>{isRu ? "Архитектурное описание не является доказательством реализации или физической верификации." : "An architecture description is not proof of implementation or physical verification."}</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <span>SEP / ENGINEERING PORTAL</span>
+        <span>{isRu ? "АРХИТЕКТУРА · ИНТЕГРАЦИЯ · ДОКАЗАТЕЛЬСТВА" : "ARCHITECTURE · INTEGRATION · EVIDENCE"}</span>
+      </footer>
+    </div>
+  </body>
+</html>
