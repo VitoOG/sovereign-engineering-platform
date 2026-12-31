@@ -352,9 +352,9 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   stroke-width: 1.5px !important;
 }
 .diagram-canvas svg .cluster rect {
-  fill: #172117 !important;
-  stroke: #86a66c !important;
-  stroke-width: 1.5px !important;
+  fill: transparent !important;
+  stroke: #536448 !important;
+  stroke-width: 1px !important;
 }
 .diagram-canvas svg .edgeLabel rect {
   fill: #11180f !important;
