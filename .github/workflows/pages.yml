@@ -56,6 +56,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/build_wiki_source.py
+        - name: Stage Russian translations
+          run: python tools/build_wiki_translations.py
 
       - name: Build site and validate links
         run: mkdocs build --strict

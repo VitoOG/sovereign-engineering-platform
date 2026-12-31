@@ -208,6 +208,7 @@ theme:
         name: Switch to light mode
 
 extra_css:
+  - wiki-assets/editorial-theme.css
   - stylesheets/brand.css
 
 extra_javascript:
@@ -216,7 +217,28 @@ extra_javascript:
 plugins:
   - search:
       lang: en
-
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: ru
+          name: Русский
+          build: true
+          nav_translations:
+            Start: Начало
+            Directory: Указатель
+            Library: Библиотека
+            Projects: Проекты
+            Architecture: Архитектура
+            "Case Studies": "Инженерные кейсы"
+            Engineering: Инженерия
+            Evidence: Доказательства
 markdown_extensions:
   - admonition
   - attr_list
