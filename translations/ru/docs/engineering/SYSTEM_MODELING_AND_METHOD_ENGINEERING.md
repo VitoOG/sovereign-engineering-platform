@@ -247,7 +247,7 @@ INVENTORY → BASELINE → BACKUP / BRANCH → STAGE → BUILD → VERIFY → AC
 Связанные материалы:
 
 - [Инженерная методика и доказательные этапы](ENGINEERING_METHOD_AND_EVIDENCE_GATES.md)
-- [Модель доказательств](../../../../architecture/evidence/EVIDENCE_MODEL.md)
-- [Модель отказов и восстановления](../../../../architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md)
-- [Справочная архитектура CEA / CPBS](../../../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
-- [Справочник по измерениям и инструментированию](../../../../architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md)
+- [Модель доказательств](../../architecture/evidence/EVIDENCE_MODEL.md)
+- [Модель отказов и восстановления](../../architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md)
+- [Справочная архитектура CEA / CPBS](../../architecture/cps/CEA_CPS_REFERENCE_ARCHITECTURE.md)
+- [Справочник по измерениям и инструментированию](../../architecture/cps/MEASUREMENT_AND_INSTRUMENTATION_REFERENCE.md)
