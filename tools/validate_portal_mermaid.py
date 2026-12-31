@@ -45,30 +45,38 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
     if 'layout: "dagre"' not in layout or 'look: "classic"' not in layout:
         raise RuntimeError("Mermaid must explicitly use the classic Dagre layout and classic look to preserve the original SEP graph geometry.")
-    if "rankSpacing: 20" not in layout or "nodeSpacing: 18" not in layout:
-        raise RuntimeError("Mermaid node/rank spacing must use the readable compact profile.")
+    if "rankSpacing: 10" not in layout or "nodeSpacing: 8" not in layout or "diagramPadding: 4" not in layout:
+        raise RuntimeError("Mermaid node/rank spacing and diagram padding must remain compact.")
     if "flowchart: {" not in layout or "useMaxWidth: false" not in layout or "sequence: { useMaxWidth: false }" not in layout:
         raise RuntimeError("Mermaid diagrams must preserve their intrinsic geometry instead of scaling down.")
     if 'theme: "base"' not in layout or 'lineColor: "#c5df9d"' not in layout:
         raise RuntimeError("Mermaid must use the explicit high-contrast documentation palette.")
-    if 'fontSize: "16px"' not in layout or "wrappingWidth: 150" not in layout:
-        raise RuntimeError("Mermaid node labels must use the readable 16px profile with a compact wrapping width.")
+    if 'fontSize: "16px"' not in layout or "wrappingWidth: 132" not in layout or "minNodeWidth: 92" not in layout:
+        raise RuntimeError("Mermaid nodes must keep readable labels without excessive minimum width.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
     if 'className = "diagram-expand"' in layout or 'figure.classList.toggle("is-expanded")' in layout:
         raise RuntimeError("Mermaid diagram cards must not use a separate internal expand/scroll mode.")
+    if 'className = "diagram-caption"' in layout or "figure.append(canvas, details)" not in layout:
+        raise RuntimeError("Mermaid diagrams must not add a redundant full-width caption shell.")
     if 'svgElement.removeAttribute("height")' not in layout or 'svgElement.removeAttribute("width")' not in layout:
         raise RuntimeError("Mermaid SVG must not retain forced width/height attributes.")
     if 'Math.ceil(viewBoxWidth) + "px"' not in layout or 'max(100%, var(--diagram-natural-width))' not in layout:
         raise RuntimeError("Mermaid SVG must retain natural viewBox width without downscaling.")
     if 'canvas.dataset.orientation =' in layout:
         raise RuntimeError("Diagram orientation must not force a fixed card aspect ratio.")
+    card_rule = re.search(r"\.diagram-card\s*\{([^}]*)\}", styles)
     canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
     svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
-    if not canvas_rule or not svg_rule:
-        raise RuntimeError("Mermaid natural-height canvas or responsive SVG CSS rule is missing.")
+    if not card_rule or not canvas_rule or not svg_rule:
+        raise RuntimeError("Mermaid frameless card, natural-height canvas or responsive SVG CSS rule is missing.")
+    card_css = card_rule.group(1)
     canvas_css = canvas_rule.group(1)
     svg_css = svg_rule.group(1)
+    if "border: 0" not in card_css or "background: transparent" not in card_css or "padding: 0" not in card_css:
+        raise RuntimeError("Mermaid wrapper must not render as a large empty bordered panel.")
+    if "padding: 0" not in canvas_css or "background: transparent" not in canvas_css:
+        raise RuntimeError("Mermaid canvas must not add a padded dark shell around the graph.")
     if "overflow-x: auto" not in canvas_css or "overflow-y: hidden" not in canvas_css:
         raise RuntimeError("Mermaid canvas must provide horizontal scrolling without vertical clipping.")
     if "max(100%, var(--diagram-natural-width))" not in svg_css or "max-width: none" not in svg_css or "height: auto" not in svg_css:
