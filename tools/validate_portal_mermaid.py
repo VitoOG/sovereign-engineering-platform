@@ -43,8 +43,8 @@ def validate() -> tuple[int, int]:
     styles = STYLES.read_text(encoding="utf-8")
     if 'import mermaid from "mermaid"' not in layout or "mermaid.render(" not in layout:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
-    if 'layout: "dagre"' not in layout:
-        raise RuntimeError("Mermaid must explicitly use the classic Dagre layout to preserve the original SEP graph geometry.")
+    if 'layout: "dagre"' not in layout or 'look: "classic"' not in layout:
+        raise RuntimeError("Mermaid must explicitly use the classic Dagre layout and classic look to preserve the original SEP graph geometry.")
     if "rankSpacing: 18" not in layout or "nodeSpacing: 20" not in layout:
         raise RuntimeError("Mermaid node/rank spacing must be explicitly compact.")
     if "flowchart: {" not in layout or "useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true }" not in layout:
