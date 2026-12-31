@@ -25,7 +25,7 @@ A link between surfaces expresses a documented relationship. It does not imply s
 - Links to public source repositories, exact commits, publicly accessible tests, and workflow records.
 - Competency statements supported by public artifacts.
 - Explicit non-claims, unresolved requirements, and future verification gates.
-- Sanitized summaries of private work only after a separate disclosure review and where the summary cannot identify confidential targets, customers, programs, findings, or evidence.
+- Sanitized summaries of private work only after a separate disclosure review and where the summary cannot identify confidential targets, customers, programs, findings, or evidence. The [Web3 Security Research & Cybersecurity Portfolio](SECURITY_RESEARCH_PORTFOLIO.md) is a dated, anonymized aggregate and does not expose target-level evidence.
 
 ## Private and Confidential Content
 
