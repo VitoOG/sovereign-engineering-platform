@@ -144,6 +144,11 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
             startOnLoad: false,
             securityLevel: "strict",
             theme: "dark",
+            // Mermaid v12 defaults to ELK; pin classic Dagre to preserve the original SEP geometry.
+            layout: "dagre",
+            nodeSpacing: 20,
+            rankSpacing: 18,
+            diagramPadding: 8,
             themeVariables: {
               background: "#0c0f0b",
               primaryColor: "#1e261c",
@@ -160,8 +165,16 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               fontFamily: "Manrope, sans-serif",
               fontSize: "14px"
             },
-            flowchart: { useMaxWidth: false, htmlLabels: false, curve: "linear" },
-            sequence: { useMaxWidth: false }
+            flowchart: {
+              useMaxWidth: true,
+              htmlLabels: false,
+              nodeSpacing: 20,
+              rankSpacing: 18,
+              diagramPadding: 8,
+              wrappingWidth: 180,
+              curve: "linear"
+            },
+            sequence: { useMaxWidth: true }
           });
 
           for (let index = 0; index < candidates.length; index += 1) {
@@ -179,21 +192,6 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
             canvas.id = "sep-diagram-" + (index + 1);
             canvas.setAttribute("aria-live", "polite");
             canvas.dataset.renderState = "pending";
-
-            const expandButton = document.createElement("button");
-            expandButton.type = "button";
-            expandButton.className = "diagram-expand";
-            expandButton.setAttribute("aria-controls", canvas.id);
-            expandButton.setAttribute("aria-expanded", "false");
-            expandButton.textContent = document.documentElement.lang === "ru" ? "Развернуть" : "Expand";
-            expandButton.addEventListener("click", () => {
-              const expanded = figure.classList.toggle("is-expanded");
-              expandButton.setAttribute("aria-expanded", String(expanded));
-              expandButton.textContent = expanded
-                ? (document.documentElement.lang === "ru" ? "Свернуть" : "Collapse")
-                : (document.documentElement.lang === "ru" ? "Развернуть" : "Expand");
-            });
-            caption.append(expandButton);
 
             const loading = document.createElement("p");
             loading.className = "diagram-loading";
@@ -222,13 +220,12 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               svgElement.setAttribute("role", "img");
               svgElement.setAttribute("preserveAspectRatio", "xMinYMin meet");
               svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
-              // Keep Mermaid's intrinsic SVG dimensions. The viewport, not the document,
-              // owns overflow for tall or wide diagrams.
+              // The complete diagram remains in normal document flow. CSS scales it
+              // proportionally to the reader column; the page owns vertical scrolling.
               svgElement.style.removeProperty("max-width");
               svgElement.style.removeProperty("width");
               svgElement.style.removeProperty("height");
               svgElement.style.setProperty("display", "block");
-              svgElement.style.setProperty("margin", "0 auto");
               if (bindFunctions) bindFunctions(canvas);
               loading.remove();
               canvas.dataset.renderState = "rendered";
