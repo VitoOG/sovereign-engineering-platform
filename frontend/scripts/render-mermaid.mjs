@@ -17,15 +17,16 @@ const MERMAID_CONFIG = path.join(FRONTEND, "mermaid.config.json");
 const PUPPETEER_CONFIG = path.join(FRONTEND, "puppeteer.config.json");
 const ASTRO_CONFIG = path.join(FRONTEND, "astro.config.mjs");
 const MMD_BIN = path.join(FRONTEND, "node_modules", ".bin", process.platform === "win32" ? "mmdc.cmd" : "mmdc");
+const TICK = String.fromCharCode(96);
 const MERMAID_FENCE_RE = new RegExp(
-  "^([ \\\\t]{0,3})(\\\\x60{3,}|~{3,})[ \\\\t]*mermaid(?:[ \\\\t]+[^\\\\r\\\\n]*)?[ \\\\t]*\\\\r?\\\\n([\\\\s\\\\S]*?)^\\\\1\\\\2[ \\\\t]*$",
+  "^([ \\t]{0,3})(" + TICK + "{3})[ \\t]*mermaid[ \\t]*\\r?\\n([\\s\\S]*?)^\\1\\2[ \\t]*$",
   "gim"
 );
 
 const astroConfig = await readFile(ASTRO_CONFIG, "utf8");
-const baseMatch = astroConfig.match(/base\\s*:\\s*["']([^"']+)["']/);
+const baseMatch = astroConfig.match(/base:\s*["']([^"']+)["']/);
 if (!baseMatch) throw new Error("Astro base path not found in astro.config.mjs.");
-const BASE_PATH = baseMatch[1].replace(/\\/+$/, "");
+const BASE_PATH = baseMatch[1].replace(/\/+$/, "");
 if (!BASE_PATH.startsWith("/")) throw new Error("Astro base path must start with '/'.");
 
 async function exists(file) {
@@ -59,29 +60,29 @@ function escapeHtml(value) {
 }
 
 function setAttribute(tag, name, value) {
-  const attribute = new RegExp("\\\\s" + name + "\\\\s*=\\\\s*(?:\\"[^\\"]*\\"|'[^']*'|[^\\\\s>]+)", "i");
-  if (attribute.test(tag)) return tag.replace(attribute, " " + name + "=\\"" + value + "\\"");
-  return tag.replace(/\\\\/?>$/, (close) => " " + name + "=\\"" + value + "\\"" + close);
+  const attribute = new RegExp("\\s" + name + "\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s>]+)", "i");
+  if (attribute.test(tag)) return tag.replace(attribute, " " + name + "=\"" + value + "\"");
+  return tag.replace(/\/?>$/, (close) => " " + name + "=\"" + value + "\"" + close);
 }
 
 function normalizeSvg(svg, sourceLabel) {
-  const rootMatch = svg.match(/<svg\\\\b[^>]*>/i);
+  const rootMatch = svg.match(/<svg\b[^>]*>/i);
   if (!rootMatch) throw new Error("Mermaid CLI output has no SVG root for " + sourceLabel + ".");
   let root = rootMatch[0];
-  const viewBoxMatch = root.match(/\\\\bviewBox\\\\s*=\\\\s*(["'])(.*?)\\\\1/i);
+  const viewBoxMatch = root.match(/\bviewBox\s*=\s*(["'])(.*?)\1/i);
   if (!viewBoxMatch) throw new Error("Mermaid CLI output has no viewBox for " + sourceLabel + ".");
-  const viewBoxValues = viewBoxMatch[2].trim().split(/[ ,\\\\t\\\\r\\\\n]+/).map(Number);
+  const viewBoxValues = viewBoxMatch[2].trim().split(/[,\s]+/).map(Number);
   if (viewBoxValues.length !== 4 || !viewBoxValues.every(Number.isFinite) || viewBoxValues[2] <= 0 || viewBoxValues[3] <= 0) {
     throw new Error("Mermaid CLI output has an invalid viewBox for " + sourceLabel + ".");
   }
+
   const width = Math.ceil(viewBoxValues[2]);
   const height = Math.ceil(viewBoxValues[3]);
-
-  const styleMatch = root.match(/\\\\bstyle\\\\s*=\\\\s*(["'])(.*?)\\\\1/i);
+  const styleMatch = root.match(/\bstyle\s*=\s*(["'])(.*?)\1/i);
   if (styleMatch) {
     const cleanedStyle = styleMatch[2]
       .split(";")
-      .filter((rule) => !/^\\\\s*(?:width|height|max-width|max-height)\\\\s*:/i.test(rule))
+      .filter((rule) => !/^\s*(?:width|height|max-width|max-height)\s*:/i.test(rule))
       .join(";")
       .trim();
     root = setAttribute(root, "style", cleanedStyle);
@@ -90,16 +91,12 @@ function normalizeSvg(svg, sourceLabel) {
   root = setAttribute(root, "height", String(height));
   root = setAttribute(root, "preserveAspectRatio", "xMinYMin meet");
 
-  return {
-    svg: svg.replace(rootMatch[0], root),
-    width,
-    height
-  };
+  return { svg: svg.replace(rootMatch[0], root), width, height };
 }
 
 function makeFilename(locale, relativePath, index) {
   const stem = relativePath
-    .replace(/\\\\.md$/i, "")
+    .replace(/\.md$/i, "")
     .replace(/[^a-zA-Z0-9._-]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 64) || "document";
@@ -122,7 +119,7 @@ function makeFigure(item, locale) {
     "    <pre><code>" + escapeHtml(item.source) + "</code></pre>",
     "  </details>",
     "</figure>"
-  ].join("\\n");
+  ].join("\n");
 }
 
 async function runRenderer(args) {
@@ -135,7 +132,7 @@ async function runRenderer(args) {
     child.on("error", (error) => reject(new Error("Unable to start Mermaid CLI: " + error.message)));
     child.on("close", (code) => {
       if (code === 0) resolve();
-      else reject(new Error("Mermaid CLI exited with status " + code + ".\\n" + stdout + "\\n" + stderr));
+      else reject(new Error("Mermaid CLI exited with status " + code + ".\n" + stdout + "\n" + stderr));
     });
   });
 }
@@ -175,11 +172,10 @@ async function main() {
     await mkdir(artefactsDir, { recursive: true });
 
     let sequence = 0;
-    const fence = String.fromCharCode(96).repeat(3);
     const masterMarkdown = documents.flatMap((document) => document.diagrams.map((diagram) => {
       sequence += 1;
-      return "<!-- SEP diagram " + sequence + " -->\\n" + fence + "mermaid\\n" + diagram.source + "\\n" + fence;
-    })).join("\\n\\n") + "\\n";
+      return "<!-- SEP diagram " + sequence + " -->\n" + TICK + TICK + TICK + "mermaid\n" + diagram.source + "\n" + TICK + TICK + TICK;
+    })).join("\n\n") + "\n";
     await writeFile(inputFile, masterMarkdown, "utf8");
 
     await runRenderer([
@@ -196,9 +192,9 @@ async function main() {
     const svgFiles = (await readdir(artefactsDir))
       .filter((name) => name.toLowerCase().endsWith(".svg"))
       .sort((a, b) => {
-        const ai = Number((a.match(/-(\\\\d+)\\\\.svg$/i) || [])[1] || 0);
-        const bi = Number((b.match(/-(\\\\d+)\\\\.svg$/i) || [])[1] || 0);
-        return ai - bi || a.localeCompare(b);
+        const aIndex = Number((a.match(/-(\d+)\.svg$/i) || [])[1] || 0);
+        const bIndex = Number((b.match(/-(\d+)\.svg$/i) || [])[1] || 0);
+        return aIndex - bIndex || a.localeCompare(b);
       });
     if (svgFiles.length !== totalDiagrams) {
       throw new Error("Mermaid CLI generated " + svgFiles.length + " SVG files for " + totalDiagrams + " fenced diagrams.");
@@ -225,7 +221,7 @@ async function main() {
         const item = document.rendered[localIndex];
         if (!item) throw new Error("Missing rendered SVG for " + document.relativePath + ".");
         localIndex += 1;
-        return makeFigure(item, document.locale) + "\\n";
+        return makeFigure(item, document.locale) + "\n";
       });
       if (localIndex !== document.diagrams.length) {
         throw new Error("Markdown replacement count mismatch in " + document.relativePath + ".");
