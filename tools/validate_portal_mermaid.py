@@ -2,7 +2,9 @@
 """Check that Mermaid source survives Markdown rendering and a local runtime is bundled."""
 from __future__ import annotations
 
+import json
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -75,6 +77,7 @@ def validate() -> tuple[int, int]:
     pages = sorted(DIST.rglob("*.html"))
     total = 0
     failures: list[str] = []
+    mermaid_sources: list[str] = []
     for page in pages:
         parser = MermaidCollector()
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
@@ -85,6 +88,49 @@ def validate() -> tuple[int, int]:
                 continue
             if not any(token in source for token in ("flowchart", "graph ", "sequenceDiagram", "stateDiagram", "classDiagram", "erDiagram", "gantt", "mindmap", "journey", "pie ")):
                 failures.append(f"{page.relative_to(DIST)}: Mermaid block {index} has no recognized diagram declaration")
+                continue
+            mermaid_sources.append(source)
+
+    # Parse every retained Mermaid block with the exact Mermaid package installed
+    # for the Portal build. Presence-only checks do not detect invalid graph syntax.
+    node_script = r"""
+import mermaid from "mermaid";
+let input = "";
+for await (const chunk of process.stdin) input += chunk;
+const sources = JSON.parse(input);
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: "strict",
+  theme: "dark",
+  look: "classic",
+  layout: "dagre",
+  flowchart: { useMaxWidth: true, htmlLabels: false, curve: "linear" }
+});
+const errors = [];
+for (let index = 0; index < sources.length; index += 1) {
+  try {
+    await mermaid.parse(sources[index]);
+  } catch (error) {
+    errors.push({ index: index + 1, message: String(error) });
+  }
+}
+if (errors.length) {
+  process.stderr.write(JSON.stringify(errors, null, 2) + "\\n");
+  process.exitCode = 1;
+} else {
+  process.stdout.write("Parsed " + sources.length + " Mermaid source blocks with the pinned runtime.\\n");
+}
+"""
+    parsed = subprocess.run(
+        ["node", "--input-type=module", "-e", node_script],
+        cwd=ROOT / "frontend",
+        input=json.dumps(mermaid_sources, ensure_ascii=False),
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if parsed.returncode:
+        raise RuntimeError("Mermaid syntax parsing failed with the pinned runtime:\\n" + parsed.stderr.strip())
 
     bundles = list((DIST / "_astro").glob("*.js")) if (DIST / "_astro").is_dir() else []
     bundled_runtime = any("mermaid" in file.read_text(encoding="utf-8", errors="ignore").lower() for file in bundles)
