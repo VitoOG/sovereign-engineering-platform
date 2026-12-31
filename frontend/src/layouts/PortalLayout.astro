@@ -9,6 +9,7 @@ const {
   activeSection = "",
   currentPath = "",
   documentMeta = null,
+  translationMeta = null,
   headings = [],
 } = Astro.props;
 
@@ -73,6 +74,17 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
                   : (isRu ? "Временная идентичность по пути исходного файла." : "Path-derived legacy identity; registry review pending.")}</p>
                 {documentMeta.artifact_type && <p class="rail-copy">{documentMeta.artifact_type}</p>}
               </div>
+              {isRu && (
+                <div class="rail-block">
+                  <div class="eyebrow">ЯЗЫКОВАЯ ВЕРСИЯ</div>
+                  <p class="rail-title">{translationMeta ? "Русский перевод" : "Оригинал EN"}</p>
+                  <p class="rail-copy">{translationMeta
+                    ? "Перевод подключён к канонической записи SEP."
+                    : "Перевод для этой записи отсутствует; показан исходный английский текст."}</p>
+                  {translationMeta?.path && <p class="rail-mono">RU / {translationMeta.path}</p>}
+                  {translationMeta?.blob_sha && <p class="rail-mono">RU BLOB {translationMeta.blob_sha.slice(0, 12)}</p>}
+                </div>
+              )}
               <div class="rail-block">
                 <div class="eyebrow">{isRu ? "ПРОИСХОЖДЕНИЕ" : "PROVENANCE"}</div>
                 {documentMeta.source_url
@@ -120,5 +132,103 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
         <span>{isRu ? "АРХИТЕКТУРА · ИНТЕГРАЦИЯ · ДОКАЗАТЕЛЬСТВА" : "ARCHITECTURE · INTEGRATION · EVIDENCE"}</span>
       </footer>
     </div>
+
+    <script is:inline type="module">
+      const renderSepDiagrams = async () => {
+        const candidates = Array.from(document.querySelectorAll(".doc-body pre[data-language='mermaid']"));
+        if (!candidates.length) return;
+
+        try {
+          const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs");
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: "dark",
+            themeVariables: {
+              background: "#0c0f0b",
+              primaryColor: "#1e261c",
+              primaryBorderColor: "#536448",
+              primaryTextColor: "#edf0e8",
+              lineColor: "#b9d58e",
+              secondaryColor: "#151a14",
+              tertiaryColor: "#10130f",
+              mainBkg: "#1e261c",
+              nodeBorder: "#71885d",
+              clusterBkg: "#151a14",
+              clusterBorder: "#536448",
+              edgeLabelBackground: "#151a14",
+              fontFamily: "Manrope, sans-serif",
+              fontSize: "14px"
+            },
+            flowchart: { useMaxWidth: false, htmlLabels: false, curve: "linear" },
+            sequence: { useMaxWidth: false }
+          });
+
+          for (let index = 0; index < candidates.length; index += 1) {
+            const original = candidates[index];
+            const source = original.querySelector("code")?.textContent || original.textContent || "";
+            const figure = document.createElement("figure");
+            figure.className = "diagram-card";
+
+            const caption = document.createElement("figcaption");
+            caption.className = "diagram-caption";
+            caption.textContent = document.documentElement.lang === "ru" ? "ИНЖЕНЕРНАЯ ДИАГРАММА" : "ENGINEERING DIAGRAM";
+
+            const canvas = document.createElement("div");
+            canvas.className = "diagram-canvas";
+            canvas.setAttribute("aria-live", "polite");
+
+            const details = document.createElement("details");
+            details.className = "diagram-source";
+            const summary = document.createElement("summary");
+            summary.textContent = document.documentElement.lang === "ru" ? "Исходный код Mermaid" : "Mermaid source";
+            const sourcePre = document.createElement("pre");
+            const sourceCode = document.createElement("code");
+            sourceCode.textContent = source;
+            sourcePre.append(sourceCode);
+            details.append(summary, sourcePre);
+            figure.append(caption, canvas, details);
+            original.replaceWith(figure);
+
+            try {
+              const { svg, bindFunctions } = await mermaid.render("sep-mermaid-" + (index + 1), source);
+              canvas.innerHTML = svg;
+              const svgElement = canvas.querySelector("svg");
+              if (svgElement) {
+                svgElement.setAttribute("role", "img");
+                svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
+              }
+              if (bindFunctions) bindFunctions(canvas);
+              figure.classList.add("is-rendered");
+            } catch (error) {
+              figure.classList.add("is-error");
+              const message = document.createElement("p");
+              message.className = "diagram-error";
+              message.textContent = document.documentElement.lang === "ru"
+                ? "Не удалось построить график. Исходный Mermaid-код доступен ниже."
+                : "Diagram rendering failed. The Mermaid source is available below.";
+              canvas.replaceWith(message);
+              details.open = true;
+            }
+          }
+        } catch (error) {
+          candidates.forEach((original) => {
+            original.classList.add("diagram-unavailable");
+            const note = document.createElement("p");
+            note.className = "diagram-error";
+            note.textContent = document.documentElement.lang === "ru"
+              ? "Библиотека Mermaid недоступна. Ниже сохранён исходный код диаграммы."
+              : "Mermaid is unavailable. The original diagram source is preserved below.";
+            original.before(note);
+          });
+        }
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderSepDiagrams, { once: true });
+      } else {
+        renderSepDiagrams();
+      }
+    </script>
   </body>
 </html>
