@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify build-time Mermaid SVG output, preserved source, and intrinsic dimensions."""
+"""Verify build-time Mermaid SVG output, source preservation, and intrinsic dimensions."""
 from __future__ import annotations
 
 import math
@@ -20,9 +20,14 @@ DOC_ROOTS = (
 LAYOUT = FRONTEND / "src" / "layouts" / "PortalLayout.astro"
 STYLES = FRONTEND / "src" / "styles" / "global.css"
 ASTRO_CONFIG = FRONTEND / "astro.config.mjs"
-BASE_MATCH = re.search(r"""base\s*:\s*["']([^"']+)["']""", ASTRO_CONFIG.read_text(encoding="utf-8"))
+BASE_MATCH = re.search(r"""base:\s*["']([^"']+)["']""", ASTRO_CONFIG.read_text(encoding="utf-8"))
 BASE_PATH = BASE_MATCH.group(1).rstrip("/") if BASE_MATCH else ""
-MERMAID_FENCE = re.compile(r"^ {0,3}(\\x60{3,}|~{3,})[ \t]*mermaid(?:[ \t]+[^\r\n]*)?[ \t]*\r?\n([\s\S]*?)^\1[ \t]*$", re.I | re.M)
+TICK = chr(96)
+FENCE = re.escape(TICK * 3)
+MERMAID_FENCE = re.compile(
+    r"^ {0,3}" + FENCE + r"[ \t]*mermaid[ \t]*\r?\n([\s\S]*?)^ {0,3}" + FENCE + r"[ \t]*$",
+    re.I | re.M,
+)
 
 
 class DiagramCollector(HTMLParser):
@@ -70,7 +75,7 @@ def validate_canonical_sources() -> None:
     )
     for file, is_ru in canonical:
         content = file.read_text(encoding="utf-8")
-        diagrams = re.findall(r"\\x60{3}mermaid\s*([\s\S]*?)\\x60{3}", content)
+        diagrams = re.findall(FENCE + r"mermaid\s*([\s\S]*?)" + FENCE, content)
         if len(diagrams) < 2:
             raise RuntimeError(f"Canonical architecture diagrams are missing: {file.relative_to(ROOT)}")
         flow = diagrams[0]
@@ -100,7 +105,7 @@ def validate_svg(file: Path) -> None:
     view_box = root.attrib.get("viewBox")
     if not view_box:
         raise RuntimeError(f"SVG has no viewBox: {file.name}")
-    values = [float(value) for value in re.split(r"[\\s,]+", view_box.strip()) if value]
+    values = [float(value) for value in re.split(r"[\s,]+", view_box.strip()) if value]
     if len(values) != 4 or not all(math.isfinite(value) for value in values) or values[2] <= 0 or values[3] <= 0:
         raise RuntimeError(f"SVG has an invalid viewBox: {file.name}")
     try:
@@ -148,7 +153,8 @@ def validate() -> tuple[int, int]:
 
     pages = sorted(DIST.rglob("*.html"))
     references: set[str] = set()
-    figures = source_blocks = 0
+    figures = 0
+    source_blocks = 0
     failures: list[str] = []
     for page in pages:
         parser = DiagramCollector()
