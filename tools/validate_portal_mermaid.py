@@ -77,6 +77,8 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid wrapper must not render as a large empty bordered panel.")
     if "padding: 0" not in canvas_css or "background: transparent" not in canvas_css:
         raise RuntimeError("Mermaid canvas must not add a padded dark shell around the graph.")
+    if ".cluster rect" not in styles or "fill: transparent !important" not in styles:
+        raise RuntimeError("Mermaid subgraph groups must not render as large filled empty boxes.")
     if "overflow-x: auto" not in canvas_css or "overflow-y: hidden" not in canvas_css:
         raise RuntimeError("Mermaid canvas must provide horizontal scrolling without vertical clipping.")
     if "max(100%, var(--diagram-natural-width))" not in svg_css or "max-width: none" not in svg_css or "height: auto" not in svg_css:
