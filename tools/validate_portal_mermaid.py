@@ -45,10 +45,12 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
     if 'layout: "dagre"' not in layout or 'look: "classic"' not in layout:
         raise RuntimeError("Mermaid must explicitly use the classic Dagre layout and classic look to preserve the original SEP graph geometry.")
-    if "rankSpacing: 18" not in layout or "nodeSpacing: 20" not in layout:
+    if "rankSpacing: 14" not in layout or "nodeSpacing: 14" not in layout:
         raise RuntimeError("Mermaid node/rank spacing must be explicitly compact.")
     if "flowchart: {" not in layout or "useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true }" not in layout:
         raise RuntimeError("Mermaid diagrams must scale proportionally to the document width.")
+    if 'fontSize: "16px"' not in layout or "wrappingWidth: 140" not in layout:
+        raise RuntimeError("Mermaid node labels must use the readable 16px profile with a compact wrapping width.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
     if 'className = "diagram-expand"' in layout or 'figure.classList.toggle("is-expanded")' in layout:
