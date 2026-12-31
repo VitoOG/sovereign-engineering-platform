@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "frontend/**"
+      - "translations/ru/**"
       - "tools/build_wiki_source.py"
       - "tools/stage_portal_content.py"
       - "tools/validate_portal_routes.py"
@@ -14,6 +15,8 @@ on:
       - "tests/test_portal_content_staging.py"
       - "tests/test_portal_route_validation.py"
       - "tests/test_portal_links_validation.py"
+      - "tools/validate_portal_mermaid.py"
+      - "tools/validate_portal_locales.py"
       - "wiki-sources.json"
       - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
       - ".github/workflows/portal-preview.yml"
@@ -60,6 +63,9 @@ jobs:
           PYTHONPATH: .
         run: python3 -m unittest discover -s tests -p 'test_portal_*.py'
 
+      - name: Generate lockfile for pinned frontend dependencies
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
 
@@ -72,6 +78,14 @@ jobs:
         working-directory: .
         run: python3 tools/validate_portal_links.py
 
+      - name: Verify Mermaid diagrams and local renderer
+        working-directory: .
+        run: python3 tools/validate_portal_mermaid.py
+
+      - name: Verify Russian translation coverage and page states
+        working-directory: .
+        run: python3 tools/validate_portal_locales.py
+
       - name: Verify all legacy Wiki navigation routes
         working-directory: .
         run: python3 tools/validate_portal_routes.py
@@ -82,6 +96,8 @@ jobs:
           test -s dist/ru/index.html
           test -s dist/architecture/index.html
           test -s dist/ru/architecture/index.html
+          test -s dist/ru/evidence/index.html
+          test -s dist/ru/knowledge/index.html
           test -s dist/projects/index.html
           test -s dist/case-studies/index.html
           test -s dist/evidence/index.html
