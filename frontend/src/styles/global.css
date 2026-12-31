@@ -296,7 +296,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  margin: 1.15rem 0 1.45rem;
+  margin: .9rem 0 1.15rem;
   overflow: visible;
   border: 1px solid var(--color-border-strong);
   background: #0c0f0b;
@@ -320,7 +320,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   max-width: 100%;
   box-sizing: border-box;
   overflow: visible;
-  padding: 8px clamp(8px, 1.5vw, 16px);
+  padding: 4px clamp(4px, .75vw, 8px);
   background: #0c0f0b;
 }
 .diagram-canvas svg {
@@ -398,7 +398,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .translation-notice strong { color: #e0bd79; }
 @media (max-width: 760px) {
   .diagram-card { margin: .9rem 0 1.2rem; }
-  .diagram-canvas { padding: 6px 5px; }
+  .diagram-canvas { padding: 3px 3px; }
   .diagram-source summary { padding: 12px; }
 }
 
