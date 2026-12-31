@@ -33,11 +33,11 @@ flowchart TB
         H[KNOWLEDGE / OBSERVATORY] --> I[LOCAL AI] --> J[ENGINEERING DECISION] --> K[POLICY VALIDATION] --> L[EVOLUTION]
     end
 
-    E --> F
-    G --> A
-    E -.telemetry.-> H
-    F -.telemetry.-> H
-    K --> F
+    OBSERVATION -->|validated state| CONTROL
+    CONTROL -->|physical feedback| OBSERVATION
+    OBSERVATION -.telemetry.-> INTELLIGENCE
+    CONTROL -.telemetry.-> INTELLIGENCE
+    INTELLIGENCE -->|policy decision| CONTROL
 ```
 
 ## Foundation to Evidence Stack
@@ -59,8 +59,7 @@ flowchart TB
         F6[MEASUREMENT] --> F7[EVIDENCE] --> F8[EVOLUTION]
     end
 
-    F2 --> F3
-    F5 --> F6
+    FOUNDATION --> ENGINEERING --> ASSURANCE
 ```
 
 ## Authority Separation
@@ -79,7 +78,7 @@ flowchart TB
         C[Deterministic Control] --> E[Firmware / PLC / Edge] --> A[Actuators]
     end
 
-    P --> C
+    DECISION -->|authorized request| EXECUTION
 ```
 
 Critical rule:
@@ -112,13 +111,11 @@ flowchart TB
         ED[Engineering Decision] --> CV[Policy Validation] --> CP[Approved Command]
     end
 
-    VA --> ST
-    AC --> PW
-    ST --> TM
-    CT --> TM2[Control Telemetry]
-    TM2 --> KN
-    LA --> ED
-    CP --> CT
+    PHYSICAL -->|validated measurements| CONTROL
+    CONTROL -->|actuation and feedback| PHYSICAL
+    CONTROL -.telemetry.-> KNOWLEDGE
+    KNOWLEDGE --> GOVERNANCE
+    GOVERNANCE -->|approved command| CONTROL
 ```
 
 ## Layer Contracts
@@ -159,12 +156,7 @@ flowchart TB
         O[OBSERVATORY] --> SS[SYSTEM STATE] --> W[WATCHDOG] --> FD[FAILURE DETECTION] --> RC[RECOVERY]
     end
 
-    D --> O
-    Z --> O
-    B --> O
-    F --> O
-    DI --> O
-    C --> O
+    SPATIAL -->|all spatial levels observed| OBSERVABILITY
 ```
 
 Observability is a state-construction mechanism, not only a dashboard.
@@ -203,8 +195,7 @@ flowchart TB
         VR[VALIDATED RESULT] --> EK[ENGINEERING KNOWLEDGE]
     end
 
-    D --> IM
-    E --> VR
+    RESEARCH --> DELIVERY --> OUTCOME
 ```
 
 ## Navigation
