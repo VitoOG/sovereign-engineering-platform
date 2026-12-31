@@ -61,7 +61,7 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid SVG must preserve its aspect ratio while fitting the card.")
     canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
     svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
-    landscape_rule = re.search(r"\.diagram-canvas\[data-orientation=\\"landscape\\"\]\s*\{([^}]*)\}", styles)
+    landscape_rule = re.search(r'\.diagram-canvas\[data-orientation="landscape"\]\s*\{([^}]*)\}', styles)
     if not canvas_rule or not svg_rule or not landscape_rule:
         raise RuntimeError("Mermaid card, SVG fit or landscape layout CSS rule is missing.")
     canvas_css = canvas_rule.group(1)
