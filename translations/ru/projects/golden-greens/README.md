@@ -1,4 +1,4 @@
-# Golden Greens Crop — CEA / AgTech R&D
+# Golden Greens Crop — прикладные исследования в CEA / AgTech
 
 Тип артефакта: APPLIED R&D DOMAIN  
 Статус проекта: MIXED MATURITY  
