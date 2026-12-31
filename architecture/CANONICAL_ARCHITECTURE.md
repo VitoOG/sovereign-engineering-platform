@@ -16,34 +16,31 @@ Main thesis:
 
 Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). This diagram is a summary only and must not be treated as an alternate definition.
 
+The deterministic physical loop below mirrors the authoritative CPS control loop. Telemetry and advisory policy are shown separately so each graph stays compact and readable.
+
 ```mermaid
+%% SEP_DIAGRAM_NATURAL_SIZE
 flowchart TB
-    subgraph OBSERVATION["OBSERVATION"]
-        direction LR
-        A[PHYSICAL WORLD] --> B[SENSORS] --> C[ACQUISITION] --> D[VALIDATION] --> E[STATE ESTIMATION]
-    end
+    PW[PHYSICAL WORLD] --> SN[SENSORS]
+    SN --> AQ[ACQUISITION]
+    AQ --> VA[VALIDATION]
+    VA --> SE[STATE ESTIMATION]
+    SE --> DC[DETERMINISTIC CONTROL]
+    DC --> AC[ACTUATION]
+    AC -->|physical feedback| PW
+```
 
-    subgraph CONTROL["DETERMINISTIC CONTROL"]
-        direction LR
-        F[DETERMINISTIC CONTROL] --> G[ACTUATION]
-    end
+Telemetry is emitted independently by Sensors, Acquisition, Validation, State Estimation, Deterministic Control and Actuation, then aggregated by the Observatory. Local AI is advisory: engineering decisions pass policy validation before an approved request reaches Deterministic Control. The detailed telemetry taxonomy and authority boundary remain defined in [CPS Control Loop](cps/CPS_CONTROL_LOOP.md) and [AI Authority Contract](security/AI_AUTHORITY_CONTRACT.md).
 
-    subgraph KNOWLEDGE["KNOWLEDGE"]
-        direction LR
-        H[KNOWLEDGE / OBSERVATORY] --> I[LOCAL AI]
-    end
-
-    subgraph DECISION["ENGINEERING DECISION"]
-        direction LR
-        J[ENGINEERING DECISION] --> K[POLICY VALIDATION] --> L[EVOLUTION]
-    end
-
-    OBSERVATION -->|validated state| CONTROL
-    CONTROL -->|physical feedback| OBSERVATION
-    OBSERVATION -.telemetry.-> KNOWLEDGE
-    CONTROL -.telemetry.-> KNOWLEDGE
-    KNOWLEDGE --> DECISION
-    DECISION -->|policy decision| CONTROL
+```mermaid
+%% SEP_DIAGRAM_NATURAL_SIZE
+flowchart TB
+    SOURCES[CPS STAGES] -.telemetry.-> OBS[OBSERVATORY]
+    OBS --> KNOWLEDGE[KNOWLEDGE]
+    KNOWLEDGE --> AI[LOCAL AI]
+    AI --> DECISION[ENGINEERING DECISION]
+    DECISION --> POLICY[POLICY VALIDATION]
+    POLICY -->|approved request| CONTROL[DETERMINISTIC CONTROL]
 ```
 
 ## Foundation to Evidence Stack
