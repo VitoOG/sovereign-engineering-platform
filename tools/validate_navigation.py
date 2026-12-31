@@ -267,6 +267,15 @@ def main() -> int:
     print("PASS: every repository-backed navigation route exists.")
     print("PASS: root contains only README.md as Markdown.")
     print("PASS: two-level book reader assets and configuration are present.")
+
+    layout_script = (ROOT / "wiki-assets" / "book-layout.js").read_text(encoding="utf-8")
+    if 'gutter.className = "sep-book-gutter"' not in layout_script:
+        print("ERROR: book reader gutter element is missing.", file=sys.stderr)
+        return 1
+    if "book.append(chapters.panel, gutter, section.panel, reader)" not in layout_script:
+        print("ERROR: book reader DOM order does not match the four-column desktop grid.", file=sys.stderr)
+        return 1
+    print("PASS: book reader DOM matches its chapter / gutter / section / document grid.")
     print("PASS: expanded navigation tree; no pruning.")
     return 0
 
