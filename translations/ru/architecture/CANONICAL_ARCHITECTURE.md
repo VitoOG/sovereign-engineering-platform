@@ -28,16 +28,22 @@ flowchart TB
         F[ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ] --> G[ИСПОЛНИТЕЛЬНЫЕ МЕХАНИЗМЫ]
     end
 
-    subgraph INTELLIGENCE["ЗНАНИЯ И ИНТЕЛЛЕКТ"]
+    subgraph KNOWLEDGE["ЗНАНИЯ"]
         direction LR
-        H[ЗНАНИЯ / OBSERVATORY] --> I[ЛОКАЛЬНЫЙ ИИ] --> J[ИНЖЕНЕРНОЕ РЕШЕНИЕ] --> K[ПРОВЕРКА ПОЛИТИКИ] --> L[ЭВОЛЮЦИЯ]
+        H[ЗНАНИЯ / OBSERVATORY] --> I[ЛОКАЛЬНЫЙ ИИ]
+    end
+
+    subgraph DECISION["ИНЖЕНЕРНОЕ РЕШЕНИЕ"]
+        direction LR
+        J[ИНЖЕНЕРНОЕ РЕШЕНИЕ] --> K[ПРОВЕРКА ПОЛИТИКИ] --> L[ЭВОЛЮЦИЯ]
     end
 
     OBSERVATION -->|проверенное состояние| CONTROL
     CONTROL -->|физическая обратная связь| OBSERVATION
-    OBSERVATION -.телеметрия.-> INTELLIGENCE
-    CONTROL -.телеметрия.-> INTELLIGENCE
-    INTELLIGENCE -->|решение в рамках политики| CONTROL
+    OBSERVATION -.телеметрия.-> KNOWLEDGE
+    CONTROL -.телеметрия.-> KNOWLEDGE
+    KNOWLEDGE --> DECISION
+    DECISION -->|решение в рамках политики| CONTROL
 ```
 
 ## Стек от основ к доказательствам
@@ -146,9 +152,14 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph SPATIAL["ПРОСТРАНСТВЕННАЯ ИЕРАРХИЯ"]
+    subgraph LOCAL["ЛОКАЛЬНАЯ ПРОСТРАНСТВЕННАЯ ИЕРАРХИЯ"]
         direction LR
-        D[УСТРОЙСТВО] --> Z[КОМНАТА / ЗОНА] --> B[ЗДАНИЕ] --> F[ОБЪЕКТ] --> DI[РАЙОН] --> C[ГОРОД]
+        D[УСТРОЙСТВО] --> Z[КОМНАТА / ЗОНА] --> B[ЗДАНИЕ]
+    end
+
+    subgraph CIVIC["ТЕРРИТОРИАЛЬНАЯ ИЕРАРХИЯ"]
+        direction LR
+        F[ОБЪЕКТ] --> DI[РАЙОН] --> C[ГОРОД]
     end
 
     subgraph OBSERVABILITY["НАБЛЮДЕНИЕ И ВОССТАНОВЛЕНИЕ"]
@@ -156,7 +167,9 @@ flowchart TB
         O[OBSERVATORY] --> SS[СОСТОЯНИЕ СИСТЕМЫ] --> W[WATCHDOG] --> FD[ОБНАРУЖЕНИЕ ОТКАЗОВ] --> RC[ВОССТАНОВЛЕНИЕ]
     end
 
-    SPATIAL -->|наблюдение всех пространственных уровней| OBSERVABILITY
+    LOCAL --> CIVIC
+    LOCAL --> OBSERVABILITY
+    CIVIC --> OBSERVABILITY
 ```
 
 Наблюдаемость является механизмом построения состояния системы, а не только панелью мониторинга.
