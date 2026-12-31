@@ -53,8 +53,8 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
     if 'className = "diagram-expand"' in layout or 'figure.classList.toggle("is-expanded")' in layout:
         raise RuntimeError("Mermaid diagram cards must not use a separate internal expand/scroll mode.")
-    canvas_rule = re.search(r"\\.diagram-canvas\\s*\\{([^}]*)\\}", styles)
-    svg_rule = re.search(r"\\.diagram-canvas svg\\s*\\{([^}]*)\\}", styles)
+    canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
+    svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
     if not canvas_rule or not svg_rule:
         raise RuntimeError("Mermaid document-flow or SVG CSS rule is missing.")
     canvas_css = canvas_rule.group(1)
