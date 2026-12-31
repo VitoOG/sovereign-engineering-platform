@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - "frontend/**"
+      - "tools/build_wiki_source.py"
+      - "tools/stage_portal_content.py"
+      - "tests/test_portal_content_staging.py"
+      - "wiki-sources.json"
       - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
       - ".github/workflows/portal-preview.yml"
   push:
@@ -33,6 +37,11 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref }}
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -40,10 +49,18 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
+      - name: Test content staging helpers
+        working-directory: .
+        env:
+          PYTHONPATH: .
+        run: python3 -m unittest discover -s tests -p 'test_portal_content_staging.py'
+
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
 
       - name: Build static site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run build
 
       - name: Verify required routes
@@ -57,6 +74,11 @@ jobs:
           test -s dist/evidence/index.html
           test -s dist/engineering/index.html
           test -s dist/knowledge/index.html
+          test -s dist/architecture/CANONICAL_ARCHITECTURE/index.html
+          test -s dist/projects/golden-greens/index.html
+          test -s dist/case-studies/CASE-011/index.html
+          test -s dist/ru/architecture/CANONICAL_ARCHITECTURE/index.html
+          test -s dist/library/spatial-product-system/index.html
 
       - name: Upload preview and generated lockfile
         uses: actions/upload-artifact@v4

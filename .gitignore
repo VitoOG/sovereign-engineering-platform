@@ -2,6 +2,16 @@
 .wiki-src/
 site/
 
+# Generated Astro content and public assets
+frontend/src/content/docs/
+frontend/src/data/portal-source-manifest.json
+frontend/public/assets/
+
+# Node / Astro
+frontend/node_modules/
+frontend/dist/
+frontend/.astro/
+
 # Python tooling
 .venv/
 __pycache__/

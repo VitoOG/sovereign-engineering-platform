@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "prepare:content": "python3 ../tools/build_wiki_source.py && python3 ../tools/stage_portal_content.py",
+    "dev": "npm run prepare:content && astro dev",
+    "build": "npm run prepare:content && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
