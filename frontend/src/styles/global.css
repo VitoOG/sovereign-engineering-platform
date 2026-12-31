@@ -291,7 +291,11 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 
 /* Mermaid diagrams: readable canvas, source preservation and responsive overflow */
 .diagram-card {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
   margin: 1.8rem 0 2.2rem;
   overflow: hidden;
   border: 1px solid var(--color-border-strong);
@@ -305,8 +309,11 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   letter-spacing: .12em;
 }
 .diagram-canvas {
+  display: block;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
   padding: clamp(14px, 2.2vw, 26px);
@@ -315,9 +322,11 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
 .diagram-canvas svg {
   display: block;
-  width: auto;
-  max-width: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: auto;
+  max-height: none;
   margin: 0 auto;
   color: var(--color-text);
 }
@@ -346,6 +355,14 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
 .diagram-source pre code {
   white-space: pre;
+}
+.diagram-loading {
+  margin: 0;
+  padding: 30px 16px;
+  color: var(--color-muted);
+  font: 10px var(--font-mono);
+  letter-spacing: .06em;
+  text-align: center;
 }
 .diagram-error {
   margin: 0;
