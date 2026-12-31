@@ -95,9 +95,13 @@ def route_url(route: str, base_path: str) -> str:
     return base_path + (f"/{route}/" if route else "/")
 
 def resolve_relative_target(current_path: str, target_path: str, available_files: set[str], available_dirs: set[str]) -> str | None:
-    if not target_path or target_path.startswith("/"):
+    if not target_path:
         return None
-    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(current_path), unquote(target_path)))
+    decoded = unquote(target_path)
+    if decoded.startswith("/"):
+        resolved = posixpath.normpath(decoded.lstrip("/"))
+    else:
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(current_path), decoded))
     if resolved in {"", "."}:
         resolved = posixpath.dirname(current_path) or "."
     if resolved == ".." or resolved.startswith("../"):
@@ -137,8 +141,19 @@ def sanitize_non_code_html(line: str) -> str:
 def rewrite_markdown(text: str, current_path: str, available_files: set[str], available_dirs: set[str], base_path: str) -> tuple[str, int]:
     output: list[str] = []
     fenced, fence_char, fence_len = False, "", 0
+    unsafe_block: str | None = None
     rewritten = 0
+
     for line in text.splitlines(keepends=True):
+        if unsafe_block:
+            close = re.search(rf"</{re.escape(unsafe_block)}\s*>", line, re.I)
+            if close is None:
+                continue
+            line = line[close.end():]
+            unsafe_block = None
+            if not line.strip():
+                continue
+
         marker = FENCE.match(line)
         if marker:
             value = marker.group(1)
@@ -151,7 +166,21 @@ def rewrite_markdown(text: str, current_path: str, available_files: set[str], av
         if fenced:
             output.append(line)
             continue
+
+        opening = re.search(r"<(script|iframe|object|embed|form|style)\b[^>]*>", line, re.I)
+        if opening:
+            tag = opening.group(1)
+            closing = re.search(rf"</{re.escape(tag)}\s*>", line[opening.end():], re.I)
+            if closing:
+                line = line[:opening.start()] + line[opening.end() + closing.end():]
+            else:
+                line = line[:opening.start()]
+                unsafe_block = tag
+            if not line.strip():
+                continue
+
         safe_line = sanitize_non_code_html(line)
+
         def replace(match: re.Match[str]) -> str:
             nonlocal rewritten
             raw = match.group(3).strip()
@@ -162,7 +191,11 @@ def rewrite_markdown(text: str, current_path: str, available_files: set[str], av
             if new_target != target:
                 rewritten += 1
             return f"{match.group(1)}[{match.group(2)}]({new_target}{suffix})"
+
         output.append(LINK.sub(replace, safe_line))
+
+    if unsafe_block:
+        raise RuntimeError(f"Unclosed active HTML block <{unsafe_block}> in {current_path}")
     return "".join(output), rewritten
 
 def load_external_manifest() -> dict[str, dict]:
@@ -296,8 +329,8 @@ def main() -> int:
             "time_status": meta.get("time_status") if meta else exact_field(original_text, "Time Status"),
             "title": markdown_title(original_text, entry_id),
             "description": exact_field(original_text, "Description"),
-            "canonical_locale": "en",
-            "locale_status": "source-edition-unreviewed",
+            "canonical_locale": (meta.get("canonical_locale") if meta else None) or "und",
+            "locale_status": "source-locale-unreviewed",
             "source_path": source_path,
             "staged_path": relative,
             "source_repo": source_repo,
@@ -315,7 +348,7 @@ def main() -> int:
             "evidence_refs": meta.get("evidence_refs", []) if meta else [],
             "supersedes": meta.get("supersedes", []) if meta else [],
             "route": document_route(relative),
-            "translation_status": "canonical-source-only",
+            "translation_status": "not-assessed",
         }
 
     manifest = {
