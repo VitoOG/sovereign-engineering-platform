@@ -47,7 +47,7 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid layout must enable responsive diagram sizing.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
-    svg_rule = re.search(r"\.diagram-canvas svg\\s*\\{([^}]*)\\}", styles)
+    svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
     if not svg_rule:
         raise RuntimeError("Responsive Mermaid SVG CSS rule is missing.")
     svg_css = svg_rule.group(1)
