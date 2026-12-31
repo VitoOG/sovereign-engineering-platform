@@ -14,7 +14,7 @@ Main thesis:
 
 ## Canonical Pipeline
 
-Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). This diagram is a summary only and must not be treated as an alternate definition.
+Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). These diagrams are summaries only and must not be treated as an alternate definition.
 
 The deterministic physical loop below mirrors the authoritative CPS control loop. Telemetry and advisory policy are shown separately so each graph stays compact and readable.
 
