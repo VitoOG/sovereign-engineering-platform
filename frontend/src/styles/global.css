@@ -296,8 +296,8 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  margin: 1.15rem 0 1.55rem;
-  overflow: hidden;
+  margin: 1.15rem 0 1.45rem;
+  overflow: visible;
   border: 1px solid var(--color-border-strong);
   background: #0c0f0b;
 }
@@ -313,32 +313,24 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   letter-spacing: .12em;
 }
 .diagram-canvas {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
-  height: clamp(360px, 54vh, 620px);
+  height: auto;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  overflow: hidden;
-  padding: 12px clamp(10px, 2vw, 22px);
+  overflow: visible;
+  padding: 8px clamp(8px, 1.5vw, 16px);
   background: #0c0f0b;
-}
-.diagram-canvas[data-orientation="landscape"] {
-  height: clamp(220px, 32vh, 360px);
 }
 .diagram-canvas svg {
   display: block;
-  flex: 1 1 auto;
   width: 100% !important;
-  height: 100% !important;
   max-width: 100% !important;
-  max-height: 100% !important;
   min-width: 0;
-  min-height: 0;
+  height: auto !important;
+  max-height: none !important;
   margin: 0 auto;
-  object-fit: contain;
   color: var(--color-text);
 }
 .diagram-canvas svg text,
@@ -405,9 +397,8 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
 .translation-notice strong { color: #e0bd79; }
 @media (max-width: 760px) {
-  .diagram-card { margin: 1rem 0 1.3rem; }
-  .diagram-canvas { height: clamp(280px, 48vh, 440px); padding: 8px 6px; }
-  .diagram-canvas[data-orientation="landscape"] { height: clamp(190px, 30vh, 300px); }
+  .diagram-card { margin: .9rem 0 1.2rem; }
+  .diagram-canvas { padding: 6px 5px; }
   .diagram-source summary { padding: 12px; }
 }
 
