@@ -51,6 +51,13 @@ class PortalContentStageTests(unittest.TestCase):
         )
         self.assertEqual(result, "/sovereign-engineering-platform/assets/assets/diagram.svg")
 
+    def test_root_relative_markdown_links_resolve(self):
+        result = rewrite_link_target(
+            "/projects/golden-greens/README.md#scope", "architecture/README.md",
+            self.files, self.dirs, "/sovereign-engineering-platform",
+        )
+        self.assertEqual(result, "/sovereign-engineering-platform/projects/golden-greens/#scope")
+
     def test_external_links_are_unchanged(self):
         target = "https://github.com/example/repo/blob/abc123/file.md"
         self.assertEqual(rewrite_link_target(target, "architecture/README.md", self.files, self.dirs, "/base"), target)
@@ -65,6 +72,20 @@ class PortalContentStageTests(unittest.TestCase):
         self.assertIn("[example](CANONICAL_ARCHITECTURE.md)", result)
         self.assertIn("[real](/base/architecture/CANONICAL_ARCHITECTURE/)", result)
         self.assertEqual(count, 1)
+
+    def test_multiline_script_block_is_removed(self):
+        text = "Before\n<script>\nalert('unsafe')\n</script>\nAfter\n"
+        result, count = rewrite_markdown(text, "architecture/README.md", self.files, self.dirs, "/base")
+        self.assertNotIn("alert('unsafe')", result)
+        self.assertIn("Before", result)
+        self.assertIn("After", result)
+        self.assertEqual(count, 0)
+
+    def test_script_example_inside_fence_is_preserved(self):
+        fence = chr(96) * 3
+        text = f"{fence}html\n<script>example</script>\n{fence}\n"
+        result, _ = rewrite_markdown(text, "architecture/README.md", self.files, self.dirs, "/base")
+        self.assertIn("<script>example</script>", result)
 
     def test_blob_hash_uses_git_object_format(self):
         self.assertEqual(git_blob_sha(b"abc"), "f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f")
