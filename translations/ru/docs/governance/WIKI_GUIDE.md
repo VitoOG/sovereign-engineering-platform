@@ -34,9 +34,9 @@
 
 1. `tools/build_wiki_source.py` подготавливает канонические документы репозитория и снимки явно разрешённых публичных источников, фиксирует ревизии, проверяет Git blob hashes и формирует provenance.
 2. `tools/stage_portal_content.py` преобразует канонический Markdown и проверенные редакции `translations/ru/` в Astro content collections, копирует разрешённые assets, переписывает внутренние ссылки с учётом локали и создаёт manifest документов.
-3. Astro frontend генерирует статические маршруты Overview, Architecture, Projects, Case Studies, Evidence, Engineering и Knowledge, включая страницы длинных документов и их контекстную панель provenance.
-4. Mermaid-блоки преобразуются в SVG локально подключённым Mermaid runtime. Для каждой диаграммы исходный код остаётся доступен в раскрываемом блоке.
-5. Перед публикацией статический output проходит проверки.
+3. `frontend/scripts/render-mermaid.mjs` запускает закреплённый Mermaid CLI во время подготовки содержимого, преобразует Mermaid fences в статические SVG в `frontend/public/assets/diagrams/` и сохраняет исходный код каждой диаграммы в раскрываемом блоке.
+4. Astro frontend генерирует статические маршруты Overview, Architecture, Projects, Case Studies, Evidence, Engineering и Knowledge, включая страницы длинных документов и их контекстную панель provenance.
+5. Перед публикацией проверяются статический output и сгенерированные диаграммы.
 
 Сгенерированный сайт является read-only слоем представления. Канонические документы репозитория и разрешённые публичные репозитории остаются источниками истины.
 
@@ -47,7 +47,8 @@ CI pipeline проверяет:
 - staging содержимого и идентичность маршрутов;
 - переписывание Markdown-ссылок, включая маршруты с учётом локали;
 - локальные `href` и `src` в сгенерированном HTML;
-- сохранность Mermaid-блоков и наличие локального renderer bundle;
+- наличие статических SVG, корректность XML, intrinsic dimensions из `viewBox`, правильность HTML-ссылок и сохранность каждого Mermaid source;
+- Chromium-проверки desktop/mobile для загрузки SVG, отображения без изменения intrinsic dimensions и горизонтальной прокрутки;
 - покрытие русскими переводами и явное translated/fallback состояние каждого канонического документа;
 - совместимость маршрутов с Markdown-целями старой навигации `mkdocs.yml`;
 - обязательные публичные маршруты.
@@ -62,12 +63,11 @@ CI pipeline проверяет:
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_portal_*.py' -v
-python3 tools/build_wiki_source.py
-python3 tools/stage_portal_content.py
 npm ci --prefix frontend
 npm --prefix frontend run build
 python3 tools/validate_portal_links.py
 python3 tools/validate_portal_mermaid.py
+node frontend/scripts/verify-mermaid-browser.mjs
 python3 tools/validate_portal_locales.py
 python3 tools/validate_portal_routes.py
 ```
@@ -79,7 +79,7 @@ python3 tools/validate_portal_routes.py
 - `.wiki-src/` является staging исходных материалов.
 - `frontend/src/content/docs/` является сгенерированным английским каноническим содержимым.
 - `frontend/src/content/ru/` является сгенерированным русским содержимым.
-- `frontend/public/assets/` является staging для сгенерированных assets.
+- `frontend/public/assets/` является staging для сгенерированных assets, включая статические Mermaid SVG в `assets/diagrams/`.
 - `frontend/src/data/portal-source-manifest.json` содержит генерируемые метаданные идентичности документов и provenance.
 - `frontend/dist/` является сгенерированным статическим Portal.
 
@@ -101,7 +101,7 @@ Preview для pull request передаётся как workflow artifact и н�
 - На мобильных устройствах интерфейс перестраивается в компактную навигацию и одноколоночное представление документа.
 - Reader показывает идентичность, provenance, source revision, blob SHA, метаданные зрелости/верификации/полномочий, если они доступны, и оглавление.
 - Architecture, Projects, Case Studies, Evidence, Engineering и Knowledge являются навигационными предметными областями, а не утверждением о реализации каждой описанной системы.
-- Mermaid-диаграммы отображаются локально, без runtime-запроса к CDN. Исходный код доступен для проверки или при ошибке отображения.
+- Mermaid-диаграммы генерируются как статические SVG во время сборки. Браузер не запускает Mermaid; исходный код каждой диаграммы доступен в раскрываемом блоке, а для широких схем используется горизонтальная прокрутка вместо CSS-уменьшения.
 - Русская главная сообщает покрытие переводами из сгенерированного build manifest. Каждый RU-маршрут обозначен как проверенный перевод или английский fallback.
 - Навигация по полному корпусу строится на основании опубликованного содержимого. Portal не открывает частные репозитории и файлы, исключённые правилами публикации.
 - Интерфейс использует тёмную палитру SEP с зелёными акцентами и адаптивную типографику для длинных инженерных документов.
@@ -112,4 +112,4 @@ Preview для pull request передаётся как workflow artifact и н�
 
 ## Toolchain
 
-Frontend собирается с Astro и закреплённым графом зависимостей из `frontend/package-lock.json`. В CI используются Node.js 22.23.4 и Python 3.12. Mermaid включён в локальный frontend bundle; отображение документов не зависит от runtime CDN.
+Frontend собирается с Astro и закреплённым графом зависимостей из `frontend/package-lock.json`. В CI используются Node.js 22.23.4 и Python 3.12. Mermaid CLI и Puppeteer используются только как build/test dependencies; опубликованный frontend раздаёт статические SVG и не содержит Mermaid browser runtime или зависимости от runtime CDN.
