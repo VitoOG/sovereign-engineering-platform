@@ -19,7 +19,6 @@ Authoritative, detailed version with telemetry taxonomy and feedback flow: [arch
 The deterministic physical loop below mirrors the authoritative CPS control loop. Telemetry and advisory policy are shown separately so each graph stays compact and readable.
 
 ```mermaid
-%% SEP_DIAGRAM_NATURAL_SIZE
 flowchart TB
     PW[PHYSICAL WORLD] --> SN[SENSORS]
     SN --> AQ[ACQUISITION]
@@ -33,7 +32,6 @@ flowchart TB
 Telemetry is emitted independently by Sensors, Acquisition, Validation, State Estimation, Deterministic Control and Actuation, then aggregated by the Observatory. Local AI is advisory: engineering decisions pass policy validation before an approved request reaches Deterministic Control. The detailed telemetry taxonomy and authority boundary remain defined in [CPS Control Loop](cps/CPS_CONTROL_LOOP.md) and [AI Authority Contract](security/AI_AUTHORITY_CONTRACT.md).
 
 ```mermaid
-%% SEP_DIAGRAM_NATURAL_SIZE
 flowchart TB
     SOURCES[CPS STAGES] -.telemetry.-> OBS[OBSERVATORY]
     OBS --> KNOWLEDGE[KNOWLEDGE]

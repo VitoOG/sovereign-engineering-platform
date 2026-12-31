@@ -293,7 +293,6 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .diagram-card {
   display: block;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
   margin: .45rem 0 .8rem;
@@ -305,7 +304,6 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .diagram-canvas {
   display: block;
   width: 100%;
-  height: auto;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
@@ -318,51 +316,14 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   padding: 0;
   background: transparent;
 }
-.diagram-canvas svg {
+.doc-body .diagram-canvas img {
   display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
+  width: auto !important;
   height: auto !important;
-  max-height: none !important;
+  max-width: none !important;
+  min-width: 0;
   margin: 0;
-  color: var(--color-text);
-}
-.diagram-canvas svg text,
-.diagram-canvas svg .label {
-  font-family: var(--font-body) !important;
-  fill: #f0f4e9;
-}
-.diagram-canvas svg .flowchart-link,
-.diagram-canvas svg .edgePath path {
-  stroke: #c5df9d !important;
-  stroke-width: 2px !important;
-}
-.diagram-canvas svg .arrowheadPath,
-.diagram-canvas svg marker path {
-  fill: #c5df9d !important;
-  stroke: #c5df9d !important;
-}
-.diagram-canvas svg .node rect,
-.diagram-canvas svg .node polygon,
-.diagram-canvas svg .node circle,
-.diagram-canvas svg .node ellipse {
-  fill: #253321 !important;
-  stroke: #91ad72 !important;
-  stroke-width: 1.5px !important;
-}
-.diagram-canvas svg .cluster rect {
-  fill: transparent !important;
-  stroke: transparent !important;
-  stroke-width: 0 !important;
-}
-.diagram-canvas svg .cluster-label text {
-  fill: #c5df9d !important;
-  font-weight: 600 !important;
-}
-.diagram-canvas svg .edgeLabel rect {
-  fill: #11180f !important;
-  opacity: 1 !important;
+  border: 0;
 }
 .doc-body .diagram-source {
   margin: .2rem 0 0;
@@ -377,9 +338,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   font: 10px var(--font-mono);
   letter-spacing: .02em;
 }
-.doc-body .diagram-source summary:hover {
-  color: var(--color-accent-strong);
-}
+.doc-body .diagram-source summary:hover { color: var(--color-accent-strong); }
 .diagram-source pre {
   max-height: 420px;
   margin: 0;
@@ -388,17 +347,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   border-top: 1px solid var(--color-border);
   background: #10130f;
 }
-.diagram-source pre code {
-  white-space: pre;
-}
-.diagram-loading {
-  margin: 0;
-  padding: 30px 16px;
-  color: var(--color-muted);
-  font: 10px var(--font-mono);
-  letter-spacing: .06em;
-  text-align: center;
-}
+.diagram-source pre code { white-space: pre; }
 .diagram-error {
   margin: 0;
   padding: 14px 16px;
@@ -406,6 +355,12 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   color: var(--color-text-soft);
   font-size: 12px;
 }
+@media (max-width: 760px) {
+  .diagram-card { margin: .35rem 0 .65rem; }
+  .diagram-canvas { padding: 0; }
+  .doc-body .diagram-source summary { padding: 3px 0; }
+}
+
 .translation-status {
   display: flex;
   flex-wrap: wrap;

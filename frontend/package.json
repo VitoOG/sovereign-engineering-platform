@@ -4,13 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare:content": "python3 ../tools/build_wiki_source.py && python3 ../tools/stage_portal_content.py",
+    "prepare:content": "python3 ../tools/build_wiki_source.py && python3 ../tools/stage_portal_content.py && node ./scripts/render-mermaid.mjs",
     "dev": "npm run prepare:content && astro dev",
     "build": "npm run prepare:content && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "validate:mermaid:browser": "node ./scripts/validate-mermaid-browser.mjs"
   },
   "dependencies": {
-    "astro": "7.5.5",
-    "mermaid": "12.4.1"
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.0.0",
+    "mermaid": "12.4.1",
+    "puppeteer": "25.0.0"
   }
 }
