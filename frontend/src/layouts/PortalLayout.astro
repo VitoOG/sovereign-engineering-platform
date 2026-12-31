@@ -219,14 +219,28 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
                 throw new Error("Mermaid returned an SVG without a usable viewBox.");
               }
               svgElement.setAttribute("role", "img");
-              svgElement.setAttribute("preserveAspectRatio", "xMinYMin meet");
+              svgElement.setAttribute("preserveAspectRatio", "xMidYMid meet");
               svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
-              // The complete diagram remains in normal document flow. CSS scales it
-              // proportionally to the reader column; the page owns vertical scrolling.
-              svgElement.style.removeProperty("max-width");
-              svgElement.style.removeProperty("width");
-              svgElement.style.removeProperty("height");
+
+              // Classify the SVG by its viewBox so wide and tall diagrams receive
+              // different card heights instead of stretching every card alike.
+              const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(" ").filter(Boolean).map(Number);
+              const viewBoxWidth = viewBox[2];
+              const viewBoxHeight = viewBox[3];
+              if (!Number.isFinite(viewBoxWidth) || !Number.isFinite(viewBoxHeight) || viewBoxWidth <= 0 || viewBoxHeight <= 0) {
+                throw new Error("Mermaid returned an invalid SVG viewBox.");
+              }
+              canvas.dataset.orientation = viewBoxWidth / viewBoxHeight >= 1.35 ? "landscape" : "portrait";
+
+              // The card owns the viewport. Fit the complete SVG into it while
+              // preserveAspectRatio keeps nodes, labels and edges proportional.
+              svgElement.setAttribute("width", "100%");
+              svgElement.setAttribute("height", "100%");
               svgElement.style.setProperty("display", "block");
+              svgElement.style.setProperty("width", "100%", "important");
+              svgElement.style.setProperty("height", "100%", "important");
+              svgElement.style.setProperty("max-width", "100%", "important");
+              svgElement.style.setProperty("max-height", "100%", "important");
               if (bindFunctions) bindFunctions(canvas);
               loading.remove();
               canvas.dataset.renderState = "rendered";
