@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createServer } from "node:http";
-import { readFile, mkdir } from "node:fs/promises";
+import { readFile, mkdir, readdir } from "node:fs/promises";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer";
@@ -66,7 +66,7 @@ function makeStaticServer() {
   });
 }
 
-async function inspectPage(browserInstance, url, locale, viewport, label) {
+async function inspectPage(browserInstance, url, locale, viewport, label, assetFiles, includeAssetSweep) {
   const page = await browserInstance.newPage();
   try {
     await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
@@ -91,11 +91,16 @@ async function inspectPage(browserInstance, url, locale, viewport, label) {
         const rect = element.getBoundingClientRect();
         const style = getComputedStyle(element);
         const canvas = element.closest(".diagram-canvas");
+        const borderWidth = (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+        const borderHeight = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
         return {
           naturalWidth: element.naturalWidth,
           naturalHeight: element.naturalHeight,
           renderedWidth: rect.width,
           renderedHeight: rect.height,
+          contentWidth: rect.width - borderWidth,
+          contentHeight: rect.height - borderHeight,
+          borderWidth,
           canvasClientWidth: canvas.clientWidth,
           canvasScrollWidth: canvas.scrollWidth,
           maxWidth: style.maxWidth,
@@ -109,13 +114,59 @@ async function inspectPage(browserInstance, url, locale, viewport, label) {
       if (metrics.maxWidth !== "none") {
         throw new Error(locale + " " + label + " SVG remains constrained by CSS max-width: " + metrics.maxWidth);
       }
-      if (Math.abs(metrics.renderedWidth - metrics.naturalWidth) > 1 || Math.abs(metrics.renderedHeight - metrics.naturalHeight) > 1) {
+      if (Math.abs(metrics.contentWidth - metrics.naturalWidth) > 1 || Math.abs(metrics.contentHeight - metrics.naturalHeight) > 1) {
         throw new Error(locale + " " + label + " SVG was scaled instead of displayed at intrinsic size: " + JSON.stringify(metrics));
       }
-      if (metrics.naturalWidth > metrics.canvasClientWidth + 1 && metrics.canvasScrollWidth < metrics.naturalWidth - 1) {
+      if (metrics.naturalWidth + metrics.borderWidth > metrics.canvasClientWidth + 1 && metrics.canvasScrollWidth < metrics.naturalWidth + metrics.borderWidth - 1) {
         throw new Error(locale + " " + label + " canvas does not scroll horizontally: " + JSON.stringify(metrics));
       }
       pageMetrics.push(metrics);
+    }
+
+    if (includeAssetSweep) {
+      const probe = await cards[0].$("img.diagram-image");
+      const originalSource = await probe.evaluate((element) => element.getAttribute("src"));
+      await probe.evaluate((element) => { element.loading = "eager"; });
+      for (const filename of assetFiles) {
+        const source = BASE_PATH + "/assets/diagrams/" + encodeURIComponent(filename);
+        const metrics = await probe.evaluate(async (element, nextSource) => {
+          element.src = nextSource;
+          await element.decode();
+          const rect = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          const canvas = element.closest(".diagram-canvas");
+          const borderWidth = (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+          const borderHeight = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+          return {
+            naturalWidth: element.naturalWidth,
+            naturalHeight: element.naturalHeight,
+            contentWidth: rect.width - borderWidth,
+            contentHeight: rect.height - borderHeight,
+            borderWidth,
+            canvasClientWidth: canvas.clientWidth,
+            canvasScrollWidth: canvas.scrollWidth,
+            maxWidth: style.maxWidth,
+            complete: element.complete
+          };
+        }, source);
+
+        if (!metrics.complete || metrics.naturalWidth <= 0 || metrics.naturalHeight <= 0) {
+          throw new Error(locale + " " + label + " asset " + filename + " did not load: " + JSON.stringify(metrics));
+        }
+        if (metrics.maxWidth !== "none" ||
+            Math.abs(metrics.contentWidth - metrics.naturalWidth) > 1 ||
+            Math.abs(metrics.contentHeight - metrics.naturalHeight) > 1) {
+          throw new Error(locale + " " + label + " asset " + filename + " is not displayed at intrinsic size: " + JSON.stringify(metrics));
+        }
+        if (metrics.naturalWidth + metrics.borderWidth > metrics.canvasClientWidth + 1 &&
+            metrics.canvasScrollWidth < metrics.naturalWidth + metrics.borderWidth - 1) {
+          throw new Error(locale + " " + label + " asset " + filename + " has no horizontal scroll path: " + JSON.stringify(metrics));
+        }
+      }
+      await probe.evaluate(async (element, original) => {
+        element.src = original;
+        await element.decode();
+      }, originalSource);
     }
 
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -130,6 +181,10 @@ async function inspectPage(browserInstance, url, locale, viewport, label) {
 async function main() {
   if (!existsSync(path.join(DIST, "index.html"))) throw new Error("Astro dist output is missing.");
   await mkdir(SCREENSHOT_DIR, { recursive: true });
+  const assetDirectory = path.join(DIST, "assets", "diagrams");
+  if (!existsSync(assetDirectory)) throw new Error("Static Mermaid SVG asset directory is missing.");
+  const assetFiles = (await readdir(assetDirectory)).filter((name) => name.toLowerCase().endsWith(".svg")).sort();
+  if (!assetFiles.length) throw new Error("No static Mermaid SVG assets are available for browser verification.");
   const server = makeStaticServer();
   await new Promise((resolve, reject) => {
     server.once("error", reject);
@@ -148,10 +203,10 @@ async function main() {
       const route = locale === "ru"
         ? "/ru/architecture/CANONICAL_ARCHITECTURE/"
         : "/architecture/CANONICAL_ARCHITECTURE/";
-      results.push(await inspectPage(browserInstance, origin + route, locale, { width: 1440, height: 1000 }, "desktop"));
-      results.push(await inspectPage(browserInstance, origin + route, locale, { width: 390, height: 844 }, "mobile"));
+      results.push(await inspectPage(browserInstance, origin + route, locale, { width: 1440, height: 1000 }, "desktop", assetFiles, locale === "en"));
+      results.push(await inspectPage(browserInstance, origin + route, locale, { width: 390, height: 844 }, "mobile", assetFiles, locale === "en"));
     }
-    console.log("Browser verification passed: " + results.length + " locale/viewport combinations; " + results.reduce((sum, item) => sum + item.diagramCount, 0) + " diagram instances loaded at intrinsic size.");
+    console.log("Browser verification passed: " + results.length + " locale/viewport combinations; " + assetFiles.length + " unique SVG assets were swept at desktop and mobile sizes.");
     for (const result of results) console.log(JSON.stringify(result));
   } finally {
     if (browserInstance) await browserInstance.close();
