@@ -296,7 +296,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  margin: 1.8rem 0 2.2rem;
+  margin: 1.15rem 0 1.55rem;
   overflow: hidden;
   border: 1px solid var(--color-border-strong);
   background: #0c0f0b;
@@ -304,9 +304,9 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .diagram-caption {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
-  padding: 10px 15px;
+  padding: 8px 13px;
   border-bottom: 1px solid var(--color-border);
   color: var(--color-muted);
   font: 9px var(--font-mono);
@@ -317,14 +317,11 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  max-height: min(58vh, 400px);
+  max-height: none;
   box-sizing: border-box;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: clamp(14px, 2.2vw, 26px);
-  text-align: left;
-  scrollbar-color: var(--color-border-strong) #0c0f0b;
-  scrollbar-width: thin;
+  overflow: visible;
+  padding: 10px clamp(8px, 1.5vw, 18px);
+  text-align: center;
 }
 .diagram-canvas svg {
   display: block;
@@ -335,34 +332,6 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   max-height: none !important;
   margin: 0 auto;
   color: var(--color-text);
-}
-.diagram-card.is-expanded .diagram-canvas {
-  max-height: none;
-  overflow: auto;
-}
-.diagram-card.is-expanded .diagram-canvas svg {
-  width: auto !important;
-  max-width: none !important;
-}
-.diagram-expand {
-  flex: 0 0 auto;
-  padding: 5px 9px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--color-accent-strong);
-  cursor: pointer;
-  font: 9px var(--font-mono);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-.diagram-expand:hover {
-  border-color: var(--color-accent);
-  background: rgba(185, 213, 142, .08);
-}
-.diagram-expand:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
 }
 .diagram-canvas svg text,
 .diagram-canvas svg .label {
@@ -428,9 +397,8 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
 .translation-notice strong { color: #e0bd79; }
 @media (max-width: 760px) {
-  .diagram-canvas { max-height: min(50vh, 320px); padding: 12px 8px; }
-  .diagram-canvas svg { margin-left: 0; }
-  .diagram-expand { padding: 6px 8px; }
+  .diagram-card { margin: 1rem 0 1.3rem; }
+  .diagram-canvas { padding: 8px 6px; }
   .diagram-source summary { padding: 12px; }
 }
 
