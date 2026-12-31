@@ -45,20 +45,22 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
     if 'layout: "dagre"' not in layout or 'look: "classic"' not in layout:
         raise RuntimeError("Mermaid must explicitly use the classic Dagre layout and classic look to preserve the original SEP graph geometry.")
-    if "rankSpacing: 14" not in layout or "nodeSpacing: 14" not in layout:
-        raise RuntimeError("Mermaid node/rank spacing must be explicitly compact.")
-    if "flowchart: {" not in layout or "useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true }" not in layout:
-        raise RuntimeError("Mermaid diagrams must scale proportionally to the document width.")
+    if "rankSpacing: 20" not in layout or "nodeSpacing: 18" not in layout:
+        raise RuntimeError("Mermaid node/rank spacing must use the readable compact profile.")
+    if "flowchart: {" not in layout or "useMaxWidth: false" not in layout or "sequence: { useMaxWidth: false }" not in layout:
+        raise RuntimeError("Mermaid diagrams must preserve their intrinsic geometry instead of scaling down.")
+    if 'theme: "base"' not in layout or 'lineColor: "#c5df9d"' not in layout:
+        raise RuntimeError("Mermaid must use the explicit high-contrast documentation palette.")
     if 'fontSize: "16px"' not in layout or "wrappingWidth: 140" not in layout:
         raise RuntimeError("Mermaid node labels must use the readable 16px profile with a compact wrapping width.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
     if 'className = "diagram-expand"' in layout or 'figure.classList.toggle("is-expanded")' in layout:
         raise RuntimeError("Mermaid diagram cards must not use a separate internal expand/scroll mode.")
-    if 'svgElement.removeAttribute("height")' not in layout:
-        raise RuntimeError("Mermaid SVG must not have a forced fixed height attribute.")
-    if 'svgElement.setAttribute("width", "100%")' not in layout:
-        raise RuntimeError("Mermaid SVG must use the full reader-column width.")
+    if 'svgElement.removeAttribute("height")' not in layout or 'svgElement.removeAttribute("width")' not in layout:
+        raise RuntimeError("Mermaid SVG must not retain forced width/height attributes.")
+    if 'Math.ceil(viewBoxWidth) + "px"' not in layout or 'max(100%, var(--diagram-natural-width))' not in layout:
+        raise RuntimeError("Mermaid SVG must retain natural viewBox width without downscaling.")
     if 'canvas.dataset.orientation =' in layout:
         raise RuntimeError("Diagram orientation must not force a fixed card aspect ratio.")
     canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
@@ -67,10 +69,10 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid natural-height canvas or responsive SVG CSS rule is missing.")
     canvas_css = canvas_rule.group(1)
     svg_css = svg_rule.group(1)
-    if "height: auto" not in canvas_css or "overflow: visible" not in canvas_css:
-        raise RuntimeError("Mermaid canvas must follow natural SVG height and remain in document flow.")
-    if "width: 100%" not in svg_css or "height: auto" not in svg_css or "max-height: none" not in svg_css:
-        raise RuntimeError("Mermaid SVG must use the full content width and natural aspect ratio.")
+    if "overflow-x: auto" not in canvas_css or "overflow-y: hidden" not in canvas_css:
+        raise RuntimeError("Mermaid canvas must provide horizontal scrolling without vertical clipping.")
+    if "max(100%, var(--diagram-natural-width))" not in svg_css or "max-width: none" not in svg_css or "height: auto" not in svg_css:
+        raise RuntimeError("Mermaid SVG must keep its natural minimum width and aspect ratio.")
     if "height: clamp(" in styles or "data-orientation" in styles:
         raise RuntimeError("Mermaid cards must not use fixed height or orientation-specific scaling.")
 
