@@ -1,165 +1,203 @@
 #!/usr/bin/env python3
-"""Check that Mermaid source survives Markdown rendering and a local runtime is bundled."""
+"""Verify build-time Mermaid SVG output, preserved source, and intrinsic dimensions."""
 from __future__ import annotations
 
+import math
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "frontend" / "dist"
-LAYOUT = ROOT / "frontend" / "src" / "layouts" / "PortalLayout.astro"
-STYLES = ROOT / "frontend" / "src" / "styles" / "global.css"
+FRONTEND = ROOT / "frontend"
+DIST = FRONTEND / "dist"
+DOC_ROOTS = (
+    FRONTEND / "src" / "content" / "docs",
+    FRONTEND / "src" / "content" / "ru",
+)
+LAYOUT = FRONTEND / "src" / "layouts" / "PortalLayout.astro"
+STYLES = FRONTEND / "src" / "styles" / "global.css"
+ASTRO_CONFIG = FRONTEND / "astro.config.mjs"
+BASE_MATCH = re.search(r"""base\s*:\s*["']([^"']+)["']""", ASTRO_CONFIG.read_text(encoding="utf-8"))
+BASE_PATH = BASE_MATCH.group(1).rstrip("/") if BASE_MATCH else ""
+MERMAID_FENCE = re.compile(r"^ {0,3}(\\x60{3,}|~{3,})[ \t]*mermaid(?:[ \t]+[^\r\n]*)?[ \t]*\r?\n([\s\S]*?)^\1[ \t]*$", re.I | re.M)
 
 
-class MermaidCollector(HTMLParser):
+class DiagramCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
+        self.figures = 0
+        self.images: list[str] = []
         self.sources: list[str] = []
-        self._active = False
-        self._parts: list[str] = []
+        self._in_source = False
+        self._in_code = False
+        self._code_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag == "pre" and dict(attrs).get("data-language") == "mermaid":
-            self._active = True
-            self._parts = []
+        values = dict(attrs)
+        classes = set((values.get("class") or "").split())
+        if tag == "figure" and "diagram-card" in classes:
+            self.figures += 1
+        if tag == "img" and "diagram-image" in classes:
+            src = values.get("src")
+            if src:
+                self.images.append(src)
+        if tag == "details" and "diagram-source" in classes:
+            self._in_source = True
+            self._code_parts = []
+        if tag == "code" and self._in_source:
+            self._in_code = True
 
     def handle_data(self, data: str) -> None:
-        if self._active:
-            self._parts.append(data)
+        if self._in_source and self._in_code:
+            self._code_parts.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "pre" and self._active:
-            self.sources.append("".join(self._parts).strip())
-            self._active = False
-            self._parts = []
+        if tag == "code" and self._in_code:
+            self._in_code = False
+        if tag == "details" and self._in_source:
+            self.sources.append("".join(self._code_parts))
+            self._in_source = False
+            self._code_parts = []
+
+
+def validate_canonical_sources() -> None:
+    canonical = (
+        (ROOT / "architecture" / "CANONICAL_ARCHITECTURE.md", False),
+        (ROOT / "translations" / "ru" / "architecture" / "CANONICAL_ARCHITECTURE.md", True),
+    )
+    for file, is_ru in canonical:
+        content = file.read_text(encoding="utf-8")
+        diagrams = re.findall(r"\\x60{3}mermaid\s*([\s\S]*?)\\x60{3}", content)
+        if len(diagrams) < 2:
+            raise RuntimeError(f"Canonical architecture diagrams are missing: {file.relative_to(ROOT)}")
+        flow = diagrams[0]
+        required = (
+            ("ФИЗИЧЕСКИЙ МИР", "ДАТЧИКИ", "СБОР ДАННЫХ", "ВАЛИДАЦИЯ", "ОЦЕНКА СОСТОЯНИЯ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ", "ВОЗДЕЙСТВИЕ")
+            if is_ru else
+            ("PHYSICAL WORLD", "SENSORS", "ACQUISITION", "VALIDATION", "STATE ESTIMATION", "DETERMINISTIC CONTROL", "ACTUATION")
+        )
+        feedback = "физическая обратная связь" if is_ru else "physical feedback"
+        if not all(token in flow for token in required) or feedback not in flow.lower():
+            raise RuntimeError(f"Canonical physical control loop changed unexpectedly: {file.relative_to(ROOT)}")
+        advisory = diagrams[1]
+        advisory_required = (
+            ("OBSERVATORY", "ЛОКАЛЬНЫЙ ИИ", "ИНЖЕНЕРНОЕ РЕШЕНИЕ", "ПРОВЕРКА ПОЛИТИКИ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ")
+            if is_ru else
+            ("OBSERVATORY", "LOCAL AI", "ENGINEERING DECISION", "POLICY VALIDATION", "DETERMINISTIC CONTROL")
+        )
+        if not all(token in advisory for token in advisory_required):
+            raise RuntimeError(f"Canonical telemetry/advisory path changed unexpectedly: {file.relative_to(ROOT)}")
+
+
+def validate_svg(file: Path) -> None:
+    try:
+        root = ET.parse(file).getroot()
+    except ET.ParseError as exc:
+        raise RuntimeError(f"Invalid SVG XML: {file.name}: {exc}") from exc
+    view_box = root.attrib.get("viewBox")
+    if not view_box:
+        raise RuntimeError(f"SVG has no viewBox: {file.name}")
+    values = [float(value) for value in re.split(r"[\\s,]+", view_box.strip()) if value]
+    if len(values) != 4 or not all(math.isfinite(value) for value in values) or values[2] <= 0 or values[3] <= 0:
+        raise RuntimeError(f"SVG has an invalid viewBox: {file.name}")
+    try:
+        width = float(root.attrib["width"])
+        height = float(root.attrib["height"])
+    except (KeyError, ValueError) as exc:
+        raise RuntimeError(f"SVG root must have numeric intrinsic width/height: {file.name}") from exc
+    if abs(width - math.ceil(values[2])) > 0.01 or abs(height - math.ceil(values[3])) > 0.01:
+        raise RuntimeError(f"SVG intrinsic dimensions do not match viewBox: {file.name}")
 
 
 def validate() -> tuple[int, int]:
     if not DIST.is_dir():
         raise RuntimeError(f"Portal output missing: {DIST}")
+    if not BASE_PATH:
+        raise RuntimeError("Astro base path is not configured.")
+
     layout = LAYOUT.read_text(encoding="utf-8")
     styles = STYLES.read_text(encoding="utf-8")
-    if 'import mermaid from "mermaid"' not in layout or "mermaid.render(" not in layout:
-        raise RuntimeError("Portal layout does not contain the bundled Mermaid renderer.")
-    if 'layout: "dagre"' not in layout or 'look: "classic"' not in layout:
-        raise RuntimeError("Mermaid must explicitly use the classic Dagre layout and classic look to preserve the original SEP graph geometry.")
-    if "rankSpacing: 16" not in layout or "nodeSpacing: 12" not in layout or "diagramPadding: 8" not in layout:
-        raise RuntimeError("Mermaid node/rank spacing and diagram padding must remain compact.")
-    if "flowchart: {" not in layout or "useMaxWidth: true" not in layout or "sequence: { useMaxWidth: true }" not in layout:
-        raise RuntimeError("Mermaid diagrams must scale to the document column instead of forcing intrinsic page width.")
-    if 'theme: "base"' not in layout or 'lineColor: "#c5df9d"' not in layout:
-        raise RuntimeError("Mermaid must use the explicit high-contrast documentation palette.")
-    if 'fontSize: "18px"' not in layout or "wrappingWidth: 180" not in layout or "minNodeWidth: 180" not in layout:
-        raise RuntimeError("Mermaid nodes must keep readable labels without excessive minimum width.")
-    if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
-        raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
-    if 'className = "diagram-expand"' in layout or 'figure.classList.toggle("is-expanded")' in layout:
-        raise RuntimeError("Mermaid diagram cards must not use a separate internal expand/scroll mode.")
-    if 'className = "diagram-caption"' in layout or "figure.append(canvas, details)" not in layout:
-        raise RuntimeError("Mermaid diagrams must not add a redundant full-width caption shell.")
-    if 'svgElement.removeAttribute("height")' not in layout or 'svgElement.removeAttribute("width")' not in layout:
-        raise RuntimeError("Mermaid SVG must not retain forced width/height attributes.")
-    if 'source.includes("%% SEP_DIAGRAM_NATURAL_SIZE")' not in layout:
-        raise RuntimeError("Canonical Mermaid diagrams must opt into intrinsic sizing.")
-    if 'naturalWidth + "px"' not in layout or 'naturalHeight + "px"' not in layout or 'canvas.dataset.sizing = "intrinsic"' not in layout:
-        raise RuntimeError("Intrinsic Mermaid diagrams must use their exact viewBox dimensions.")
-    if 'viewBoxWidth > 720 || viewBoxHeight > 1400' not in layout:
-        raise RuntimeError("Intrinsic Mermaid diagrams must reject oversized geometry instead of rendering microscopic labels.")
-    if 'svgElement.style.setProperty("width", "100%", "important")' not in layout or 'svgElement.style.setProperty("max-width", "100%", "important")' not in layout:
-        raise RuntimeError("Responsive Mermaid diagrams must still fit the document column.")
-    if 'canvas.dataset.orientation =' in layout:
-        raise RuntimeError("Diagram orientation must not force a fixed card aspect ratio.")
-    card_rule = re.search(r"\.diagram-card\s*\{([^}]*)\}", styles)
-    canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
-    svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
-    if not card_rule or not canvas_rule or not svg_rule:
-        raise RuntimeError("Mermaid frameless card, natural-height canvas or responsive SVG CSS rule is missing.")
-    card_css = card_rule.group(1)
-    canvas_css = canvas_rule.group(1)
-    svg_css = svg_rule.group(1)
-    if "border: 0" not in card_css or "background: transparent" not in card_css or "padding: 0" not in card_css:
-        raise RuntimeError("Mermaid wrapper must not render as a large empty bordered panel.")
-    if "padding: 0" not in canvas_css or "background: transparent" not in canvas_css:
-        raise RuntimeError("Mermaid canvas must not add a padded dark shell around the graph.")
-    if ".cluster rect" not in styles or "fill: transparent !important" not in styles or "stroke: transparent !important" not in styles:
-        raise RuntimeError("Mermaid subgraph shells must remain visually unobtrusive.")
-    if ".cluster-label text" not in styles or "font-weight: 600 !important" not in styles:
-        raise RuntimeError("Mermaid group headings must remain distinct after cluster shells are removed.")
-    if "overflow-x: auto" not in canvas_css or "overflow-y: hidden" not in canvas_css:
-        raise RuntimeError("Mermaid canvas must provide horizontal scrolling without vertical clipping.")
-    if "width: 100%" not in svg_css or "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
-        raise RuntimeError("Mermaid SVG must fit the reading column and preserve its aspect ratio.")
-    if "height: clamp(" in styles or "data-orientation" in styles:
-        raise RuntimeError("Mermaid cards must not use fixed height or orientation-specific scaling.")
+    if "mermaid.render(" in layout or 'import mermaid from "mermaid"' in layout:
+        raise RuntimeError("Client-side Mermaid rendering must be removed from PortalLayout.")
+    if ".diagram-image" not in styles or "width: auto !important" not in styles or "max-width: none !important" not in styles:
+        raise RuntimeError("Static Mermaid images must retain intrinsic dimensions in the portal stylesheet.")
+    if "overflow-x: auto" not in styles:
+        raise RuntimeError("Diagram canvas must expose horizontal scrolling.")
+    if not (FRONTEND / "scripts" / "render-mermaid.mjs").is_file():
+        raise RuntimeError("Build-time Mermaid renderer script is missing.")
+    if not (FRONTEND / "scripts" / "verify-mermaid-browser.mjs").is_file():
+        raise RuntimeError("Desktop/mobile browser verification script is missing.")
 
-    canonical_docs = [
-        ROOT / "architecture" / "CANONICAL_ARCHITECTURE.md",
-        ROOT / "translations" / "ru" / "architecture" / "CANONICAL_ARCHITECTURE.md",
-    ]
-    for canonical_doc in canonical_docs:
-        source = canonical_doc.read_text(encoding="utf-8")
-        diagrams = re.findall(r"```mermaid\s*([\s\S]*?)```", source)
-        if len(diagrams) < 2:
-            raise RuntimeError(f"Canonical architecture diagrams are missing: {canonical_doc.relative_to(ROOT)}")
-        for index in (0, 1):
-            diagram = diagrams[index].strip()
-            diagram_lines = diagram.splitlines()
-            if not diagram_lines or diagram_lines[0].strip() != "%% SEP_DIAGRAM_NATURAL_SIZE":
-                raise RuntimeError(f"Canonical diagram {index + 1} must opt into intrinsic SVG sizing: {canonical_doc.relative_to(ROOT)}")
-            if len(diagram_lines) < 3 or diagram_lines[1].strip() != "flowchart TB":
-                raise RuntimeError(f"Canonical diagram {index + 1} must use a simple top-to-bottom flow: {canonical_doc.relative_to(ROOT)}")
-            if "subgraph " in diagram:
-                raise RuntimeError(f"Canonical diagram {index + 1} must not use nested subgraphs that inflate Dagre geometry: {canonical_doc.relative_to(ROOT)}")
-        is_ru = "translations" in canonical_doc.parts
-        physical_loop = diagrams[0]
-        required_loop_nodes = (
-            ("ФИЗИЧЕСКИЙ МИР", "ДАТЧИКИ", "СБОР ДАННЫХ", "ВАЛИДАЦИЯ", "ОЦЕНКА СОСТОЯНИЯ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ", "ВОЗДЕЙСТВИЕ")
-            if is_ru else
-            ("PHYSICAL WORLD", "SENSORS", "ACQUISITION", "VALIDATION", "STATE ESTIMATION", "DETERMINISTIC CONTROL", "ACTUATION")
-        )
-        feedback_label = "физическая обратная связь" if is_ru else "physical feedback"
-        if not all(node in physical_loop for node in required_loop_nodes) or feedback_label not in physical_loop.lower():
-            raise RuntimeError(f"Canonical physical loop lost a required stage or feedback edge: {canonical_doc.relative_to(ROOT)}")
-        advisory_path = diagrams[1]
-        required_advisory_nodes = (
-            ("OBSERVATORY", "ЛОКАЛЬНЫЙ ИИ", "ИНЖЕНЕРНОЕ РЕШЕНИЕ", "ПРОВЕРКА ПОЛИТИКИ", "ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ")
-            if is_ru else
-            ("OBSERVATORY", "LOCAL AI", "ENGINEERING DECISION", "POLICY VALIDATION", "DETERMINISTIC CONTROL")
-        )
-        if not all(node in advisory_path for node in required_advisory_nodes):
-            raise RuntimeError(f"Canonical telemetry/advisory path lost a required stage: {canonical_doc.relative_to(ROOT)}")
+    for root in DOC_ROOTS:
+        if not root.is_dir():
+            continue
+        for markdown in root.rglob("*.md"):
+            content = markdown.read_text(encoding="utf-8")
+            if MERMAID_FENCE.search(content):
+                raise RuntimeError(f"Unrendered Mermaid fence remains in staged content: {markdown.relative_to(FRONTEND)}")
+
+    svg_dir = DIST / "assets" / "diagrams"
+    svg_files = sorted(svg_dir.glob("*.svg")) if svg_dir.is_dir() else []
+    if not svg_files:
+        raise RuntimeError("No build-time Mermaid SVG files were copied into the static output.")
+    for svg in svg_files:
+        validate_svg(svg)
 
     pages = sorted(DIST.rglob("*.html"))
-    total = 0
+    references: set[str] = set()
+    figures = source_blocks = 0
     failures: list[str] = []
     for page in pages:
-        parser = MermaidCollector()
+        parser = DiagramCollector()
         parser.feed(page.read_text(encoding="utf-8", errors="replace"))
-        for index, source in enumerate(parser.sources, start=1):
-            total += 1
-            if not source:
-                failures.append(f"{page.relative_to(DIST)}: Mermaid block {index} is empty")
+        figures += parser.figures
+        if parser.figures != len(parser.images) or parser.figures != len(parser.sources):
+            failures.append(f"{page.relative_to(DIST)}: figure/image/source counts do not match")
+        for source in parser.sources:
+            if not source.strip():
+                failures.append(f"{page.relative_to(DIST)}: empty preserved Mermaid source")
+            else:
+                source_blocks += 1
+        for src in parser.images:
+            image_path = unquote(urlsplit(src).path)
+            prefix = BASE_PATH + "/assets/diagrams/"
+            if not image_path.startswith(prefix):
+                failures.append(f"{page.relative_to(DIST)}: diagram image is outside the configured base path: {src}")
                 continue
-            if not any(token in source for token in ("flowchart", "graph ", "sequenceDiagram", "stateDiagram", "classDiagram", "erDiagram", "gantt", "mindmap", "journey", "pie ")):
-                failures.append(f"{page.relative_to(DIST)}: Mermaid block {index} has no recognized diagram declaration")
-                continue
+            references.add(Path(image_path[len(prefix):]).name)
+
+    generated_names = {file.name for file in svg_files}
+    missing = references - generated_names
+    unreferenced = generated_names - references
+    if missing:
+        failures.append("Missing SVG artifacts referenced by HTML: " + ", ".join(sorted(missing)[:20]))
+    if unreferenced:
+        failures.append("Generated SVGs not referenced by any page: " + ", ".join(sorted(unreferenced)[:20]))
+    if not figures or not source_blocks:
+        failures.append("No static diagram figures with preserved Mermaid sources were found.")
+    if figures != source_blocks:
+        failures.append("Rendered figure count does not equal preserved source count.")
 
     bundles = list((DIST / "_astro").glob("*.js")) if (DIST / "_astro").is_dir() else []
-    bundled_runtime = any("mermaid" in file.read_text(encoding="utf-8", errors="ignore").lower() for file in bundles)
-    if not bundled_runtime:
-        failures.append("No generated local Astro JavaScript bundle contains the Mermaid renderer.")
-    if not total:
-        failures.append("No Mermaid diagrams were found in generated HTML.")
+    if any("mermaid.render(" in bundle.read_text(encoding="utf-8", errors="ignore") for bundle in bundles):
+        failures.append("Client JavaScript still contains the Mermaid renderer.")
+
+    validate_canonical_sources()
 
     if failures:
         for failure in failures[:100]:
-            print(f"MERMAID ERROR: {failure}", file=sys.stderr)
+            print("MERMAID ERROR: " + failure, file=sys.stderr)
         raise RuntimeError(f"Mermaid validation failed: {len(failures)} errors.")
 
-    print(f"Mermaid validation passed: {total} diagram blocks preserved across {len(pages)} HTML pages; local renderer bundle found.")
-    return total, len(pages)
+    print(
+        f"Mermaid static validation passed: {len(svg_files)} intrinsic SVG assets, "
+        f"{figures} HTML diagram instances across {len(pages)} pages, "
+        f"{source_blocks} preserved Mermaid source blocks."
+    )
+    return len(svg_files), figures
 
 
 if __name__ == "__main__":
