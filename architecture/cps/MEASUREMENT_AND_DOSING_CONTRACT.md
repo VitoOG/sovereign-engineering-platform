@@ -145,6 +145,22 @@ Therefore, the historical nutrient calculator is a source-reconstruction input, 
 
 EC alone does not determine individual ion concentrations. TDS conversion does not establish a full nutrient composition.
 
+### 7.1 Mathematical model assurance
+
+Any calculation proposed for engineering decisions must define its variables, physical dimensions, canonical units, conversion rules, input domain, assumptions and validity range. Keep total batch mass, mass concentration (for example `g/L`), molar concentration, ionic equivalents, conductivity and solution volume distinct. Do not rely on variable names or display labels as unit definitions.
+
+For fertilizer and reagent models, bind each product to an exact chemical identity, formula, hydrate state, assay/purity, molar mass and explicit ion mapping. Missing or conflicting product identity is a blocking condition, not a defaultable catalogue value. Record solution volume and relevant temperature/measurement conditions.
+
+### 7.2 Independent reference and solver verification
+
+A reference calculation must be checked against independently derived test vectors and dimensional analysis. Depending on the model, acceptance should include mass balance, ionic/charge balance, limiting cases, numerical bounds, precision/rounding behavior and negative input fixtures. For an iterative or inverse solver, record the residual, convergence criterion, iteration limit, termination reason and whether the returned candidate satisfies the actual target constraints.
+
+A finite output or a `converged=true` flag is not proof of convergence. Reject or qualify results when the solver reaches its iteration limit, leaves the validity domain, returns non-finite values, has an unacceptable residual, violates a balance constraint, or reports warnings alongside an otherwise accepted result. Use typed outcomes such as `CONVERGED`, `NO_SOLUTION`, `MAX_ITERATIONS`, `OUT_OF_DOMAIN`, `NON_FINITE` and `INFEASIBLE` rather than one generic success boolean.
+
+### 7.3 Eligibility for dosing
+
+A calculation result remains advisory until its model, inputs, chemistry mapping, reference vectors, uncertainty and failure behavior have been independently reviewed. Even a verified calculator does not gain pump authority. Dosing eligibility additionally requires the approved controller contract, calibration and interlocks, bounded command semantics, physical feedback and the applicable T0–T7 verification evidence. No unverified calculation path may be connected to live dosing outputs.
+
 ## 8. Verification gates
 
 The upstream SW_Station plan defines the following stages. They remain planned until a dated execution record is attached.

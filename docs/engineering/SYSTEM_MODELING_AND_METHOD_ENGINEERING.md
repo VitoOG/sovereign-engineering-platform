@@ -32,6 +32,48 @@ A system model begins with an explicit identity and validity boundary. It should
 
 A model element without evidence or rationale is an assumption. Keep it explicitly marked. Do not invent components merely to make a diagram look complete.
 
+### 2.1 Reusable system model card
+
+Use the following optional card to make system descriptions comparable across CPS, embedded, infrastructure, data and intelligence projects. Populate only fields that apply and mark unknown values explicitly. The card is a capture aid, not a replacement for the six views or for evidence records.
+
+```text
+SYSTEM_ID:
+MODEL_VERSION:
+SOURCE_REVISION:
+
+SYSTEM_OF_INTEREST:
+PURPOSE:
+BOUNDARY:
+VALIDITY_DOMAIN:
+EXTERNAL_ACTORS:
+DEPENDENCIES:
+
+COMPONENTS:
+INTERFACES:
+STATE_OWNERSHIP:
+INFORMATION_FLOWS:
+CONTROL_FLOWS:
+AUTHORITY_FLOWS:
+EVENT_FLOWS:
+RESOURCE_FLOWS:
+
+INVARIANTS:
+MATHEMATICAL_MODELS:
+ASSUMPTIONS:
+FAILURE_MODES:
+RECOVERY:
+
+REQUIREMENTS:
+IMPLEMENTATION:
+TESTS:
+MEASUREMENTS:
+EVIDENCE:
+LIMITATIONS:
+REVIEW_STATE:
+```
+
+The source revision must identify the exact model inputs or implementation snapshot being described. `IMPLEMENTATION`, `TESTS`, `MEASUREMENTS` and `EVIDENCE` are references, not statements of success; each referenced artifact retains its own maturity and verification level.
+
 ## 3. Six complementary system views
 
 Use views to separate different questions about the same system. Link them with stable component, interface, requirement and evidence IDs. Do not force all concerns into a single diagram.

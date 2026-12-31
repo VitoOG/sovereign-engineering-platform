@@ -35,13 +35,16 @@ Preserve the distinctions defined by the UCKA information model:
 - State;
 - Event;
 - Action / Operation;
-- Measurement / Observation;
+- Observation;
+- Measurement;
 - Model;
 - Rule / Constraint;
 - Claim;
 - Source / Evidence.
 
-Entity identity is not a database key. A name is not an identity. Taxonomy classifies; nomenclature governs canonical names and synonyms. A phenomenon is not its measurement. A model is not its referent. Unknown, conflicting and superseded records remain representable.
+Entity identity is not a database key. A name is not an identity. Taxonomy classifies; nomenclature governs canonical names and synonyms. An observation may be qualitative; a measurement additionally requires a measurand, method, units, time and quality. A phenomenon is not its measurement. State is not event. A model is not its referent. A claim is not evidence. Unknown, conflicting and superseded records remain representable.
+
+The detailed shared semantics, typed-relation requirements and CEA examples are defined in the [Semantic Information Model](SEMANTIC_INFORMATION_MODEL.md).
 
 ## 4. Minimum provenance envelope
 

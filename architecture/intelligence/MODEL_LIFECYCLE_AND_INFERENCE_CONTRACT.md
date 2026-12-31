@@ -52,6 +52,12 @@ A training run should bind:
 
 Train, validation and test roles must remain separate. Time-dependent, grouped or correlated data require split policies that prevent leakage. Do not tune a final decision threshold on the held-out test set.
 
+### 3.1 Training Run record
+
+A reproducible `TrainingRun` should bind the exact model and dataset identities to the execution that produced an artifact. Its DESIGN-level machine contract is [training-run.schema.json](../../schemas/training-run.schema.json). Minimum fields include run identity/status, model ID/version, dataset ID/version/digest, code revision, dependency-lock digest, preprocessing revision, split-policy identity, random seed (or explicit null), objective, optimizer, hyperparameters, hardware profile, runtime/framework versions, start/end timestamps, checkpoint digest, log reference and failure summary.
+
+A run record proves what was requested or recorded, not that the resulting model is useful, unbiased or reproducible. It must not be reconstructed retroactively from a checkpoint without clearly marking unknown execution details.
+
 A model-quality claim requires task-appropriate metrics, units/direction, uncertainty, subgroup analysis where relevant, baselines, repeated-run semantics and limitations. Throughput, latency, memory and energy values are measured fields only when an actual measurement record exists.
 
 ## 4. Inference request
@@ -113,7 +119,7 @@ Record original selection, failure class, fallback selection, retry count and fi
 
 A future release lifecycle should distinguish construction, training, evaluation, review, promotion, rejection, supersession and rollback. A successful training job or single metric does not equal promotion.
 
-Promotion requires an explicit decision record binding the exact artifact digest, evaluation protocol/results, intended use, limitations, reviewer/approver and rollback target. Rollback restores a previously accepted artifact/configuration; it does not merely move an alias.
+Promotion requires an explicit decision record binding the exact artifact digest, evaluation protocol/results, intended use, limitations, reviewer/approver and rollback target. The DESIGN-level [promotion-decision.schema.json](../../schemas/promotion-decision.schema.json) captures this decision record. `PROMOTE` is an approval decision only; it does not deploy the model, grant tool permissions or authorize physical actuation. Rollback restores a previously accepted artifact/configuration; it does not merely move an alias.
 
 These are target states; no autonomous promotion service is claimed.
 
@@ -126,6 +132,8 @@ No model exposes direct GPIO/relay/pump/dosing/heating/valve or safety-interlock
 `INTENT → CAPABILITY RESOLUTION → POLICY VALIDATION → HUMAN APPROVAL WHEN REQUIRED → APPROVED COMMAND → DETERMINISTIC EXECUTOR → PHYSICAL FEEDBACK → EVIDENCE`
 
 The local deterministic controller and independent safety mechanism remain authoritative.
+
+The machine-readable [Training Run schema](../../schemas/training-run.schema.json) and [Promotion Decision schema](../../schemas/promotion-decision.schema.json) are DESIGN contracts. The private Seed NN package currently supplies a narrower DatasetManifest / ModelManifest / EvaluationReport and lifecycle foundation; the additional schemas do not claim those records or a training engine are implemented there.
 
 ## 10. Provenance and maturity
 

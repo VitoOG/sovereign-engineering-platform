@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sovereign-engineering-platform/schemas/document-metadata.schema.json",
+  "title": "SEP Document Metadata Registry",
+  "description": "DESIGN-level additive metadata registry. It governs registered records only; legacy Markdown files are not retroactively claimed to conform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_version",
+    "documents"
+  ],
+  "properties": {
+    "registry_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/document_metadata"
+      }
+    }
+  },
+  "definitions": {
+    "document_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_path",
+        "document_id",
+        "artifact_type",
+        "claim_type",
+        "time_status",
+        "maturity_status",
+        "verification_level",
+        "authority_status",
+        "lifecycle_status",
+        "disposition",
+        "reviewed_revision",
+        "source_refs",
+        "supersedes",
+        "evidence_refs"
+      ],
+      "properties": {
+        "document_path": {
+          "type": "string",
+          "pattern": "^(architecture|docs|schemas|projects|case-studies)/[A-Za-z0-9._/-]+$"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "^SEP-[A-Z0-9-]+$"
+        },
+        "artifact_type": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9 _/-]*$"
+        },
+        "claim_type": {
+          "type": "string",
+          "enum": [
+            "FACT",
+            "OBSERVATION",
+            "INFERENCE",
+            "ASSUMPTION",
+            "HYPOTHESIS",
+            "DESIGN",
+            "REQUIREMENT",
+            "TARGET",
+            "MIXED"
+          ]
+        },
+        "time_status": {
+          "type": "string",
+          "enum": [
+            "CURRENT",
+            "HISTORICAL",
+            "TARGET",
+            "SUPERSEDED"
+          ]
+        },
+        "maturity_status": {
+          "type": "string",
+          "enum": [
+            "CONCEPT",
+            "HYPOTHESIS",
+            "DESIGN",
+            "IMPLEMENTATION",
+            "EXPERIMENT",
+            "MEASURED",
+            "VERIFIED",
+            "ENGINEERING KNOWLEDGE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "verification_level": {
+          "type": "string",
+          "enum": [
+            "CLAIMED",
+            "SELF-REPORTED",
+            "FILE-VERIFIED",
+            "EXECUTED / TESTED",
+            "PUBLIC-VERIFIED",
+            "UNRESOLVED"
+          ]
+        },
+        "authority_status": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "APPROVED",
+            "CANONICAL",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "ACTIVE",
+            "SUPERSEDED",
+            "ARCHIVED"
+          ]
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "BLOCKED",
+            "REFUTED",
+            "CLOSED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "reviewed_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^SRC-[A-Z0-9-]+$"
+          }
+        },
+        "supersedes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^SEP-[A-Z0-9-]+$"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(evidence|measurements|experiments)/[A-Za-z0-9._/-]+$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "maturity_status"
+            ],
+            "properties": {
+              "maturity_status": {
+                "enum": [
+                  "MEASURED",
+                  "VERIFIED",
+                  "ENGINEERING KNOWLEDGE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "verification_level": {
+                "enum": [
+                  "EXECUTED / TESTED",
+                  "PUBLIC-VERIFIED"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

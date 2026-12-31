@@ -44,6 +44,22 @@ For each candidate, identify:
 
 An interview is evidence that a conversation occurred. It is not automatically evidence of willingness to pay. A letter of interest is not a contract. A quote is not revenue. An invoice is not cash collected.
 
+### 3.1 Seven evidence gates
+
+Use the following gates as separate evidence decisions. Passing one gate does not imply that a later gate has been passed:
+
+| Gate | Required evidence | Typical exit artifact |
+|---|---|---|
+| G1 — Problem | A recurring, bounded problem and its operational/economic consequence are evidenced. | Problem statement, observed workflow, baseline and source record. |
+| G2 — Buyer | User, payer, decision-maker and procurement authority are identified; buyer problem and budget context are tested. | Buyer map, discovery record and willingness-to-pay evidence. |
+| G3 — Technical | The proposed asset meets the stated technical requirements within a declared scope and limitations. | Test, measurement, demonstration or validation record tied to exact revision. |
+| G4 — Economic | Price, cost, delivery capacity, working capital and downside sensitivity are calculated from traceable inputs. | Unit-economics model and sensitivity record. |
+| G5 — Compliance and authority | Applicable obligations, permissions, professional boundaries and safety responsibilities are identified for the actual scope. | Applicability register and authority decision. |
+| G6 — Contract | Scope, acceptance, price, responsibilities, support, liability boundaries and payment terms are agreed by authorized parties. | Executed contract or other binding acceptance record. |
+| G7 — Payment | The agreed payment event is evidenced in the relevant financial record. | Payment/settlement evidence reconciled to the contract and invoice. |
+
+Record each gate as NOT_STARTED, OPEN, BLOCKED or PASSED, with a named evidence reference and decision date. `PASSED` is a decision about that gate only. A working prototype does not establish a buyer; buyer interest does not establish technical readiness; a contract does not establish payment.
+
 ## 4. Engineering asset-to-market mapping
 
 Map each capability through:

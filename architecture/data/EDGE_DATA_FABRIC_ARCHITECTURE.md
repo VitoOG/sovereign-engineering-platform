@@ -103,6 +103,10 @@ A canonical event should identify:
 
 Current state, alarms and dashboards are projections or additional events. They must not overwrite the append-only source record.
 
+The machine-readable transport contract is [schemas/event-envelope.schema.json](../../schemas/event-envelope.schema.json). It separates the stable `event_id`, producer identity (`node_id`, `device_id`, `boot_id`, `sequence`), producer event time, first receiver time, clock synchronization/uncertainty and the domain payload. `occurred_at` may be null when the producer has no defensible wall clock; `received_at` is set by the first receiver and must not be substituted for producer time. Sequence is scoped to a producer boot/session and does not establish a global total order.
+
+The envelope does not replace a domain measurement schema. Measurement payloads should reference the [Measurement Record schema](../../schemas/measurement-record.schema.json) or a versioned domain-specific contract. Event and measurement records remain immutable source facts; current state is a separately derived projection.
+
 ## 7. Command lane and physical authority
 
 Telemetry is information about observed behavior. A command is a request to change behavior. They must not share an unrestricted generic endpoint.

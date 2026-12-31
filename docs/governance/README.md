@@ -7,6 +7,7 @@ This directory contains operating guidance for the public SEP repository and its
 - [Repository Structure and Document Ownership](../REPOSITORY_STRUCTURE.md) defines directory ownership and the root-file contract.
 - [Public Portfolio Boundary](../PUBLICATION_BOUNDARY.md) defines what may be published and how claims are qualified.
 - [Source Integration Register](../SOURCE_INTEGRATION_REGISTER.md) records anonymized source IDs, commit/blob provenance, review scope and integration disposition.
+- [Document Metadata Contract](DOCUMENT_METADATA_CONTRACT.md) defines independent metadata axes and the registered-record validator.
 - [Project Candidate Register](../PROJECT_CANDIDATE_REGISTER.md) records project and subsystem admission history.
 - [Wiki Guide](WIKI_GUIDE.md) describes the source-to-Pages publishing pipeline.
 - [Repository Tooling](REPOSITORY_TOOLING.md) documents the maintenance and publishing utilities.

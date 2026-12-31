@@ -1,0 +1,152 @@
+{
+  "registry_version": "1.0",
+  "documents": [
+    {
+      "document_path": "architecture/knowledge/SEMANTIC_INFORMATION_MODEL.md",
+      "document_id": "SEP-KNOW-SEM-001",
+      "artifact_type": "SEMANTIC MODEL / ARCHITECTURE CONTRACT",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-ASK-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "schemas/event-envelope.schema.json",
+      "document_id": "SEP-EDF-EVENT-001",
+      "artifact_type": "JSON SCHEMA",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-CEA-ARCH-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "schemas/measurement-record.schema.json",
+      "document_id": "SEP-MEAS-001",
+      "artifact_type": "JSON SCHEMA",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-CEA-ARCH-001",
+        "SRC-CEA-MET-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "schemas/training-run.schema.json",
+      "document_id": "SEP-SEED-TRAIN-001",
+      "artifact_type": "JSON SCHEMA",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-SEEDNN-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "schemas/promotion-decision.schema.json",
+      "document_id": "SEP-SEED-PROMO-001",
+      "artifact_type": "JSON SCHEMA",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-SEEDNN-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "schemas/document-metadata.schema.json",
+      "document_id": "SEP-META-SCHEMA-001",
+      "artifact_type": "JSON SCHEMA",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-PROMPT-001",
+        "SRC-METHOD-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md",
+      "document_id": "SEP-CEA-PILOT-001",
+      "artifact_type": "ENGINEERING EXECUTION METHOD",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-CEA-ARCH-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    },
+    {
+      "document_path": "docs/governance/DOCUMENT_METADATA_CONTRACT.md",
+      "document_id": "SEP-GOV-META-001",
+      "artifact_type": "GOVERNANCE / METADATA CONTRACT",
+      "claim_type": "DESIGN",
+      "time_status": "CURRENT",
+      "maturity_status": "DESIGN",
+      "verification_level": "FILE-VERIFIED",
+      "authority_status": "PROPOSED",
+      "lifecycle_status": "ACTIVE",
+      "disposition": "OPEN",
+      "reviewed_revision": "0951ae185c24751d9b6a4d7f10ad926eb3d513cf",
+      "source_refs": [
+        "SRC-PROMPT-001",
+        "SRC-METHOD-001"
+      ],
+      "supersedes": [],
+      "evidence_refs": []
+    }
+  ]
+}

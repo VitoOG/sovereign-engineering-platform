@@ -78,6 +78,8 @@ The versioned model distinguishes the following record families:
 
 Key distinctions are deliberate: entity is not phenomenon; identity is not identifier; nomenclature is not taxonomy; phenomenon is not measurement; state is not event; model is not its real-world referent; claim is not evidence.
 
+For the detailed public semantic contract, including typed relations, validity intervals, identity and the distinction between observation, measurement, state, event, claim and evidence, see [Semantic Information Model](../../architecture/knowledge/SEMANTIC_INFORMATION_MODEL.md).
+
 ### 4.1 Typed record and decision contracts
 
 The reviewed conceptual workspace also contains versioned JSON Schema contracts for context records, project records and decision records. They demonstrate an explicit record-contract direction:

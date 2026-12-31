@@ -96,6 +96,19 @@ flowchart TB
 
 The diagram is a target topology. It does not imply a deployed network, shared memory, shared workflow database, or live connection to the CPS controller. The advisory proposal path is explicitly separated from deterministic control and safety.
 
+### 4.2 Resource admission and disconnected modes
+
+Each node should publish an observed resource profile before accepting a workload. Do not encode one assumed RAM, storage, accelerator or thermal budget for all hardware generations.
+
+| Node role | Admission inputs | Disconnected-mode requirement |
+|---|---|---|
+| Mobile ARM node | Available RAM, swap policy, model size, context/KV estimate, storage headroom, thermal/battery state and foreground workload. | A selected local model and local project context remain usable without workstation, edge node or external network. |
+| Primary workstation node | RAM/VRAM, CPU/GPU availability, storage, concurrent build/index workloads, thermal state and model/runtime identity. | Local tasks continue when mobile or edge infrastructure is unavailable; remote inference is never assumed to be local. |
+| Low-power edge node | Memory, persistent storage, queue capacity, CPU load, service health and backup headroom. | Essential gateway/health/queue functions degrade explicitly when disconnected; they do not become a hidden inference dependency. |
+| CPS controller node | Control-cycle deadline, memory/stack budget, watchdog margin, I/O timing and local sensor/actuator availability. | Deterministic control and independent protection continue without AI, Internet, workstation, edge services or general-purpose storage. |
+
+A workload is admitted only after the selected node reports sufficient resources for that workload. Resource thresholds are configuration- and hardware-specific. Capture the selected backend, model digest, runtime, node profile and failure reason. Model loading is on-demand; resource failure returns a typed error or requires an explicit alternate selection. No silent model/node/provider failover is permitted.
+
 ## 5. Inference modes and routing
 
 ### 5.1 Local mode
@@ -192,6 +205,17 @@ An optional advisory path is:
 The advisory path cannot bypass the local controller, safety logic, watchdog, or actuator constraints. No LLM-to-GPIO, relay, pump, dosing, lighting, or other physical-I/O path is permitted.
 
 Network loss, inference timeout, malformed output, or AI service failure must not disable local deterministic control or convert unknown physical state into success.
+
+### 9.1 Availability independence
+
+| Failure / unavailable component | Required system behavior |
+|---|---|
+| Workstation unavailable | Mobile node may continue only workloads it can execute locally; no implicit remote substitution. |
+| Mobile node unavailable | Workstation and edge services retain their own state and remain independently addressable. |
+| Edge node unavailable | Local inference and local data remain usable; queued synchronization is delayed or degraded explicitly. |
+| Network unavailable | Remote inference and synchronization stop; local services continue within their own authority. |
+| AI/model runtime unavailable | Advisory functions are unavailable; deterministic CPS control and protective functions continue. |
+| CPS controller disconnected | Runtime reports the loss; it does not emulate controller state or assume physical authority. |
 
 ## 10. Configuration control and rollback
 

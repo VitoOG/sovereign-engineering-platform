@@ -87,6 +87,10 @@ Any physical action remains within a deterministic controller, explicit operatin
 5. Perform bench and hardware-in-the-loop verification before claiming physical integration.
 6. Design separate agronomic experiments with measured outcomes and linked Evidence records.
 
+## Pilot Execution and Commissioning
+
+The cross-project G0–G5 execution method is documented in [CEA Pilot Execution and Commissioning](../../docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md). It separates source and asset inventory, pilot-envelope definition, quantitative design, subsystem qualification, dry commissioning and the controlled cultivation experiment. Passing a software or subsystem check does not imply pilot completion.
+
 ## Related Case Studies
 
 - [CASE-003 — Deterministic Cyber-Physical Controller](../../case-studies/CASE-003/README.md)

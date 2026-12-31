@@ -8,7 +8,8 @@ Canonical terminology: [Terminology](../../docs/foundations/TERMINOLOGY.md).
 
 ## Architecture Entry Points
 
-- [Knowledge Provenance Architecture](KNOWLEDGE_PROVENANCE_ARCHITECTURE.md) — source-to-knowledge lifecycle, semantic record classes, immutable originals, review and retrieval projections.
+- [Knowledge Provenance Architecture](KNOWLEDGE_PROVENANCE_ARCHITECTURE.md) — source-to-knowledge lifecycle, provenance, immutable originals, review and retrieval projections.
+- [Semantic Information Model](SEMANTIC_INFORMATION_MODEL.md) — typed record families, relation semantics, identity and the distinction between referents, observations, measurements, states, events, models, claims and evidence.
 - [ERICA Library](../../projects/erica-library/README.md) — knowledge/evidence subsystem lineage.
 - [Engineering Knowledge Hub](../../projects/engineering-knowledge-hub/README.md) — source discovery and commit-pinned reading interface.
 

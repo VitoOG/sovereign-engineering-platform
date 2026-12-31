@@ -43,6 +43,12 @@ jobs:
       - name: Validate fixed global navigation
         run: python tools/validate_navigation.py
 
+      - name: Validate document metadata and traceability
+        run: python tools/validate_metadata.py
+
+      - name: Test machine-readable contract schemas
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
       - name: Validate book reader JavaScript
         run: node --check wiki-assets/book-layout.js
 

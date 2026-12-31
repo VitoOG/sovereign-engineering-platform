@@ -1,0 +1,22 @@
+{
+  "decision_id": "PROMO-0001",
+  "decision": "HOLD",
+  "model_id": "example-model",
+  "model_version": "0.1.0",
+  "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evaluation_report_id": "EVAL-0001",
+  "evaluation_report_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "intended_use": [
+    "offline-research"
+  ],
+  "limitations": [
+    "Illustrative record only.",
+    "No deployment or physical actuation authority."
+  ],
+  "reviewer": {
+    "identity": "reviewer-id",
+    "role": "independent-reviewer"
+  },
+  "recorded_at": "2026-12-30T12:10:00Z",
+  "reason": "Awaiting independent review."
+}
