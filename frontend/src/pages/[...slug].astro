@@ -3,9 +3,6 @@ import { getCollection, render } from "astro:content";
 import PortalLayout from "../layouts/PortalLayout.astro";
 import sourceManifest from "../data/portal-source-manifest.json";
 
-function getRoute(id) {
-  return id === "__root__" ? "sep-overview" : id;
-}
 function sectionForRoute(route) {
   const first = route.split("/")[0].toLowerCase();
   if (["architecture", "projects", "case-studies", "evidence"].includes(first)) return first;
@@ -19,7 +16,7 @@ export async function getStaticPaths() {
   const entries = await getCollection("docs");
   const paths = [];
   for (const entry of entries) {
-    const route = getRoute(entry.id);
+    const route = entry.id === "__root__" ? "sep-overview" : entry.id;
     paths.push({ params: { slug: route }, props: { documentId: entry.id, route } });
     if (entry.id === "docs") paths.push({ params: { slug: "engineering" }, props: { documentId: entry.id, route: "engineering" } });
     if (entry.id === "docs/knowledge") paths.push({ params: { slug: "knowledge" }, props: { documentId: entry.id, route: "knowledge" } });
