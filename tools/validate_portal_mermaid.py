@@ -141,7 +141,7 @@ def validate() -> tuple[int, int]:
     if "mermaid" in package.get("dependencies", {}):
         raise RuntimeError("Mermaid must not be a production/runtime frontend dependency.")
     dev_dependencies = package.get("devDependencies", {})
-    if dev_dependencies.get("@mermaid-js/mermaid-cli") != "12.0.0" or dev_dependencies.get("mermaid") != "12.4.1" or dev_dependencies.get("puppeteer") != "25.0.0":
+    if dev_dependencies.get("@mermaid-js/mermaid-cli") != "12.0.0" or dev_dependencies.get("mermaid") != "12.4.1" or dev_dependencies.get("puppeteer") != "25.19.0":
         raise RuntimeError("Build-time Mermaid CLI, Mermaid and Puppeteer versions must remain pinned.")
 
     card = re.search(r"\.diagram-card\s*\{([^}]*)\}", styles)
