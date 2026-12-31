@@ -1,17 +1,18 @@
-# Engineering Wiki & Public Reading Library
+# Engineering Portal & Public Reading Library
 
-The GitHub Pages site is a generated, read-only browser over the engineering documentation held in this repository and the public repositories explicitly allowlisted in `wiki-sources.json`. It is intended to behave like a searchable technical book, not a second source-of-truth repository.
+The GitHub Pages site is a generated, read-only Engineering Portal over the canonical engineering documentation in this repository and the public source repositories explicitly allowlisted in `wiki-sources.json`. It presents the material as a navigable engineering knowledge base; it is not a second source-of-truth repository and does not own project implementation state.
 
 ## Source of truth and provenance
 
 - Tracked Markdown files in this repository remain canonical for the Sovereign Engineering Platform.
 - Public source repositories remain canonical for their own documents and artifacts.
-- `wiki-sources.json` is the explicit allowlist of public repositories and allowed file types. At the 2026-12-30 review, the manifest contains four public sources: the Spatial Product System, the multilingual engineering website, a public research note, and the professional profile/CV source. Verify repository visibility again at every build.
-- The builder confirms repository visibility is `public` at build time. It does not query or enumerate private repositories.
+- `wiki-sources.json` is the explicit allowlist of public repositories and permitted file types. Only registered public sources are considered.
+- The source builder confirms that each registered repository is public at build time. It does not enumerate private repositories.
 - Each imported file is fetched from a resolved commit SHA and checked against its Git blob SHA-1 before staging.
-- Each imported Markdown page has a footer with the exact source repository, path, source commit and original GitHub file link.
-- Links to other imported Markdown files become in-library navigation. Links to source code, excluded documents and assets remain links to the pinned GitHub revision.
+- The external-source provenance manifest retains repository identity, path, source commit, blob SHA and original GitHub URL.
+- Links to other imported Markdown files become Portal routes. Links to source code, excluded documents and external assets remain linked to the pinned GitHub revision where applicable.
 - Source files are copied only into the ignored `.wiki-src/` build tree. No source repository is modified.
+- Canonical English documents and reviewed Russian editions use one shared document identity. An available Russian translation renders as its own localized edition; otherwise the RU route explicitly reports English fallback. Fallback content is not counted as translated.
 
 ## Public scope
 
@@ -20,41 +21,68 @@ Only sources registered in `wiki-sources.json` are considered. Registration is e
 Excluded:
 - Every private repository and private-only artifact.
 - Pentest, offensive security research, exploit research, responsible-disclosure and bug-bounty material.
-- Hidden paths, GitHub workflow internals, generated deployment-workspace snapshots, files listed in the manifest exclusion rules and files above the per-source size limit.
+- Hidden paths, GitHub workflow internals, generated deployment-workspace snapshots, files listed in manifest exclusion rules and files above the per-source size limit.
 
-General defensive/security architecture is retained when it is part of the systems engineering documentation and is not offensive testing material.
+General defensive/security architecture is retained when it is part of systems engineering documentation and is not offensive testing material.
 
-The public source registry currently contains only explicitly allowlisted public repositories. Private repositories are not mirrored, queried, or made public to satisfy the build.
+Private repositories are not mirrored, queried, enumerated or made public to satisfy the build. The presence of a public source allowlist does not replace content classification and publication review.
 
-## Updating the library
+## Content pipeline
 
-The workflow resolves each registered source branch to a commit on every build. It refreshes:
-- on pushes to `main`;
-- on pull requests (validation only, no deployment);
-- daily at 04:17 UTC;
-- manually through Actions → Engineering Wiki → Run workflow.
+The publishing pipeline has distinct stages:
 
-A failed source validation or strict MkDocs build blocks publication. If a registered repository changes visibility or cannot be read, the build fails rather than silently publishing an incomplete library.
+1. `tools/build_wiki_source.py` stages canonical repository documents and explicitly allowlisted public-source snapshots, pins source revisions, verifies Git blob hashes and emits provenance.
+2. `tools/stage_portal_content.py` converts canonical Markdown and reviewed `translations/ru/` editions into Astro content collections, copies approved assets, rewrites locale-aware internal links and emits the document manifest.
+3. The Astro frontend renders static routes for Overview, Architecture, Projects, Case Studies, Evidence, Engineering and Knowledge, including long-form document pages and their provenance/context rail.
+4. Mermaid source blocks are rendered as SVG by the locally bundled Mermaid runtime. Each rendered diagram retains its original source in a collapsible disclosure.
+5. The static output is validated before publication.
+
+The generated site is a read-only presentation layer. The canonical repository documents and allowlisted public repositories remain the sources of truth.
+
+## Validation and release gates
+
+The CI pipeline validates:
+
+- content staging and route identity;
+- Markdown link rewriting, including locale-specific routes;
+- generated local `href` and `src` targets;
+- Mermaid block preservation and presence of the local renderer bundle;
+- Russian translation coverage and explicit translated/fallback state for every canonical document;
+- compatibility with Markdown targets from the legacy `mkdocs.yml` navigation;
+- required public routes.
+
+A build failure blocks publication. Pull requests generate a preview artifact for review but do not deploy the production site. The production Pages workflow deploys the static `frontend/dist/` output from `main`.
 
 ## Local preview
 
-Requires Python 3.12 or newer and network access to the GitHub API and raw public files.
+Requires Python 3.12 or newer, the pinned Node.js runtime (22.23.4), npm and network access to the GitHub API and raw public source files when refreshing external snapshots.
+
+From the repository root:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-wiki.txt
-python tools/build_wiki_source.py
-mkdocs serve
+python3 -m unittest discover -s tests -p 'test_portal_*.py' -v
+python3 tools/build_wiki_source.py
+python3 tools/stage_portal_content.py
+npm ci --prefix frontend
+npm --prefix frontend run build
+python3 tools/validate_portal_links.py
+python3 tools/validate_portal_mermaid.py
+python3 tools/validate_portal_locales.py
+python3 tools/validate_portal_routes.py
 ```
 
-Open `http://127.0.0.1:8000/`. To run the strict CI build:
+Open the generated `frontend/dist/index.html` through a local static HTTP server. Do not edit generated files manually.
 
-```bash
-mkdocs build --strict
-```
+## Generated output ownership
 
-Generated files in `.wiki-src/` and `site/` must not be edited or committed.
+- `.wiki-src/` is generated source staging.
+- `frontend/src/content/docs/` is generated canonical English content.
+- `frontend/src/content/ru/` is generated Russian content.
+- `frontend/public/assets/` is generated asset staging.
+- `frontend/src/data/portal-source-manifest.json` is generated document identity/provenance metadata.
+- `frontend/dist/` is the generated static Portal.
+
+These directories are disposable build outputs. Edit canonical source files and reviewed translations, not the generated copies.
 
 ## GitHub Pages
 
@@ -64,32 +92,23 @@ Published site:
 
 https://vitoog.github.io/sovereign-engineering-platform/
 
-Engineering Library index:
+The pull-request preview is distributed as a workflow artifact and is not a separate public deployment.
 
-https://vitoog.github.io/sovereign-engineering-platform/library/
+## Portal behavior
 
-Directory Tree:
+- The desktop reader uses a left navigation rail, central reading surface and right context/provenance rail.
+- The mobile reader collapses into a compact navigation and single-column document view.
+- The document reader displays identity, provenance, source revision, blob SHA, maturity/verification/authority metadata where available, and a table of contents.
+- Architecture, Projects, Case Studies, Evidence, Engineering and Knowledge are navigable content domains, not claims that every described system is implemented.
+- Mermaid diagrams render locally, without a runtime CDN request. The source remains available for review or rendering failure.
+- The Russian homepage reports translation coverage from the generated build manifest. Every Russian document route is marked as a reviewed translation or English fallback.
+- Full-text navigation is generated from the published corpus. The portal does not expose private repositories or files filtered out by publication rules.
+- The interface uses the SEP dark/green palette and responsive long-form typography.
 
-https://vitoog.github.io/sovereign-engineering-platform/directory-tree/
+## Legacy navigation contract
 
-## Site behavior
-
-- One locked global navigation tree defines the same top-level chapter labels, order and routes across the site. Its exact structure is checked by `tools/validate_navigation.py` in CI.
-- Navigation labels use consistent English Title Case; product identifiers and acronyms retain their canonical spelling.
-- Source updates change the generated per-collection **Contents** pages and **Directory Tree**, not the global navigation. New documents appear in the tree automatically.
-- The **Directory** chapter opens a collapsible, hierarchical view of published folders and documents.
-- Directory entries are generated from the staged publication set; the tree cannot expose private repositories or files filtered out by the publication rules.
-- The left column lists the main chapters; the middle column shows pages and nested sections within the selected chapter.
-- The wide right-hand column is reserved for the document itself, with a constrained reading measure and comfortable typography.
-- On smaller screens, the chapter and section menus collapse into expandable panels above the document.
-- The homepage is a short reading index rather than the full technical repository README.
-- Each imported public repository has a generated, directory-grouped `contents.md` page.
-- Source documents open as individual Pages pages; the contents pages provide the book-style table of contents.
-- Full-text search covers the published Markdown corpus, including documents not pinned into the compact navigation.
-- Mermaid architecture diagrams, light/dark mode, and the engineering platform green/gold palette.
-- Imported documents show the exact GitHub repository, source path and immutable commit SHA.
-- Pentest, offensive security research and bug-bounty material is excluded; private repositories are never queried or imported.
+`mkdocs.yml` is retained only as a migration-compatibility input while the Portal preserves its route coverage. `tools/validate_portal_routes.py` checks that all Markdown targets in that legacy navigation remain represented by Portal routes. MkDocs is no longer the production renderer or publishing toolchain.
 
 ## Toolchain
 
-The publishing toolchain is pinned in `requirements-wiki.txt`. Material for MkDocs is currently used as the renderer; its announced maintenance end date should be considered when planning a future migration.
+The frontend is built with Astro and the pinned dependency graph in `frontend/package-lock.json`. Node.js 22.23.4 and Python 3.12 are used by CI. Mermaid is bundled locally with the frontend; document display does not depend on a runtime CDN.

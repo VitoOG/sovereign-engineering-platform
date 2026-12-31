@@ -1,8 +1,13 @@
 ---
 import PortalLayout from "../../layouts/PortalLayout.astro";
 import { overview, sections, systemDomains } from "../../data/portal.mjs";
+import sourceManifest from "../../data/portal-source-manifest.json";
 
 const base = import.meta.env.BASE_URL;
+const totalDocuments = Object.keys(sourceManifest.documents ?? {}).length;
+const translatedDocuments = sourceManifest.translation_total ?? 0;
+const fallbackDocuments = sourceManifest.translation_fallback_total ?? Math.max(0, totalDocuments - translatedDocuments);
+const translationCoverage = sourceManifest.translation_coverage_percent ?? 0;
 ---
 
 <PortalLayout
@@ -28,6 +33,18 @@ const base = import.meta.env.BASE_URL;
       </a>
       <a class="text-action" href={base + "ru/projects/"}>Смотреть проекты <span aria-hidden="true">→</span></a>
     </div>
+  </section>
+
+  <section class="translation-coverage-panel" aria-label="Покрытие русским переводом">
+    <div class="translation-coverage-copy">
+      <span class="eyebrow">РУССКАЯ ЛОКАЛИЗАЦИЯ / СОСТОЯНИЕ</span>
+      <strong>{translatedDocuments} из {totalDocuments} документов переведено</strong>
+      <p>{translationCoverage}% покрытия. Для остальных {fallbackDocuments} документов показывается оригинал на английском языке со статусом fallback, а не неподтверждённый перевод.</p>
+    </div>
+    <div class="translation-coverage-meter" role="img" aria-label={`Переведено ${translatedDocuments} из ${totalDocuments} документов`}>
+      <span style={`width: ${translationCoverage}%`}></span>
+    </div>
+    <div class="translation-coverage-count">{translationCoverage}%</div>
   </section>
 
   <section class="section-block">

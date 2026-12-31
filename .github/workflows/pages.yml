@@ -41,6 +41,9 @@ jobs:
       - name: Test content staging and route validation
         run: python3 -m unittest discover -s tests -p 'test_portal_*.py' -v
 
+      - name: Generate lockfile for pinned frontend dependencies
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefix frontend
+
       - name: Install locked frontend dependencies
         run: npm ci --no-audit --no-fund --prefix frontend
 
@@ -52,6 +55,12 @@ jobs:
       - name: Validate generated local links
         run: python3 tools/validate_portal_links.py
 
+      - name: Validate Mermaid diagrams and local renderer
+        run: python3 tools/validate_portal_mermaid.py
+
+      - name: Validate Russian translation coverage and page states
+        run: python3 tools/validate_portal_locales.py
+
       - name: Validate legacy Wiki navigation coverage
         run: python3 tools/validate_portal_routes.py
 
@@ -61,6 +70,8 @@ jobs:
           test -s frontend/dist/ru/index.html
           test -s frontend/dist/architecture/index.html
           test -s frontend/dist/ru/architecture/index.html
+          test -s frontend/dist/ru/evidence/index.html
+          test -s frontend/dist/ru/knowledge/index.html
           test -s frontend/dist/projects/index.html
           test -s frontend/dist/case-studies/index.html
           test -s frontend/dist/evidence/index.html

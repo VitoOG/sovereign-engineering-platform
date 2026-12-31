@@ -1,18 +1,26 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 
-// Content is staged from the canonical SEP snapshot before Astro starts.
-const docs = defineCollection({
-  loader: glob({
+function documentLoader(base: string) {
+  return glob({
     pattern: "**/*.md",
-    base: "./src/content/docs",
+    base,
     generateId: ({ entry }) => {
       const normalized = entry.replaceAll("\\", "/");
       const withoutExtension = normalized.replace(/\.md$/i, "");
       const routeId = withoutExtension.replace(/(^|\/)(README|index)$/i, "");
       return routeId || "__root__";
     },
-  }),
+  });
+}
+
+// Canonical English records and reviewed Russian editions share the same IDs.
+const docs = defineCollection({
+  loader: documentLoader("./src/content/docs"),
 });
 
-export const collections = { docs };
+const ruDocs = defineCollection({
+  loader: documentLoader("./src/content/ru"),
+});
+
+export const collections = { docs, ruDocs };
