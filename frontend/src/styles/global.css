@@ -319,23 +319,56 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  overflow: visible;
-  padding: 4px clamp(4px, .75vw, 8px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) #0c0f0b;
+  padding: 6px clamp(6px, 1vw, 10px);
   background: #0c0f0b;
 }
 .diagram-canvas svg {
   display: block;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: max(100%, var(--diagram-natural-width)) !important;
+  max-width: none !important;
   min-width: 0;
   height: auto !important;
   max-height: none !important;
-  margin: 0 auto;
+  margin: 0;
   color: var(--color-text);
 }
 .diagram-canvas svg text,
 .diagram-canvas svg .label {
   font-family: var(--font-body) !important;
+  fill: #f0f4e9;
+}
+.diagram-canvas svg .flowchart-link,
+.diagram-canvas svg .edgePath path {
+  stroke: #c5df9d !important;
+  stroke-width: 2px !important;
+}
+.diagram-canvas svg .arrowheadPath,
+.diagram-canvas svg marker path {
+  fill: #c5df9d !important;
+  stroke: #c5df9d !important;
+}
+.diagram-canvas svg .node rect,
+.diagram-canvas svg .node polygon,
+.diagram-canvas svg .node circle,
+.diagram-canvas svg .node ellipse {
+  fill: #253321 !important;
+  stroke: #91ad72 !important;
+  stroke-width: 1.5px !important;
+}
+.diagram-canvas svg .cluster rect {
+  fill: #172117 !important;
+  stroke: #86a66c !important;
+  stroke-width: 1.5px !important;
+}
+.diagram-canvas svg .edgeLabel rect {
+  fill: #11180f !important;
+  opacity: 1 !important;
 }
 .diagram-source {
   border-top: 1px solid var(--color-border);
