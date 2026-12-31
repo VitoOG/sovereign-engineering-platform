@@ -15,6 +15,9 @@ const {
 
 const base = import.meta.env.BASE_URL;
 const isRu = lang === "ru";
+const sourceLocaleLabel = documentMeta?.canonical_locale && documentMeta.canonical_locale !== "und"
+  ? String(documentMeta.canonical_locale).toUpperCase()
+  : null;
 const homeHref = base + (isRu ? "ru/" : "");
 const sectionHref = (id) => base + (isRu ? "ru/" : "") + id + "/";
 const normalizedPath = String(currentPath).replace(/^\/+|\/+$/g, "");
@@ -77,10 +80,12 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               {isRu && (
                 <div class="rail-block">
                   <div class="eyebrow">ЯЗЫКОВАЯ ВЕРСИЯ</div>
-                  <p class="rail-title">{translationMeta ? "Русский перевод" : "Оригинал EN"}</p>
+                  <p class="rail-title">{translationMeta ? "Русский перевод" : sourceLocaleLabel ? `Исходная версия ${sourceLocaleLabel}` : "Исходная версия"}</p>
                   <p class="rail-copy">{translationMeta
                     ? "Перевод подключён к канонической записи SEP."
-                    : "Перевод для этой записи отсутствует; показан исходный английский текст."}</p>
+                    : sourceLocaleLabel
+                      ? `Русский перевод отсутствует; показана исходная версия (${sourceLocaleLabel}).`
+                      : "Русский перевод отсутствует; показан исходный документ. Язык источника не указан в метаданных."}</p>
                   {translationMeta?.path && <p class="rail-mono">RU / {translationMeta.path}</p>}
                   {translationMeta?.blob_sha && <p class="rail-mono">RU BLOB {translationMeta.blob_sha.slice(0, 12)}</p>}
                 </div>
