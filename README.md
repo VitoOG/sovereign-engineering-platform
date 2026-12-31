@@ -129,6 +129,8 @@ Allowed Maturity Status values:
 **Security, evidence and governance**
 - [AI Authority Contract](architecture/security/AI_AUTHORITY_CONTRACT.md)
 - [Security Research Governance](architecture/security/SECURITY_RESEARCH_GOVERNANCE.md)
+- [Security Engineering Practice](projects/security-engineering/README.md)
+- [Sanitized Web3 & Cybersecurity Research Portfolio](docs/SECURITY_RESEARCH_PORTFOLIO.md)
 - [Threat Model](architecture/security/THREAT_MODEL.md)
 - [Failure and Recovery Model](architecture/reliability/FAILURE_AND_RECOVERY_MODEL.md)
 - [Evidence Model](architecture/evidence/EVIDENCE_MODEL.md)

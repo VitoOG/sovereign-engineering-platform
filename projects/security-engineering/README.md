@@ -42,11 +42,7 @@ The [Security Research Governance and Evidence Model](../../architecture/securit
 
 Security research remains a separate workstream and is not part of ASK, Seed NN or CPS control implementation. AI and automation can support bounded analysis but cannot grant authorization, promote findings or submit disclosures autonomously.
 
-## Research Governance
-
-The [Security Research Governance and Evidence Model](../../architecture/security/SECURITY_RESEARCH_GOVERNANCE.md) defines independent scope, authorization, evidence, execution, impact, novelty and disclosure states. It is a DESIGN-level synthesis. It does not import private target records or authorize testing.
-
-Security research remains a separate workstream and is not part of ASK, Seed NN or CPS control implementation. AI and automation can support bounded analysis but cannot grant authorization, promote findings or submit disclosures autonomously.
+A sanitized, dated summary of the practice domains and aggregate register snapshot is published in the [Web3 Security Research & Cybersecurity Portfolio](../../docs/SECURITY_RESEARCH_PORTFOLIO.md). It is not a findings catalogue, is not independently reproducible, and does not upgrade public implementation or verification ratings.
 
 ## Evidence and Maturity
 
