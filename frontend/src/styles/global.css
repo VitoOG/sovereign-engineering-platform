@@ -317,7 +317,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  max-height: min(62vh, 480px);
+  max-height: min(58vh, 400px);
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior: contain;
@@ -428,7 +428,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
 .translation-notice strong { color: #e0bd79; }
 @media (max-width: 760px) {
-  .diagram-canvas { max-height: min(58vh, 380px); padding: 12px 8px; }
+  .diagram-canvas { max-height: min(50vh, 320px); padding: 12px 8px; }
   .diagram-canvas svg { margin-left: 0; }
   .diagram-expand { padding: 6px 8px; }
   .diagram-source summary { padding: 12px; }
