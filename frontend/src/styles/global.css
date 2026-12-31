@@ -289,7 +289,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 }
 
 
-/* Mermaid diagrams: readable canvas, source preservation and responsive overflow */
+/* Build-time Mermaid SVGs: preserve intrinsic geometry and scroll instead of shrinking. */
 .diagram-card {
   display: block;
   width: 100%;
@@ -302,6 +302,7 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   border: 0;
   background: transparent;
 }
+
 .diagram-canvas {
   display: block;
   width: 100%;
@@ -318,58 +319,23 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   padding: 0;
   background: transparent;
 }
-.diagram-canvas svg {
+
+.diagram-canvas .diagram-image {
   display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
+  width: auto !important;
+  max-width: none !important;
   height: auto !important;
   max-height: none !important;
   margin: 0;
-  color: var(--color-text);
 }
-.diagram-canvas svg text,
-.diagram-canvas svg .label {
-  font-family: var(--font-body) !important;
-  fill: #f0f4e9;
-}
-.diagram-canvas svg .flowchart-link,
-.diagram-canvas svg .edgePath path {
-  stroke: #c5df9d !important;
-  stroke-width: 2px !important;
-}
-.diagram-canvas svg .arrowheadPath,
-.diagram-canvas svg marker path {
-  fill: #c5df9d !important;
-  stroke: #c5df9d !important;
-}
-.diagram-canvas svg .node rect,
-.diagram-canvas svg .node polygon,
-.diagram-canvas svg .node circle,
-.diagram-canvas svg .node ellipse {
-  fill: #253321 !important;
-  stroke: #91ad72 !important;
-  stroke-width: 1.5px !important;
-}
-.diagram-canvas svg .cluster rect {
-  fill: transparent !important;
-  stroke: transparent !important;
-  stroke-width: 0 !important;
-}
-.diagram-canvas svg .cluster-label text {
-  fill: #c5df9d !important;
-  font-weight: 600 !important;
-}
-.diagram-canvas svg .edgeLabel rect {
-  fill: #11180f !important;
-  opacity: 1 !important;
-}
+
 .doc-body .diagram-source {
   margin: .2rem 0 0;
   padding: 0;
   border: 0;
   background: transparent;
 }
+
 .doc-body .diagram-source summary {
   padding: 3px 0;
   color: var(--color-muted);
@@ -377,9 +343,11 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   font: 10px var(--font-mono);
   letter-spacing: .02em;
 }
+
 .doc-body .diagram-source summary:hover {
   color: var(--color-accent-strong);
 }
+
 .diagram-source pre {
   max-height: 420px;
   margin: 0;
@@ -387,105 +355,4 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   border: 0;
   border-top: 1px solid var(--color-border);
   background: #10130f;
-}
-.diagram-source pre code {
-  white-space: pre;
-}
-.diagram-loading {
-  margin: 0;
-  padding: 30px 16px;
-  color: var(--color-muted);
-  font: 10px var(--font-mono);
-  letter-spacing: .06em;
-  text-align: center;
-}
-.diagram-error {
-  margin: 0;
-  padding: 14px 16px;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-soft);
-  font-size: 12px;
-}
-.translation-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-  padding: 11px 14px;
-  margin: 26px 0 0;
-  border: 1px solid rgba(185, 213, 142, .35);
-  background: rgba(185, 213, 142, .07);
-  color: var(--color-text-soft);
-  font-size: 11px;
-}
-.translation-status strong {
-  color: var(--color-accent-strong);
-  font: 9px var(--font-mono);
-  letter-spacing: .08em;
-}
-.translation-notice {
-  border-color: #725d39;
-  background: rgba(160, 119, 53, .08);
-}
-.translation-notice strong { color: #e0bd79; }
-@media (max-width: 760px) {
-  .diagram-card { margin: .35rem 0 .65rem; }
-  .diagram-canvas { padding: 0; }
-  .doc-body .diagram-source summary { padding: 3px 0; }
-}
-
-
-/* RU translation coverage indicator: values are generated from the build manifest */
-.translation-coverage-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(130px, 260px) auto;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 20px;
-  margin: 22px 0 42px;
-  border: 1px solid var(--color-border-strong);
-  background: linear-gradient(110deg, rgba(185, 213, 142, .08), rgba(21, 26, 20, .58));
-}
-.translation-coverage-copy { min-width: 0; }
-.translation-coverage-copy strong {
-  display: block;
-  margin-top: 6px;
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 500;
-}
-.translation-coverage-copy p {
-  margin: 5px 0 0;
-  color: var(--color-text-soft);
-  font-size: 12px;
-  line-height: 1.65;
-}
-.translation-coverage-meter {
-  height: 7px;
-  overflow: hidden;
-  border: 1px solid var(--color-border-strong);
-  background: #0c0f0b;
-}
-.translation-coverage-meter span {
-  display: block;
-  height: 100%;
-  background: var(--color-accent);
-  box-shadow: 0 0 12px rgba(185, 213, 142, .28);
-}
-.translation-coverage-count {
-  color: var(--color-accent-strong);
-  font: 11px var(--font-mono);
-  white-space: nowrap;
-}
-@media (max-width: 760px) {
-  .translation-coverage-panel {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
-    padding: 15px;
-  }
-  .translation-coverage-meter { grid-column: 1 / -1; grid-row: 2; }
-  .translation-coverage-count { grid-column: 2; grid-row: 1; }
-  .translation-coverage-copy strong { font-size: 17px; }
-  .translation-coverage-copy p { font-size: 11px; }
 }
