@@ -79,7 +79,7 @@ EXPECTED_NAV = yaml.load(
     - Knowledge:
         - Knowledge Architecture: architecture/knowledge/README.md
         - Knowledge Provenance: architecture/knowledge/KNOWLEDGE_PROVENANCE_ARCHITECTURE.md
-        - Semantic Information Model: architecture/knowledge/SEMANTIC_INFORMATION_MODEL.md
+            - Semantic Information Model: architecture/knowledge/SEMANTIC_INFORMATION_MODEL.md
         - Knowledge Canon Promotion: architecture/knowledge/KNOWLEDGE_CANON_PROMOTION_MODEL.md
     - Security:
         - Security Overview: architecture/security/README.md
@@ -156,7 +156,7 @@ EXPECTED_NAV = yaml.load(
         - Schema Index: schemas/README.md
     - Engineering Methods:
         - Method & Evidence Gates: docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES.md
-        - CEA Pilot Execution & Commissioning: docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md
+            - CEA Pilot Execution & Commissioning: docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING.md
         - System Modeling & Method Engineering: docs/engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING.md
         - Deterministic Control: docs/engineering/DETERMINISTIC_CONTROL.md
         - Commercialization & Validation: docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION.md
@@ -166,7 +166,7 @@ EXPECTED_NAV = yaml.load(
         - Repository Structure: docs/REPOSITORY_STRUCTURE.md
         - Publication Boundary: docs/PUBLICATION_BOUNDARY.md
         - Source Integration Register: docs/SOURCE_INTEGRATION_REGISTER.md
-        - Document Metadata Contract: docs/governance/DOCUMENT_METADATA_CONTRACT.md
+            - Document Metadata Contract: docs/governance/DOCUMENT_METADATA_CONTRACT.md
         - Project Candidate Register: docs/PROJECT_CANDIDATE_REGISTER.md
         - Wiki Guide: docs/governance/WIKI_GUIDE.md
         - SEP Repository Overview: sep-overview.md
