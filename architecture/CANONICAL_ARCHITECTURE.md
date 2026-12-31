@@ -28,16 +28,22 @@ flowchart TB
         F[DETERMINISTIC CONTROL] --> G[ACTUATION]
     end
 
-    subgraph INTELLIGENCE["KNOWLEDGE / INTELLIGENCE"]
+    subgraph KNOWLEDGE["KNOWLEDGE"]
         direction LR
-        H[KNOWLEDGE / OBSERVATORY] --> I[LOCAL AI] --> J[ENGINEERING DECISION] --> K[POLICY VALIDATION] --> L[EVOLUTION]
+        H[KNOWLEDGE / OBSERVATORY] --> I[LOCAL AI]
+    end
+
+    subgraph DECISION["ENGINEERING DECISION"]
+        direction LR
+        J[ENGINEERING DECISION] --> K[POLICY VALIDATION] --> L[EVOLUTION]
     end
 
     OBSERVATION -->|validated state| CONTROL
     CONTROL -->|physical feedback| OBSERVATION
-    OBSERVATION -.telemetry.-> INTELLIGENCE
-    CONTROL -.telemetry.-> INTELLIGENCE
-    INTELLIGENCE -->|policy decision| CONTROL
+    OBSERVATION -.telemetry.-> KNOWLEDGE
+    CONTROL -.telemetry.-> KNOWLEDGE
+    KNOWLEDGE --> DECISION
+    DECISION -->|policy decision| CONTROL
 ```
 
 ## Foundation to Evidence Stack
@@ -146,9 +152,14 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph SPATIAL["SPATIAL HIERARCHY"]
+    subgraph LOCAL["LOCAL SPATIAL HIERARCHY"]
         direction LR
-        D[DEVICE] --> Z[ROOM / ZONE] --> B[BUILDING] --> F[FACILITY] --> DI[DISTRICT] --> C[CITY]
+        D[DEVICE] --> Z[ROOM / ZONE] --> B[BUILDING]
+    end
+
+    subgraph CIVIC["CIVIC SPATIAL HIERARCHY"]
+        direction LR
+        F[FACILITY] --> DI[DISTRICT] --> C[CITY]
     end
 
     subgraph OBSERVABILITY["OBSERVABILITY AND RECOVERY"]
@@ -156,7 +167,9 @@ flowchart TB
         O[OBSERVATORY] --> SS[SYSTEM STATE] --> W[WATCHDOG] --> FD[FAILURE DETECTION] --> RC[RECOVERY]
     end
 
-    SPATIAL -->|all spatial levels observed| OBSERVABILITY
+    LOCAL --> CIVIC
+    LOCAL --> OBSERVABILITY
+    CIVIC --> OBSERVABILITY
 ```
 
 Observability is a state-construction mechanism, not only a dashboard.
