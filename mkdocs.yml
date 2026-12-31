@@ -212,6 +212,7 @@ extra_css:
   - stylesheets/brand.css
 
 extra_javascript:
+  - wiki-assets/i18n-book-labels.js
   - javascripts/book-layout.js
 
 plugins:
