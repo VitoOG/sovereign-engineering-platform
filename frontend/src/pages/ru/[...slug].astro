@@ -24,22 +24,27 @@ export async function getStaticPaths() {
 }
 
 const { documentId, route } = Astro.props;
-const entries = await getCollection("docs");
-const entry = entries.find((item) => item.id === documentId);
+const [entries, russianEntries] = await Promise.all([getCollection("docs"), getCollection("ruDocs")]);
+const canonicalEntry = entries.find((item) => item.id === documentId);
+const translatedEntry = russianEntries.find((item) => item.id === documentId);
+const entry = translatedEntry ?? canonicalEntry;
 if (!entry) throw new Error("Portal document entry not found: " + documentId);
+const isTranslated = Boolean(translatedEntry);
 const { Content, headings } = await render(entry);
 const metadata = sourceManifest.documents[documentId] ?? {};
+const translationMeta = sourceManifest.translations?.[documentId] ?? null;
 const titleMatch = entry.body.match(/^\s{0,3}#\s+(.+?)\s*#*\s*$/m);
-const title = entry.data.title || metadata.title || titleMatch?.[1] || route.split("/").at(-1).replace(/[-_]/g, " ");
+const title = (isTranslated ? titleMatch?.[1] : null) || entry.data.title || metadata.title || titleMatch?.[1] || route.split("/").at(-1).replace(/[-_]/g, " ");
 ---
 
 <PortalLayout
   title={title}
-  description={metadata.description || "SEP canonical engineering document"}
+  description={isTranslated ? "Русская версия инженерного документа SEP." : "Канонический документ SEP; русский перевод пока отсутствует."}
   lang="ru"
   activeSection={sectionForRoute(route)}
   currentPath={route}
   documentMeta={metadata}
+  translationMeta={translationMeta}
   headings={headings}
 >
   <section class="page-kicker">
@@ -47,10 +52,17 @@ const title = entry.data.title || metadata.title || titleMatch?.[1] || route.spl
     <span class="kicker-rule"></span>
     <span class="eyebrow">{metadata.kind ? metadata.kind.toUpperCase() : "ИНЖЕНЕРНАЯ ЗАПИСЬ"}</span>
   </section>
-  <div class="translation-notice">
-    <strong>Перевод не подключён.</strong>
-    <span>Показан исходный документ из канонического источника. Эта страница не обозначается как завершённый русский перевод.</span>
-  </div>
+  {isTranslated ? (
+    <div class="translation-status">
+      <strong>РУССКИЙ ПЕРЕВОД</strong>
+      <span>Для этого документа подключена отдельная русская редакция. Идентификатор, зрелость, проверка и происхождение остаются привязаны к канонической записи.</span>
+    </div>
+  ) : (
+    <div class="translation-notice">
+      <strong>РУССКИЙ ПЕРЕВОД ОТСУТСТВУЕТ</strong>
+      <span>Показан оригинал на английском языке. Страница явно помечена как fallback и не считается переведённой.</span>
+    </div>
+  )}
   <header class="document-header">
     <p class="hero-overline">{metadata.artifact_type || "КАНОНИЧЕСКИЙ ДОКУМЕНТ"}</p>
     <h1>{title}</h1>
