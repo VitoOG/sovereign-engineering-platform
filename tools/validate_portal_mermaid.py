@@ -51,16 +51,22 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid diagrams must provide an explicit expand/collapse control.")
     canvas_rule = re.search(r"\.diagram-canvas\s*\{([^}]*)\}", styles)
     svg_rule = re.search(r"\.diagram-canvas svg\s*\{([^}]*)\}", styles)
-    if not canvas_rule or not svg_rule:
-        raise RuntimeError("Mermaid viewport or SVG CSS rule is missing.")
+    expanded_canvas_rule = re.search(r"\.diagram-card\.is-expanded \.diagram-canvas\s*\{([^}]*)\}", styles)
+    expanded_svg_rule = re.search(r"\.diagram-card\.is-expanded \.diagram-canvas svg\s*\{([^}]*)\}", styles)
+    if not canvas_rule or not svg_rule or not expanded_canvas_rule or not expanded_svg_rule:
+        raise RuntimeError("Mermaid viewport, fit, or expanded SVG CSS rule is missing.")
     canvas_css = canvas_rule.group(1)
     svg_css = svg_rule.group(1)
+    expanded_canvas_css = expanded_canvas_rule.group(1)
+    expanded_svg_css = expanded_svg_rule.group(1)
     if "max-height: min(62vh, 480px)" not in canvas_css or "overflow: auto" not in canvas_css:
         raise RuntimeError("Mermaid viewport must cap default height and scroll internally.")
-    if ".diagram-card.is-expanded .diagram-canvas" not in styles or "max-height: none" not in styles[styles.find(".diagram-card.is-expanded"):]:
+    if "max-height: none" not in expanded_canvas_css or "overflow: auto" not in expanded_canvas_css:
         raise RuntimeError("Expanded Mermaid viewport must allow full-height inspection.")
-    if "width: auto" not in svg_css or "height: auto" not in svg_css:
-        raise RuntimeError("Mermaid SVG must retain intrinsic dimensions and aspect ratio.")
+    if "width: 100%" not in svg_css or "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
+        raise RuntimeError("Default Mermaid diagrams must fit the document column and preserve aspect ratio.")
+    if "width: auto" not in expanded_svg_css or "max-width: none" not in expanded_svg_css:
+        raise RuntimeError("Expanded Mermaid diagrams must expose their intrinsic size for detailed inspection.")
 
     pages = sorted(DIST.rglob("*.html"))
     total = 0
