@@ -1,0 +1,80 @@
+---
+import PortalLayout from "../layouts/PortalLayout.astro";
+import { overview, sections, systemDomains } from "../data/portal.mjs";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<PortalLayout
+  title="Engineering systems for the real world"
+  description={overview.description}
+  lang="en"
+  activeSection="overview"
+>
+  <section class="page-kicker">
+    <span class="eyebrow">SOVEREIGN ENGINEERING PLATFORM / 01</span>
+    <span class="kicker-rule"></span>
+    <span class="eyebrow">SYSTEM OVERVIEW / L0–L6</span>
+  </section>
+
+  <section class="hero">
+    <p class="hero-overline">ENGINEERING ARCHITECTURE / PUBLIC EDITION</p>
+    <h1>{overview.title}</h1>
+    <p class="hero-lead">{overview.lead}</p>
+    <p class="hero-description">{overview.description}</p>
+    <div class="hero-actions">
+      <a class="primary-action" href={base + "architecture/"}>
+        Explore architecture <span aria-hidden="true">↗</span>
+      </a>
+      <a class="text-action" href={base + "projects/"}>Browse projects <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">01 / INFORMATION MODEL</span>
+        <h2>Explore SEP by domain</h2>
+      </div>
+      <p>One engineering record can appear in multiple views. Identity, provenance and maturity remain attached.</p>
+    </div>
+    <div class="section-grid">
+      {sections.map((section) => (
+        <a class="section-card" href={base + section.id + "/"}>
+          <div class="card-topline">
+            <span class="eyebrow">{section.number} / {section.subtitle}</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>{section.label}</h3>
+          <p>{section.description}</p>
+          <span class="card-source">SOURCE / {section.sourcePath}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block system-block">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">02 / SYSTEM VIEW</span>
+        <h2>Across engineering boundaries</h2>
+      </div>
+      <p>SEP connects physical processes, control, infrastructure, data and intelligence without collapsing their responsibilities.</p>
+    </div>
+    <div class="domain-flow">
+      {systemDomains.map((domain, index) => (
+        <div class="domain-node">
+          <span class="domain-index">0{index + 1}</span>
+          <h3>{domain.label}</h3>
+          <p>{domain.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="statement-panel">
+    <div class="eyebrow">EVIDENCE POLICY / NON-CLAIM</div>
+    <p>SEP is an engineering architecture and evidence framework. A documented design, a public source repository, a successful software check and a physically verified system are different evidence states.</p>
+    <a href="https://github.com/VitoOG/sovereign-engineering-platform/blob/main/docs/PUBLICATION_BOUNDARY.md" target="_blank" rel="noreferrer">Read publication boundary <span aria-hidden="true">↗</span></a>
+  </section>
+</PortalLayout>

@@ -1,0 +1,105 @@
+name: SEP Engineering Portal Preview
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - "tools/build_wiki_source.py"
+      - "tools/stage_portal_content.py"
+      - "tools/validate_portal_routes.py"
+      - "tools/validate_portal_links.py"
+      - "mkdocs.yml"
+      - "tests/test_portal_content_staging.py"
+      - "tests/test_portal_route_validation.py"
+      - "tests/test_portal_links_validation.py"
+      - "wiki-sources.json"
+      - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
+      - ".github/workflows/portal-preview.yml"
+  push:
+    branches:
+      - feature/sep-engineering-portal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sep-portal-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static portal preview
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Test content staging helpers
+        working-directory: .
+        env:
+          PYTHONPATH: .
+        run: python3 -m unittest discover -s tests -p 'test_portal_*.py'
+
+      - name: Install dependencies from lockfile
+        run: npm ci --no-audit --no-fund
+
+      - name: Build static site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run build
+
+      - name: Verify generated internal links
+        working-directory: .
+        run: python3 tools/validate_portal_links.py
+
+      - name: Verify all legacy Wiki navigation routes
+        working-directory: .
+        run: python3 tools/validate_portal_routes.py
+
+      - name: Verify required routes
+        run: |
+          test -s dist/index.html
+          test -s dist/ru/index.html
+          test -s dist/architecture/index.html
+          test -s dist/ru/architecture/index.html
+          test -s dist/projects/index.html
+          test -s dist/case-studies/index.html
+          test -s dist/evidence/index.html
+          test -s dist/engineering/index.html
+          test -s dist/ru/engineering/index.html
+          test -s dist/knowledge/index.html
+          test -s dist/architecture/CANONICAL_ARCHITECTURE/index.html
+          test -s dist/projects/golden-greens/index.html
+          test -s dist/case-studies/CASE-011/index.html
+          test -s dist/ru/architecture/CANONICAL_ARCHITECTURE/index.html
+          test -s dist/library/spatial-product-system/index.html
+
+      - name: Upload preview and generated lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: sep-engineering-portal-preview
+          path: |
+            frontend/dist
+            frontend/package-lock.json
+          if-no-files-found: error
+          retention-days: 7

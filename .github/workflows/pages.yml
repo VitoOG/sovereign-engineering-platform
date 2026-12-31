@@ -1,11 +1,9 @@
-name: Engineering Wiki
+name: SEP Engineering Portal
 
 on:
   push:
     branches:
       - main
-      - docs/pages-wiki
-      - docs/public-engineering-library
   pull_request:
     branches:
       - main
@@ -17,12 +15,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: wiki-pages-${{ github.ref }}
+  group: sep-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Build documentation
+    name: Build and verify Engineering Portal
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,41 +30,56 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements-wiki.txt
 
-      - name: Install documentation toolchain
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-wiki.txt
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
-      - name: Validate fixed global navigation
-        run: python tools/validate_navigation.py
+      - name: Test content staging and route validation
+        run: python3 -m unittest discover -s tests -p 'test_portal_*.py' -v
 
-      - name: Validate document metadata and traceability
-        run: python tools/validate_metadata.py
+      - name: Install locked frontend dependencies
+        run: npm ci --no-audit --no-fund --prefix frontend
 
-      - name: Test machine-readable contract schemas
-        run: python -m unittest discover -s tests -p 'test_*.py' -v
-
-      - name: Validate book reader JavaScript
-        run: node --check wiki-assets/book-layout.js
-
-      - name: Stage canonical and public source documentation
+      - name: Build static Engineering Portal
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/build_wiki_source.py
+        run: npm --prefix frontend run build
 
-      - name: Build site and validate links
-        run: mkdocs build --strict
+      - name: Validate generated local links
+        run: python3 tools/validate_portal_links.py
 
-      - name: Upload Pages artifact
+      - name: Validate legacy Wiki navigation coverage
+        run: python3 tools/validate_portal_routes.py
+
+      - name: Verify required public routes
+        run: |
+          test -s frontend/dist/index.html
+          test -s frontend/dist/ru/index.html
+          test -s frontend/dist/architecture/index.html
+          test -s frontend/dist/ru/architecture/index.html
+          test -s frontend/dist/projects/index.html
+          test -s frontend/dist/case-studies/index.html
+          test -s frontend/dist/evidence/index.html
+          test -s frontend/dist/engineering/index.html
+          test -s frontend/dist/ru/engineering/index.html
+          test -s frontend/dist/knowledge/index.html
+          test -s frontend/dist/architecture/CANONICAL_ARCHITECTURE/index.html
+          test -s frontend/dist/projects/golden-greens/index.html
+          test -s frontend/dist/case-studies/CASE-011/index.html
+          test -s frontend/dist/ru/architecture/CANONICAL_ARCHITECTURE/index.html
+          test -s frontend/dist/library/spatial-product-system/index.html
+
+      - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: frontend/dist
 
   deploy:
-    name: Deploy GitHub Pages
+    name: Deploy Engineering Portal
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
@@ -80,6 +93,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Deploy site
+      - name: Deploy Engineering Portal
         id: deployment
         uses: actions/deploy-pages@v4

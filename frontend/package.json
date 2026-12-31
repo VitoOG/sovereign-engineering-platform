@@ -1,0 +1,15 @@
+{
+  "name": "sep-engineering-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:content": "python3 ../tools/build_wiki_source.py && python3 ../tools/stage_portal_content.py",
+    "dev": "npm run prepare:content && astro dev",
+    "build": "npm run prepare:content && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.5"
+  }
+}

@@ -329,6 +329,34 @@ def import_source(snap):
             "commit":commit,"markdown":md_count,"binary":binary_count,"skipped":snap["skipped"],
             "source_url":source_url,"live_url":source.get("live_url")}
 
+def write_external_source_manifest(snapshots):
+    """Persist exact upstream commit and Git blob identities for every selected source file."""
+    sources = []
+    for snap in snapshots:
+        source = snap["source"]
+        sources.append({
+            "repository": snap["repo"],
+            "slug": source["slug"],
+            "title": source["title"],
+            "commit": snap["commit"],
+            "commit_url": f"https://github.com/{snap['repo']}/commit/{snap['commit']}",
+            "files": [
+                {
+                    "path": item["path"],
+                    "site_path": site_path(source["slug"], item["path"]),
+                    "blob_sha": item.get("sha"),
+                    "size": item.get("size"),
+                    "source_url": blob_url(snap["repo"], snap["commit"], item["path"]),
+                }
+                for item in snap["selected"]
+            ],
+        })
+    payload = {"schema_version": "1.0", "sources": sources}
+    safe_write(
+        DEST / "_provenance" / "external-sources.json",
+        json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"),
+    )
+
 def write_library_index(results):
     categories={}
     for item in results:
@@ -358,6 +386,7 @@ def sync_public_library():
     results=[import_source(snap) for snap in snapshots]
     for item in results: print(f"Imported {item['repository']}: {item['markdown']} Markdown, {item['binary']} binary, {item['skipped']} filtered/oversized")
     if not results: raise RuntimeError("No public sources registered.")
+    write_external_source_manifest(snapshots)
     write_library_index(results)
     write_directory_tree()
     return results

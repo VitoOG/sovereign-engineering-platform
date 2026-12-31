@@ -1,0 +1,103 @@
+---
+import PortalLayout from "../../layouts/PortalLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const groups = [
+  {
+    number: "01",
+    title: "Evidence & claims",
+    description: "Evidence policy, source provenance, verification records and security research publication boundaries.",
+    links: [
+      ["Evidence policy", "/docs/evidence/"],
+      ["Evidence artifacts", "/evidence/"],
+      ["Evidence model", "/architecture/evidence/EVIDENCE_MODEL/"],
+      ["Traceability", "/architecture/TRACEABILITY/"],
+      ["Security research portfolio", "/docs/SECURITY_RESEARCH_PORTFOLIO/"],
+    ],
+  },
+  {
+    number: "02",
+    title: "Experiments & measurement",
+    description: "Experimental records, measurement assets and test material.",
+    links: [
+      ["Experiments", "/experiments/"],
+      ["Measurements", "/measurements/"],
+      ["Test assets", "/tests/"],
+    ],
+  },
+  {
+    number: "03",
+    title: "Protocols & schemas",
+    description: "Machine-readable contracts, protocol references and schema inventory.",
+    links: [
+      ["Protocols", "/protocols/"],
+      ["Schemas", "/schemas/"],
+    ],
+  },
+  {
+    number: "04",
+    title: "Engineering methods",
+    description: "Method gates, commissioning, system modeling, deterministic control and validation.",
+    links: [
+      ["Engineering method & evidence gates", "/docs/engineering/ENGINEERING_METHOD_AND_EVIDENCE_GATES/"],
+      ["CEA pilot commissioning", "/docs/engineering/CEA_PILOT_EXECUTION_AND_COMMISSIONING/"],
+      ["System modeling", "/docs/engineering/SYSTEM_MODELING_AND_METHOD_ENGINEERING/"],
+      ["Deterministic control", "/docs/engineering/DETERMINISTIC_CONTROL/"],
+      ["Commercialization & validation", "/docs/engineering/ENGINEERING_COMMERCIALIZATION_AND_VALIDATION/"],
+    ],
+  },
+  {
+    number: "05",
+    title: "Governance & publishing",
+    description: "Publication boundaries, repository governance and source integration controls.",
+    links: [
+      ["Governance overview", "/docs/governance/"],
+      ["Documentation map", "/docs/"],
+      ["Repository structure", "/docs/REPOSITORY_STRUCTURE/"],
+      ["Publication boundary", "/docs/PUBLICATION_BOUNDARY/"],
+      ["Source integration register", "/docs/SOURCE_INTEGRATION_REGISTER/"],
+      ["Document metadata contract", "/docs/governance/DOCUMENT_METADATA_CONTRACT/"],
+    ],
+  },
+  {
+    number: "06",
+    title: "Tooling",
+    description: "Repository scripts, validation tools and reproducible engineering support.",
+    links: [
+      ["Scripts", "/scripts/"],
+      ["Repository tooling", "/docs/governance/REPOSITORY_TOOLING/"],
+      ["SEP overview", "/sep-overview/"],
+    ],
+  },
+];
+---
+
+<PortalLayout
+  title="Engineering"
+  description="Methods, evidence, protocols, schemas, experiments and governance in the SEP engineering portal."
+  lang="en"
+  activeSection="engineering"
+  currentPath="engineering"
+>
+  <section class="page-kicker">
+    <span class="eyebrow">SEP / ENGINEERING DOMAIN</span>
+    <span class="kicker-rule"></span>
+    <span class="eyebrow">METHODS · EVIDENCE · GOVERNANCE</span>
+  </section>
+  <section class="section-hero">
+    <span class="hero-overline">ENGINEERING PRACTICE / REFERENCE INDEX</span>
+    <h1>Engineering</h1>
+    <p class="hero-lead">Methods, verification, protocols and the controls that make engineering work inspectable.</p>
+  </section>
+  <section class="engineering-grid">
+    {groups.map((group) => (
+      <article class="engineering-card">
+        <div class="eyebrow">{group.number} / ENGINEERING DOMAIN</div>
+        <h2>{group.title}</h2>
+        <p>{group.description}</p>
+        <ul>
+          {group.links.map(([label, href]) => <li><a href={base + href}>{label}<span aria-hidden="true">↗</span></a></li>)}
+        </ul>
+      </article>
+    ))}
+  </section>
+</PortalLayout>

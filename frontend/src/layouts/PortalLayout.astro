@@ -1,0 +1,124 @@
+---
+import "../styles/global.css";
+import { sections } from "../data/portal.mjs";
+
+const {
+  title = "SEP Engineering Portal",
+  description = "Sovereign Engineering Platform",
+  lang = "en",
+  activeSection = "",
+  currentPath = "",
+  documentMeta = null,
+  headings = [],
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const isRu = lang === "ru";
+const homeHref = base + (isRu ? "ru/" : "");
+const sectionHref = (id) => base + (isRu ? "ru/" : "") + id + "/";
+const normalizedPath = String(currentPath).replace(/^\/+|\/+$/g, "");
+const englishLocaleHref = base + (normalizedPath ? normalizedPath + "/" : "");
+const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" : "");
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#10130f" />
+    <title>{title} — SEP</title>
+  </head>
+  <body>
+    <div class="portal-shell">
+      <header class="topbar">
+        <a class="brand" href={homeHref} aria-label="SEP Engineering Portal home">
+          <span class="brand-mark">S</span>
+          <span class="brand-copy"><strong>SEP</strong><small>ENGINEERING PORTAL</small></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="topbar-context">SOVEREIGN ENGINEERING PLATFORM / 01</span>
+          <nav class="locale-switch" aria-label={isRu ? "Выбор языка" : "Language selector"}>
+            <a href={englishLocaleHref} aria-current={!isRu ? "page" : undefined}>EN</a>
+            <a href={russianLocaleHref} aria-current={isRu ? "page" : undefined}>RU</a>
+          </nav>
+        </div>
+      </header>
+      <div class="portal-frame">
+        <aside class="sidebar">
+          <div class="sidebar-heading">{isRu ? "НАВИГАЦИЯ" : "NAVIGATION"}</div>
+          <nav class="primary-nav" aria-label={isRu ? "Основная навигация" : "Primary navigation"}>
+            <a class:list={["nav-link", { active: activeSection === "overview" }]} href={homeHref}>
+              <span class="nav-index">00</span><span>{isRu ? "Обзор" : "Overview"}</span>
+            </a>
+            {sections.map((section) => (
+              <a class:list={["nav-link", { active: activeSection === section.id }]} href={sectionHref(section.id)}>
+                <span class="nav-index">{section.number}</span><span>{isRu ? section.labelRu : section.label}</span>
+              </a>
+            ))}
+          </nav>
+          <div class="sidebar-bottom"><span class="status-dot"></span><span>{isRu ? "ПУБЛИЧНАЯ ВЕРСИЯ" : "PUBLIC EDITION"}</span></div>
+        </aside>
+        <main class="main-content" id="main-content"><slot /></main>
+        <aside class="context-rail">
+          {documentMeta && (
+            <>
+              <div class="rail-block">
+                <div class="eyebrow">{isRu ? "ИДЕНТИЧНОСТЬ ДОКУМЕНТА" : "DOCUMENT IDENTITY"}</div>
+                <p class="rail-title">{documentMeta.document_id || (isRu ? "Не зарегистрирован" : "Not registered")}</p>
+                <p class="rail-copy">{documentMeta.identity_status === "registered"
+                  ? (isRu ? "ID зарегистрирован в метаданных SEP." : "ID is present in the SEP metadata registry.")
+                  : (isRu ? "Временная идентичность по пути исходного файла." : "Path-derived legacy identity; registry review pending.")}</p>
+                {documentMeta.artifact_type && <p class="rail-copy">{documentMeta.artifact_type}</p>}
+              </div>
+              <div class="rail-block">
+                <div class="eyebrow">{isRu ? "ПРОИСХОЖДЕНИЕ" : "PROVENANCE"}</div>
+                {documentMeta.source_url
+                  ? <a class="rail-link" href={documentMeta.source_url} target="_blank" rel="noreferrer">{isRu ? "Исходный файл ↗" : "Source file ↗"}</a>
+                  : <p class="rail-copy">{isRu ? "Исходный файл не привязан." : "No canonical source URL is available."}</p>}
+                {documentMeta.source_commit_url && <a class="rail-link" href={documentMeta.source_commit_url} target="_blank" rel="noreferrer">{isRu ? "Ревизия ↗" : "Source revision ↗"}</a>}
+                {documentMeta.source_revision && <p class="rail-mono">{documentMeta.source_revision.slice(0, 12)}</p>}
+                {documentMeta.source_blob_sha && <p class="rail-mono" title={documentMeta.source_blob_sha}>BLOB {documentMeta.source_blob_sha.slice(0, 12)}</p>}
+              </div>
+              <div class="rail-block">
+                <div class="eyebrow">{isRu ? "ЗРЕЛОСТЬ И ПРОВЕРКА" : "MATURITY & VERIFICATION"}</div>
+                <p class="rail-copy">{isRu ? "Зрелость" : "Maturity"}: {documentMeta.maturity_status || (isRu ? "Не указана" : "Not declared")}</p>
+                <p class="rail-copy">{isRu ? "Проверка" : "Verification"}: {documentMeta.verification_level || (isRu ? "Не зарегистрирована" : "Not registered")}</p>
+                <p class="rail-copy">{isRu ? "Авторитет" : "Authority"}: {documentMeta.authority_status || (isRu ? "Не зарегистрирован" : "Not registered")}</p>
+              </div>
+              {headings.length > 1 && (
+                <div class="rail-block">
+                  <div class="eyebrow">{isRu ? "В ЭТОМ ДОКУМЕНТЕ" : "ON THIS PAGE"}</div>
+                  <nav class="toc-nav">
+                    {headings.filter((heading) => heading.depth > 1).map((heading) => (
+                      <a class:list={["toc-link", { nested: heading.depth > 2 }]} href={"#" + heading.slug}>{heading.text}</a>
+                    ))}
+                  </nav>
+                </div>
+              )}
+            </>
+          )}
+          <div class="rail-block">
+            <div class="eyebrow">{isRu ? "ПЛАТФОРМА" : "PLATFORM"}</div>
+            <p class="rail-title">Sovereign Engineering Platform</p>
+            <p class="rail-copy">{isRu ? "Архитектура, инженерные методы и доказательная база." : "Architecture, engineering methods and evidence framework."}</p>
+          </div>
+          <div class="rail-block">
+            <div class="eyebrow">{isRu ? "ПРИНЦИПЫ" : "OPERATING PRINCIPLES"}</div>
+            <ul class="principle-list"><li>Local-first</li><li>Deterministic</li><li>Evidence-driven</li><li>Failure-aware</li></ul>
+          </div>
+          <div class="rail-block rail-note">
+            <div class="eyebrow">{isRu ? "ГРАНИЦА" : "PUBLICATION BOUNDARY"}</div>
+            <p>{isRu ? "Архитектурное описание не является доказательством реализации или физической верификации." : "An architecture description is not proof of implementation or physical verification."}</p>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <span>SEP / ENGINEERING PORTAL</span>
+        <span>{isRu ? "АРХИТЕКТУРА · ИНТЕГРАЦИЯ · ДОКАЗАТЕЛЬСТВА" : "ARCHITECTURE · INTEGRATION · EVIDENCE"}</span>
+      </footer>
+    </div>
+  </body>
+</html>

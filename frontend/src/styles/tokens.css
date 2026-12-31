@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #10130f;
+  --color-bg-soft: #151a14;
+  --color-surface: #191f18;
+  --color-surface-raised: #1e261c;
+  --color-border: #303a2d;
+  --color-border-strong: #536448;
+  --color-text: #edf0e8;
+  --color-text-soft: #b4bdae;
+  --color-muted: #85907e;
+  --color-accent: #b9d58e;
+  --color-accent-strong: #d0e7a9;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --layout-width: 1600px;
+  --sidebar-width: 230px;
+  --context-width: 235px;
+  --space-1: 0.35rem;
+  --space-2: 0.65rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+}

@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import PortalLayout from "../layouts/PortalLayout.astro";
+import sourceManifest from "../data/portal-source-manifest.json";
+
+function sectionForRoute(route) {
+  const first = route.split("/")[0].toLowerCase();
+  if (["architecture", "projects", "case-studies", "evidence"].includes(first)) return first;
+  if (first === "library") return "knowledge";
+  if (first === "docs" && route.toLowerCase().startsWith("docs/knowledge")) return "knowledge";
+  if (["docs", "protocols", "schemas", "experiments", "measurements", "tests", "scripts"].includes(first)) return "engineering";
+  return "";
+}
+
+export async function getStaticPaths() {
+  const entries = await getCollection("docs");
+  const paths = [];
+  for (const entry of entries) {
+    const route = entry.id === "__root__" ? "sep-overview" : entry.id;
+    paths.push({ params: { slug: route }, props: { documentId: entry.id, route } });
+    if (entry.id === "docs/knowledge") paths.push({ params: { slug: "knowledge" }, props: { documentId: entry.id, route: "knowledge" } });
+  }
+  return paths;
+}
+
+const { documentId, route } = Astro.props;
+const entries = await getCollection("docs");
+const entry = entries.find((item) => item.id === documentId);
+if (!entry) throw new Error("Portal document entry not found: " + documentId);
+const { Content, headings } = await render(entry);
+const metadata = sourceManifest.documents[documentId] ?? {};
+const titleMatch = entry.body.match(/^\s{0,3}#\s+(.+?)\s*#*\s*$/m);
+const title = entry.data.title || metadata.title || titleMatch?.[1] || route.split("/").at(-1).replace(/[-_]/g, " ");
+---
+
+<PortalLayout
+  title={title}
+  description={metadata.description || "SEP canonical engineering document"}
+  lang="en"
+  activeSection={sectionForRoute(route)}
+  currentPath={route}
+  documentMeta={metadata}
+  headings={headings}
+>
+  <section class="page-kicker">
+    <span class="eyebrow">SEP / DOCUMENT READER</span>
+    <span class="kicker-rule"></span>
+    <span class="eyebrow">{metadata.kind ? metadata.kind.toUpperCase() : "ENGINEERING RECORD"}</span>
+  </section>
+  <header class="document-header">
+    <p class="hero-overline">{metadata.artifact_type || "CANONICAL DOCUMENT"}</p>
+    <h1>{title}</h1>
+    <div class="document-status-row">
+      <span class:list={["document-state", metadata.document_id ? "registered" : "unregistered"]}>
+        {metadata.document_id ? metadata.document_id : "PATH-DERIVED IDENTITY"}
+      </span>
+      {metadata.claim_type && <span class="document-state">{metadata.claim_type}</span>}
+      {metadata.maturity_status && <span class="document-state">{metadata.maturity_status}</span>}
+      {metadata.verification_level && <span class="document-state">{metadata.verification_level}</span>}
+    </div>
+    {metadata.identity_status !== "registered" && (
+      <p class="identity-note">This legacy document does not yet have a reviewed SEP document ID. Its current route is retained as a path-derived identity; it is not presented as an approved registry record.</p>
+    )}
+  </header>
+  <article class="doc-body"><Content /></article>
+</PortalLayout>
