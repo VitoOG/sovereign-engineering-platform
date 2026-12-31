@@ -7,10 +7,10 @@ This directory contains canonical public profiles for independently scoped engin
 - [Golden Greens Crop — CEA / AgTech R&D](golden-greens/README.md) — applied CEA domain.
   - [Smart Greenhouse Controller](smart-greenhouse/README.md) — controller/backend child application.
   - [Deterministic Cyber-Physical Controller](deterministic-controller/README.md) — shared embedded/control capability.
-  - [SW_Station](sw-station/README.md) — bounded pH/EC measurement and liquid-dosing subsystem; reviewed firmware source absent.
-  - [CEA Local Server Runtime](cea-local-server/README.md) — local asynchronous server, Markdown catalog and telemetry-parser prototype; current runtime unverified.
-  - [CEA Multi-Loop SCADA](cea-multi-loop-scada/README.md) — separate NestJS/React supervisory-control prototype with simulated device path; security and hardware acceptance open.
-  - [Golden Greens Spatial Product System](golden-greens-spatial-system/README.md) — separate public browser configurator; not a control runtime or released CAD/CAE system.
+  - [SW_Station](sw-station/README.md): bounded pH/EC measurement and liquid-dosing subsystem. <span class="sep-status sep-status--review">Source review: firmware not present</span>
+  - [CEA Local Server Runtime](cea-local-server/README.md): local asynchronous server, Markdown catalog and telemetry-parser prototype. <span class="sep-status sep-status--unverified">Current runtime: unverified</span>
+  - [CEA Multi-Loop SCADA](cea-multi-loop-scada/README.md): separate NestJS/React supervisory-control prototype with a simulated device path. <span class="sep-status sep-status--open">Security / hardware acceptance: open</span>
+  - [Golden Greens Spatial Product System](golden-greens-spatial-system/README.md): separate public browser configurator. <span class="sep-status sep-status--boundary">Separate from control runtime and CAD/CAE release</span>
 - [CAR-TWIN — Digital Twin Capture](car-twin/README.md) — capture, motion, camera, dataset and reconstruction application.
 - [Industrial Runtime](industrial-runtime/README.md) — isolated event-driven runtime / simulation research.
 
@@ -33,9 +33,9 @@ This directory contains canonical public profiles for independently scoped engin
 
 ## Computational research and model engineering
 
-- [Unified Computational Knowledge Architecture (UCKA)](unified-computational-knowledge-architecture/README.md) — umbrella system-of-systems model for information, knowledge, mathematical computation, deterministic and learned methods, runtime and CPS; conceptual baseline, not a unified implementation.
-- [Algorithmic Seed Kernel](algorithmic-seed-kernel/README.md) — research into a minimal deterministic computational substrate; runnable source absent from the reviewed remote baseline.
-- [Seed NN](seed-neural-engine/README.md) — implemented dataset/model/evaluation contracts, provenance helpers and lifecycle foundation; CI-verified. Neural engine and training backend remain unimplemented; integration RFC not ratified.
+- [Unified Computational Knowledge Architecture (UCKA)](unified-computational-knowledge-architecture/README.md): umbrella system-of-systems model for information, knowledge, mathematical computation, deterministic and learned methods, runtime and CPS. <span class="sep-status">Conceptual model</span>
+- [Algorithmic Seed Kernel](algorithmic-seed-kernel/README.md): research into a minimal deterministic computational substrate. <span class="sep-status sep-status--review">Runnable source not present in reviewed remote baseline</span>
+- [Seed NN](seed-neural-engine/README.md): dataset/model/evaluation contracts, provenance helpers and lifecycle foundation with CI-verified checks. <span class="sep-status sep-status--open">Neural engine and training backend not implemented; integration RFC unratified</span>
 
 ## Adjacent application prototypes
 
