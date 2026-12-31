@@ -9,9 +9,11 @@ on:
       - "tools/build_wiki_source.py"
       - "tools/stage_portal_content.py"
       - "tools/validate_portal_routes.py"
+      - "tools/validate_portal_links.py"
       - "mkdocs.yml"
       - "tests/test_portal_content_staging.py"
       - "tests/test_portal_route_validation.py"
+      - "tests/test_portal_links_validation.py"
       - "wiki-sources.json"
       - "architecture/SEP_FRONTEND_ARCHITECTURE.md"
       - ".github/workflows/portal-preview.yml"
@@ -65,6 +67,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: npm run build
+
+      - name: Verify generated internal links
+        working-directory: .
+        run: python3 tools/validate_portal_links.py
 
       - name: Verify all legacy Wiki navigation routes
         working-directory: .
