@@ -17,35 +17,50 @@ Main thesis:
 Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). This diagram is a summary only and must not be treated as an alternate definition.
 
 ```mermaid
-flowchart TD
-    A[PHYSICAL WORLD] --> B[SENSORS]
-    B --> C[ACQUISITION]
-    C --> D[VALIDATION]
-    D --> E[STATE ESTIMATION]
-    E --> F[DETERMINISTIC CONTROL]
-    F --> G[ACTUATION]
+flowchart TB
+    subgraph OBSERVATION["OBSERVATION"]
+        direction LR
+        A[PHYSICAL WORLD] --> B[SENSORS] --> C[ACQUISITION] --> D[VALIDATION] --> E[STATE ESTIMATION]
+    end
+
+    subgraph CONTROL["DETERMINISTIC CONTROL"]
+        direction LR
+        F[DETERMINISTIC CONTROL] --> G[ACTUATION]
+    end
+
+    subgraph INTELLIGENCE["KNOWLEDGE / INTELLIGENCE"]
+        direction LR
+        H[KNOWLEDGE / OBSERVATORY] --> I[LOCAL AI] --> J[ENGINEERING DECISION] --> K[POLICY VALIDATION] --> L[EVOLUTION]
+    end
+
+    E --> F
     G --> A
-    E -.telemetry.-> H[KNOWLEDGE / OBSERVATORY]
+    E -.telemetry.-> H
     F -.telemetry.-> H
-    H --> I[LOCAL AI]
-    I --> J[ENGINEERING DECISION]
-    J --> K[POLICY VALIDATION]
     K --> F
-    K --> L[EVOLUTION]
 ```
 
 ## Foundation to Evidence Stack
 
 ```mermaid
-flowchart TD
-    F0[FOUNDATION] --> F1[FUNDAMENTAL LAWS]
-    F1 --> F2[SYSTEM MODEL]
-    F2 --> F3[ARCHITECTURE]
-    F3 --> F4[ENGINEERING]
-    F4 --> F5[IMPLEMENTATION]
-    F5 --> F6[MEASUREMENT]
-    F6 --> F7[EVIDENCE]
-    F7 --> F8[EVOLUTION]
+flowchart TB
+    subgraph FOUNDATION["FOUNDATION"]
+        direction LR
+        F0[FOUNDATION] --> F1[FUNDAMENTAL LAWS] --> F2[SYSTEM MODEL]
+    end
+
+    subgraph ENGINEERING["ENGINEERING"]
+        direction LR
+        F3[ARCHITECTURE] --> F4[ENGINEERING] --> F5[IMPLEMENTATION]
+    end
+
+    subgraph ASSURANCE["ASSURANCE"]
+        direction LR
+        F6[MEASUREMENT] --> F7[EVIDENCE] --> F8[EVOLUTION]
+    end
+
+    F2 --> F3
+    F5 --> F6
 ```
 
 ## Authority Separation
@@ -53,13 +68,18 @@ flowchart TD
 Detailed contract: [architecture/security/AI_AUTHORITY_CONTRACT.md](security/AI_AUTHORITY_CONTRACT.md).
 
 ```mermaid
-flowchart TD
-    AI[AI / Agent] --> R[Recommendation]
-    R --> V[Validation]
-    V --> P[Policy]
-    P --> C[Deterministic Control]
-    C --> E[Firmware / PLC / Edge]
-    E --> A[Actuators]
+flowchart TB
+    subgraph DECISION["RECOMMENDATION AND POLICY"]
+        direction LR
+        AI[AI / Agent] --> R[Recommendation] --> V[Validation] --> P[Policy]
+    end
+
+    subgraph EXECUTION["DETERMINISTIC EXECUTION"]
+        direction LR
+        C[Deterministic Control] --> E[Firmware / PLC / Edge] --> A[Actuators]
+    end
+
+    P --> C
 ```
 
 Critical rule:
@@ -71,24 +91,33 @@ Critical rule:
 Superseded by [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md); retained here only as a compact summary consistent with that document.
 
 ```mermaid
-flowchart TD
-    PW[Physical World] --> S[Sensors]
-    S --> AQ[Acquisition]
-    AQ --> VA[Validation]
-    VA --> ST[State Estimation]
-    ST --> CT[Deterministic Control]
-    CT --> AC[Actuators]
-    AC --> PW
+flowchart TB
+    subgraph PHYSICAL["PHYSICAL OBSERVATION"]
+        direction LR
+        PW[Physical World] --> S[Sensors] --> AQ[Acquisition] --> VA[Validation]
+    end
 
-    ST --> TM[State Telemetry]
+    subgraph CONTROL["LOCAL CONTROL"]
+        direction LR
+        ST[State Estimation] --> CT[Deterministic Control] --> AC[Actuators]
+    end
+
+    subgraph KNOWLEDGE["KNOWLEDGE PIPELINE"]
+        direction LR
+        TM[State Telemetry] --> KN[Knowledge] --> RG[RAG] --> LA[Local AI]
+    end
+
+    subgraph GOVERNANCE["DECISION AND AUTHORITY"]
+        direction LR
+        ED[Engineering Decision] --> CV[Policy Validation] --> CP[Approved Command]
+    end
+
+    VA --> ST
+    AC --> PW
+    ST --> TM
     CT --> TM2[Control Telemetry]
-    TM --> KN[Knowledge]
     TM2 --> KN
-    KN --> RG[RAG]
-    RG --> LA[Local AI]
-    LA --> ED[Engineering Decision]
-    ED --> CV[Policy Validation]
-    CV --> CP[Approved Command]
+    LA --> ED
     CP --> CT
 ```
 
@@ -119,24 +148,23 @@ flowchart LR
 ## Observability Model
 
 ```mermaid
-flowchart TD
-    D[DEVICE] --> Z[ROOM / ZONE]
-    Z --> B[BUILDING]
-    B --> F[FACILITY]
-    F --> DI[DISTRICT]
-    DI --> C[CITY]
+flowchart TB
+    subgraph SPATIAL["SPATIAL HIERARCHY"]
+        direction LR
+        D[DEVICE] --> Z[ROOM / ZONE] --> B[BUILDING] --> F[FACILITY] --> DI[DISTRICT] --> C[CITY]
+    end
 
-    D --> O[OBSERVATORY]
+    subgraph OBSERVABILITY["OBSERVABILITY AND RECOVERY"]
+        direction LR
+        O[OBSERVATORY] --> SS[SYSTEM STATE] --> W[WATCHDOG] --> FD[FAILURE DETECTION] --> RC[RECOVERY]
+    end
+
+    D --> O
     Z --> O
     B --> O
     F --> O
     DI --> O
     C --> O
-
-    O --> SS[SYSTEM STATE]
-    SS --> W[WATCHDOG]
-    W --> FD[FAILURE DETECTION]
-    FD --> RC[RECOVERY]
 ```
 
 Observability is a state-construction mechanism, not only a dashboard.
@@ -159,16 +187,24 @@ Allowed Maturity Status values (never mixed with Artifact Type values such as PO
 Epistemic hierarchy:
 
 ```mermaid
-flowchart TD
-    I[IDEA] --> C[CONCEPT]
-    C --> H[HYPOTHESIS]
-    H --> D[DESIGN]
-    D --> IM[IMPLEMENTATION]
-    IM --> EX[EXPERIMENT]
-    EX --> M[MEASUREMENT]
-    M --> E[EVIDENCE]
-    E --> VR[VALIDATED RESULT]
-    VR --> EK[ENGINEERING KNOWLEDGE]
+flowchart TB
+    subgraph RESEARCH["RESEARCH"]
+        direction LR
+        I[IDEA] --> C[CONCEPT] --> H[HYPOTHESIS] --> D[DESIGN]
+    end
+
+    subgraph DELIVERY["DELIVERY"]
+        direction LR
+        IM[IMPLEMENTATION] --> EX[EXPERIMENT] --> M[MEASUREMENT] --> E[EVIDENCE]
+    end
+
+    subgraph OUTCOME["OUTCOME"]
+        direction LR
+        VR[VALIDATED RESULT] --> EK[ENGINEERING KNOWLEDGE]
+    end
+
+    D --> IM
+    E --> VR
 ```
 
 ## Navigation
