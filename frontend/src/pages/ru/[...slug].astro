@@ -53,12 +53,12 @@ const title = (isTranslated ? titleMatch?.[1] : null) || entry.data.title || met
     <span class="eyebrow">{metadata.kind ? metadata.kind.toUpperCase() : "ИНЖЕНЕРНАЯ ЗАПИСЬ"}</span>
   </section>
   {isTranslated ? (
-    <div class="translation-status">
+    <div class="translation-status" data-translation-state="translated">
       <strong>РУССКИЙ ПЕРЕВОД</strong>
       <span>Для этого документа подключена отдельная русская редакция. Идентификатор, зрелость, проверка и происхождение остаются привязаны к канонической записи.</span>
     </div>
   ) : (
-    <div class="translation-notice">
+    <div class="translation-notice" data-translation-state="fallback">
       <strong>РУССКИЙ ПЕРЕВОД ОТСУТСТВУЕТ</strong>
       <span>Показан оригинал на английском языке. Страница явно помечена как fallback и не считается переведённой.</span>
     </div>
