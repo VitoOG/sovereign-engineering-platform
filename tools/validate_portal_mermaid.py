@@ -59,10 +59,12 @@ def validate() -> tuple[int, int]:
     svg_css = svg_rule.group(1)
     expanded_canvas_css = expanded_canvas_rule.group(1)
     expanded_svg_css = expanded_svg_rule.group(1)
-    if "max-height: min(62vh, 480px)" not in canvas_css or "overflow: auto" not in canvas_css:
+    if "max-height: min(58vh, 400px)" not in canvas_css or "overflow: auto" not in canvas_css:
         raise RuntimeError("Mermaid viewport must cap default height and scroll internally.")
     if "max-height: none" not in expanded_canvas_css or "overflow: auto" not in expanded_canvas_css:
         raise RuntimeError("Expanded Mermaid viewport must allow full-height inspection.")
+    if "max-height: min(50vh, 320px)" not in styles:
+        raise RuntimeError("Mobile Mermaid viewport must use a compact height cap.")
     if "width: 100%" not in svg_css or "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
         raise RuntimeError("Default Mermaid diagrams must fit the document column and preserve aspect ratio.")
     if "width: auto" not in expanded_svg_css or "max-width: none" not in expanded_svg_css:
