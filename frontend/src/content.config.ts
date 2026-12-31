@@ -9,7 +9,7 @@ const docs = defineCollection({
     generateId: ({ entry }) => {
       const normalized = entry.replaceAll("\\", "/");
       const withoutExtension = normalized.replace(/\.md$/i, "");
-      const routeId = withoutExtension.replace(/(^|\\/)(README|index)$/i, "");
+      const routeId = withoutExtension.replace(/(^|\/)(README|index)$/i, "");
       return routeId || "__root__";
     },
   }),
