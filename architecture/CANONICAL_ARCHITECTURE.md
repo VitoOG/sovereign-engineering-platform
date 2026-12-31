@@ -17,24 +17,24 @@ Main thesis:
 Authoritative, detailed version with telemetry taxonomy and feedback flow: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). This diagram is a summary only and must not be treated as an alternate definition.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph OBSERVATION["OBSERVATION"]
-        direction TB
+        direction LR
         A[PHYSICAL WORLD] --> B[SENSORS] --> C[ACQUISITION] --> D[VALIDATION] --> E[STATE ESTIMATION]
     end
 
     subgraph CONTROL["DETERMINISTIC CONTROL"]
-        direction TB
+        direction LR
         F[DETERMINISTIC CONTROL] --> G[ACTUATION]
     end
 
     subgraph KNOWLEDGE["KNOWLEDGE"]
-        direction TB
+        direction LR
         H[KNOWLEDGE / OBSERVATORY] --> I[LOCAL AI]
     end
 
     subgraph DECISION["ENGINEERING DECISION"]
-        direction TB
+        direction LR
         J[ENGINEERING DECISION] --> K[POLICY VALIDATION] --> L[EVOLUTION]
     end
 
@@ -49,19 +49,19 @@ flowchart LR
 ## Foundation to Evidence Stack
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph FOUNDATION["FOUNDATION"]
-        direction TB
+        direction LR
         F0[FOUNDATION] --> F1[FUNDAMENTAL LAWS] --> F2[SYSTEM MODEL]
     end
 
     subgraph ENGINEERING["ENGINEERING"]
-        direction TB
+        direction LR
         F3[ARCHITECTURE] --> F4[ENGINEERING] --> F5[IMPLEMENTATION]
     end
 
     subgraph ASSURANCE["ASSURANCE"]
-        direction TB
+        direction LR
         F6[MEASUREMENT] --> F7[EVIDENCE] --> F8[EVOLUTION]
     end
 

@@ -17,24 +17,24 @@
 Подробная авторитетная версия с таксономией телеметрии и потоком обратной связи: [architecture/cps/CPS_CONTROL_LOOP.md](cps/CPS_CONTROL_LOOP.md). Эта диаграмма является только кратким изложением и не должна рассматриваться как альтернативное определение.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph OBSERVATION["НАБЛЮДЕНИЕ"]
-        direction TB
+        direction LR
         A[ФИЗИЧЕСКИЙ МИР] --> B[ДАТЧИКИ] --> C[СБОР ДАННЫХ] --> D[ВАЛИДАЦИЯ] --> E[ОЦЕНКА СОСТОЯНИЯ]
     end
 
     subgraph CONTROL["ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ"]
-        direction TB
+        direction LR
         F[ДЕТЕРМИНИРОВАННОЕ УПРАВЛЕНИЕ] --> G[ИСПОЛНИТЕЛЬНЫЕ МЕХАНИЗМЫ]
     end
 
     subgraph KNOWLEDGE["ЗНАНИЯ"]
-        direction TB
+        direction LR
         H[ЗНАНИЯ / OBSERVATORY] --> I[ЛОКАЛЬНЫЙ ИИ]
     end
 
     subgraph DECISION["ИНЖЕНЕРНОЕ РЕШЕНИЕ"]
-        direction TB
+        direction LR
         J[ИНЖЕНЕРНОЕ РЕШЕНИЕ] --> K[ПРОВЕРКА ПОЛИТИКИ] --> L[ЭВОЛЮЦИЯ]
     end
 
@@ -49,19 +49,19 @@ flowchart LR
 ## Стек от основ к доказательствам
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph FOUNDATION["ФУНДАМЕНТ"]
-        direction TB
+        direction LR
         F0[ОСНОВЫ] --> F1[ФУНДАМЕНТАЛЬНЫЕ ЗАКОНЫ] --> F2[МОДЕЛЬ СИСТЕМЫ]
     end
 
     subgraph ENGINEERING["ИНЖЕНЕРИЯ"]
-        direction TB
+        direction LR
         F3[АРХИТЕКТУРА] --> F4[ИНЖЕНЕРИЯ] --> F5[РЕАЛИЗАЦИЯ]
     end
 
     subgraph ASSURANCE["ПОДТВЕРЖДЕНИЕ"]
-        direction TB
+        direction LR
         F6[ИЗМЕРЕНИЯ] --> F7[ДОКАЗАТЕЛЬСТВА] --> F8[ЭВОЛЮЦИЯ]
     end
 

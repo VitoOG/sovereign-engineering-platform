@@ -51,7 +51,7 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid diagrams must scale to the document column instead of forcing intrinsic page width.")
     if 'theme: "base"' not in layout or 'lineColor: "#c5df9d"' not in layout:
         raise RuntimeError("Mermaid must use the explicit high-contrast documentation palette.")
-    if 'fontSize: "16px"' not in layout or "wrappingWidth: 132" not in layout or "minNodeWidth: 92" not in layout:
+    if 'fontSize: "18px"' not in layout or "wrappingWidth: 132" not in layout or "minNodeWidth: 92" not in layout:
         raise RuntimeError("Mermaid nodes must keep readable labels without excessive minimum width.")
     if 'dataset.renderState = "pending"' not in layout or 'dataset.renderState = "rendered"' not in layout:
         raise RuntimeError("Mermaid renderer must expose pending and rendered states.")
@@ -79,14 +79,32 @@ def validate() -> tuple[int, int]:
         raise RuntimeError("Mermaid wrapper must not render as a large empty bordered panel.")
     if "padding: 0" not in canvas_css or "background: transparent" not in canvas_css:
         raise RuntimeError("Mermaid canvas must not add a padded dark shell around the graph.")
-    if ".cluster rect" not in styles or "fill: transparent !important" not in styles:
-        raise RuntimeError("Mermaid subgraph groups must not render as large filled empty boxes.")
+    if ".cluster rect" not in styles or "fill: transparent !important" not in styles or "stroke: transparent !important" not in styles:
+        raise RuntimeError("Mermaid subgraph shells must remain visually unobtrusive.")
+    if ".cluster-label text" not in styles or "font-weight: 600 !important" not in styles:
+        raise RuntimeError("Mermaid group headings must remain distinct after cluster shells are removed.")
     if "overflow-x: auto" not in canvas_css or "overflow-y: hidden" not in canvas_css:
         raise RuntimeError("Mermaid canvas must provide horizontal scrolling without vertical clipping.")
     if "width: 100%" not in svg_css or "max-width: 100%" not in svg_css or "height: auto" not in svg_css:
         raise RuntimeError("Mermaid SVG must fit the reading column and preserve its aspect ratio.")
     if "height: clamp(" in styles or "data-orientation" in styles:
         raise RuntimeError("Mermaid cards must not use fixed height or orientation-specific scaling.")
+
+    canonical_docs = [
+        ROOT / "architecture" / "CANONICAL_ARCHITECTURE.md",
+        ROOT / "translations" / "ru" / "architecture" / "CANONICAL_ARCHITECTURE.md",
+    ]
+    for canonical_doc in canonical_docs:
+        source = canonical_doc.read_text(encoding="utf-8")
+        diagrams = re.findall(r"```mermaid\s*([\s\S]*?)```", source)
+        if len(diagrams) < 2:
+            raise RuntimeError(f"Canonical architecture diagrams are missing: {canonical_doc.relative_to(ROOT)}")
+        for index, expected_directions in ((0, 4), (1, 3)):
+            diagram_lines = diagrams[index].strip().splitlines()
+            if not diagram_lines or diagram_lines[0].strip() != "flowchart TB":
+                raise RuntimeError(f"Canonical diagram {index + 1} must use a vertical group layout: {canonical_doc.relative_to(ROOT)}")
+            if sum(line.strip() == "direction LR" for line in diagram_lines) != expected_directions:
+                raise RuntimeError(f"Canonical diagram {index + 1} must use compact horizontal stages: {canonical_doc.relative_to(ROOT)}")
 
     pages = sorted(DIST.rglob("*.html"))
     total = 0
