@@ -147,9 +147,9 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
             look: "classic",
             // Mermaid v12 defaults to ELK; pin classic Dagre to preserve the original SEP geometry.
             layout: "dagre",
-            nodeSpacing: 8,
-            rankSpacing: 10,
-            diagramPadding: 4,
+            nodeSpacing: 18,
+            rankSpacing: 22,
+            diagramPadding: 10,
             themeVariables: {
               background: "#0d100c",
               primaryColor: "#253321",
@@ -170,11 +170,11 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
             flowchart: {
               useMaxWidth: true,
               htmlLabels: false,
-              nodeSpacing: 8,
-              rankSpacing: 10,
-              diagramPadding: 4,
-              minNodeWidth: 92,
-              wrappingWidth: 132,
+              nodeSpacing: 18,
+              rankSpacing: 22,
+              diagramPadding: 10,
+              minNodeWidth: 210,
+              wrappingWidth: 210,
               curve: "linear"
             },
             sequence: { useMaxWidth: true }
@@ -220,22 +220,37 @@ const russianLocaleHref = base + "ru/" + (normalizedPath ? normalizedPath + "/" 
               svgElement.setAttribute("preserveAspectRatio", "xMinYMin meet");
               svgElement.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Инженерная диаграмма" : "Engineering diagram");
 
-              // Fit the complete diagram to the document column. The SVG viewBox
-              // preserves the aspect ratio while CSS prevents the graph from widening
-              // the page beyond the available reading area.
+              // Keep explicitly marked canonical overview diagrams at their natural
+              // viewBox dimensions. Scaling a large graph into a narrow article column
+              // makes the labels unreadable; the canvas scrolls instead of shrinking it.
               const viewBox = svgElement.getAttribute("viewBox").trim().replaceAll(",", " ").split(/\s+/).filter(Boolean).map(Number);
               const viewBoxWidth = viewBox[2];
               const viewBoxHeight = viewBox[3];
               if (!Number.isFinite(viewBoxWidth) || !Number.isFinite(viewBoxHeight) || viewBoxWidth <= 0 || viewBoxHeight <= 0) {
                 throw new Error("Mermaid returned an invalid SVG viewBox.");
               }
+              const useNaturalSize = source.includes("%% SEP_DIAGRAM_NATURAL_SIZE");
+              if (useNaturalSize && (viewBoxWidth > 720 || viewBoxHeight > 1400)) {
+                throw new Error("Canonical Mermaid diagram exceeded the readable intrinsic layout bounds.");
+              }
               svgElement.removeAttribute("width");
               svgElement.removeAttribute("height");
               svgElement.style.setProperty("display", "block", "important");
-              svgElement.style.setProperty("width", "100%", "important");
-              svgElement.style.setProperty("height", "auto", "important");
-              svgElement.style.setProperty("max-width", "100%", "important");
               svgElement.style.setProperty("max-height", "none", "important");
+              if (useNaturalSize) {
+                const naturalWidth = Math.ceil(viewBoxWidth);
+                const naturalHeight = Math.ceil(viewBoxHeight);
+                svgElement.style.setProperty("width", naturalWidth + "px", "important");
+                svgElement.style.setProperty("height", naturalHeight + "px", "important");
+                svgElement.style.setProperty("max-width", "none", "important");
+                svgElement.style.setProperty("margin", "0 auto", "important");
+                canvas.dataset.sizing = "intrinsic";
+              } else {
+                svgElement.style.setProperty("width", "100%", "important");
+                svgElement.style.setProperty("height", "auto", "important");
+                svgElement.style.setProperty("max-width", "100%", "important");
+                canvas.dataset.sizing = "responsive";
+              }
               if (bindFunctions) bindFunctions(canvas);
               loading.remove();
               canvas.dataset.renderState = "rendered";
