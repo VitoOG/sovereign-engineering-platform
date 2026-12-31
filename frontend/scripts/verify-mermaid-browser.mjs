@@ -12,9 +12,9 @@ const ROOT = path.resolve(FRONTEND, "..");
 const DIST = path.join(FRONTEND, "dist");
 const SCREENSHOT_DIR = path.join(ROOT, ".artifacts", "mermaid-browser");
 const astroConfig = readFileSync(path.join(FRONTEND, "astro.config.mjs"), "utf8");
-const baseMatch = astroConfig.match(/base\\s*:\\s*["']([^"']+)["']/);
+const baseMatch = astroConfig.match(/base:\s*["']([^"']+)["']/);
 if (!baseMatch) throw new Error("Astro base path not found.");
-const BASE_PATH = baseMatch[1].replace(/\\/+$/, "");
+const BASE_PATH = baseMatch[1].replace(/\/+$/, "");
 
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -66,62 +66,65 @@ function makeStaticServer() {
   });
 }
 
-async function inspectPage(browser, url, locale, viewport, label) {
-  const page = await browser.newPage();
-  await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
-  const response = await page.goto(url, { waitUntil: "networkidle0", timeout: 90000 });
-  if (!response || response.status() !== 200) {
-    throw new Error(locale + " " + label + " page returned " + (response ? response.status() : "no response"));
+async function inspectPage(browserInstance, url, locale, viewport, label) {
+  const page = await browserInstance.newPage();
+  try {
+    await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
+    const response = await page.goto(url, { waitUntil: "networkidle0", timeout: 90000 });
+    if (!response || response.status() !== 200) {
+      throw new Error(locale + " " + label + " page returned " + (response ? response.status() : "no response"));
+    }
+
+    const cards = await page.$$(".diagram-card");
+    if (cards.length < 2) throw new Error(locale + " page contains fewer than two rendered diagrams.");
+
+    const pageMetrics = [];
+    for (const card of cards) {
+      const image = await card.$("img.diagram-image");
+      if (!image) throw new Error(locale + " diagram card has no static SVG image.");
+      const source = await card.$eval("details.diagram-source pre code", (element) => element.textContent || "");
+      if (!source.trim()) throw new Error(locale + " diagram has no preserved Mermaid source.");
+
+      await image.evaluate((element) => element.scrollIntoView({ block: "center" }));
+      await image.evaluate((element) => element.decode());
+      const metrics = await image.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const canvas = element.closest(".diagram-canvas");
+        return {
+          naturalWidth: element.naturalWidth,
+          naturalHeight: element.naturalHeight,
+          renderedWidth: rect.width,
+          renderedHeight: rect.height,
+          canvasClientWidth: canvas.clientWidth,
+          canvasScrollWidth: canvas.scrollWidth,
+          maxWidth: style.maxWidth,
+          complete: element.complete
+        };
+      });
+
+      if (!metrics.complete || metrics.naturalWidth <= 0 || metrics.naturalHeight <= 0) {
+        throw new Error(locale + " " + label + " SVG image did not load: " + JSON.stringify(metrics));
+      }
+      if (metrics.maxWidth !== "none") {
+        throw new Error(locale + " " + label + " SVG remains constrained by CSS max-width: " + metrics.maxWidth);
+      }
+      if (Math.abs(metrics.renderedWidth - metrics.naturalWidth) > 1 || Math.abs(metrics.renderedHeight - metrics.naturalHeight) > 1) {
+        throw new Error(locale + " " + label + " SVG was scaled instead of displayed at intrinsic size: " + JSON.stringify(metrics));
+      }
+      if (metrics.naturalWidth > metrics.canvasClientWidth + 1 && metrics.canvasScrollWidth < metrics.naturalWidth - 1) {
+        throw new Error(locale + " " + label + " canvas does not scroll horizontally: " + JSON.stringify(metrics));
+      }
+      pageMetrics.push(metrics);
+    }
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const screenshot = path.join(SCREENSHOT_DIR, locale + "-" + label + ".png");
+    await page.screenshot({ path: screenshot, fullPage: true });
+    return { locale, viewport: label, diagramCount: cards.length, images: pageMetrics, screenshot };
+  } finally {
+    await page.close();
   }
-
-  const cards = await page.$$(".diagram-card");
-  if (cards.length < 2) throw new Error(locale + " page contains fewer than two rendered diagrams.");
-
-  const pageMetrics = [];
-  for (const card of cards) {
-    const image = await card.$("img.diagram-image");
-    if (!image) throw new Error(locale + " diagram card has no static SVG image.");
-    const source = await card.$eval("details.diagram-source pre code", (element) => element.textContent || "");
-    if (!source.trim()) throw new Error(locale + " diagram has no preserved Mermaid source.");
-
-    await image.evaluate((element) => element.scrollIntoView({ block: "center" }));
-    await image.evaluate((element) => element.decode());
-    const metrics = await image.evaluate((element) => {
-      const rect = element.getBoundingClientRect();
-      const style = getComputedStyle(element);
-      const canvas = element.closest(".diagram-canvas");
-      return {
-        naturalWidth: element.naturalWidth,
-        naturalHeight: element.naturalHeight,
-        renderedWidth: rect.width,
-        renderedHeight: rect.height,
-        canvasClientWidth: canvas.clientWidth,
-        canvasScrollWidth: canvas.scrollWidth,
-        maxWidth: style.maxWidth,
-        complete: element.complete
-      };
-    });
-
-    if (!metrics.complete || metrics.naturalWidth <= 0 || metrics.naturalHeight <= 0) {
-      throw new Error(locale + " " + label + " has an SVG image that did not load: " + JSON.stringify(metrics));
-    }
-    if (metrics.maxWidth !== "none") {
-      throw new Error(locale + " " + label + " SVG is still constrained by CSS max-width: " + metrics.maxWidth);
-    }
-    if (Math.abs(metrics.renderedWidth - metrics.naturalWidth) > 1 || Math.abs(metrics.renderedHeight - metrics.naturalHeight) > 1) {
-      throw new Error(locale + " " + label + " SVG was scaled instead of displayed at intrinsic size: " + JSON.stringify(metrics));
-    }
-    if (metrics.naturalWidth > metrics.canvasClientWidth + 1 && metrics.canvasScrollWidth < metrics.naturalWidth - 1) {
-      throw new Error(locale + " " + label + " diagram exceeds its canvas but horizontal scrolling is unavailable: " + JSON.stringify(metrics));
-    }
-    pageMetrics.push(metrics);
-  }
-
-  await page.evaluate(() => window.scrollTo(0, 0));
-  const screenshot = path.join(SCREENSHOT_DIR, locale + "-" + label + ".png");
-  await page.screenshot({ path: screenshot, fullPage: true });
-  await page.close();
-  return { locale, viewport: label, diagramCount: cards.length, images: pageMetrics, screenshot };
 }
 
 async function main() {
@@ -134,9 +137,9 @@ async function main() {
   });
   const address = server.address();
   const origin = "http://127.0.0.1:" + address.port + BASE_PATH;
-  let browser;
+  let browserInstance;
   try {
-    browser = await puppeteer.launch({
+    browserInstance = await puppeteer.launch({
       headless: "shell",
       args: ["--no-sandbox", "--disable-setuid-sandbox"]
     });
@@ -145,13 +148,13 @@ async function main() {
       const route = locale === "ru"
         ? "/ru/architecture/CANONICAL_ARCHITECTURE/"
         : "/architecture/CANONICAL_ARCHITECTURE/";
-      results.push(await inspectPage(browser, origin + route, locale, { width: 1440, height: 1000 }, "desktop"));
-      results.push(await inspectPage(browser, origin + route, locale, { width: 390, height: 844 }, "mobile"));
+      results.push(await inspectPage(browserInstance, origin + route, locale, { width: 1440, height: 1000 }, "desktop"));
+      results.push(await inspectPage(browserInstance, origin + route, locale, { width: 390, height: 844 }, "mobile"));
     }
     console.log("Browser verification passed: " + results.length + " locale/viewport combinations; " + results.reduce((sum, item) => sum + item.diagramCount, 0) + " diagram instances loaded at intrinsic size.");
     for (const result of results) console.log(JSON.stringify(result));
   } finally {
-    if (browser) await browser.close();
+    if (browserInstance) await browserInstance.close();
     await new Promise((resolve) => server.close(resolve));
   }
 }
